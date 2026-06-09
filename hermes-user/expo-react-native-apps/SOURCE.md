@@ -2,5 +2,5 @@
 
 - kind: skill
 - source: `~/.hermes/skills/mobile/expo-react-native-apps`
-- bundled_at: `2026-06-09T21:29:55.608619+00:00`
+- bundled_at: `2026-06-09T21:30:14.636542+00:00`
 - source_sha256: `b2f0010104cd47f6437cfa5787bc4bd14b035da9cee3d46906ce15a8bbbc12cf`

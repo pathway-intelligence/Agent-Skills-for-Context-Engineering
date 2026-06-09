@@ -2,5 +2,5 @@
 
 - kind: skill
 - source: `~/.hermes/skills/software-development/spike`
-- bundled_at: `2026-06-09T21:29:55.722592+00:00`
+- bundled_at: `2026-06-09T21:30:14.748113+00:00`
 - source_sha256: `235c43dd7c8591d90295166f6a73b12dc7281d657d95cf7b29801a70f65f9955`

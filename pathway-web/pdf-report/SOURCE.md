@@ -2,5 +2,5 @@
 
 - kind: skill
 - source: `pathway-web/.claude/skills/pdf-report`
-- bundled_at: `2026-06-09T21:29:55.771063+00:00`
+- bundled_at: `2026-06-09T21:30:14.795149+00:00`
 - source_sha256: `479756e605fa6b76ee12fdbc83d31b0134656b863f63b36484dce3ef37f8f936`

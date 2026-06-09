@@ -114,8 +114,6 @@ def category_for(path: Path, kind: str) -> str:
         return "claude-commands"
     if kind == "claude-agent":
         return "claude-agents"
-    if kind == "context":
-        return "context"
     if r.startswith("~/.hermes/skills"):
         return "hermes-user"
     if "/hermes-patty/skills/" in r or "patty/hermes-patty/skills" in r:
@@ -134,6 +132,8 @@ def category_for(path: Path, kind: str) -> str:
         return "agent-skills"
     if r.startswith("my-video/"):
         return "my-video"
+    if kind == "context":
+        return "context"
     return "misc"
 
 

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-06-09T21:29:55.854147+00:00",
+  "generated_at": "2026-06-09T21:30:14.885479+00:00",
   "org_root": "/Users/akash/Desktop/pathway",
   "hermes_skills_root": "/Users/akash/.hermes/skills",
   "destination": "/Users/akash/Desktop/pathway/skills",
@@ -14,15 +14,14 @@
     "by_category": {
       "hermes-user": 141,
       "agent-skills": 1,
-      "patty-specific": 12,
-      "pathway-agents": 1,
-      "pathway-web": 21,
-      "patricia-specific": 2,
+      "patty-specific": 13,
+      "pathway-agents": 2,
+      "pathway-web": 23,
+      "patricia-specific": 3,
       "hermes-patrick": 11,
       "hermes-patty": 3,
       "claude-commands": 70,
-      "claude-agents": 4,
-      "context": 5
+      "claude-agents": 4
     }
   },
   "skip_rules": {
@@ -653,46 +652,6 @@
       "name": "patty-patty-read",
       "dest": "skills/claude-commands/patty-patty-read",
       "sha256": "4b1bbbe28a106653d645a03d83e1eb05eb4b3f2bee393884a0b61b18b194e703"
-    },
-    {
-      "kind": "context",
-      "source": "pathway-agents/CLAUDE.md",
-      "category": "context",
-      "name": "pathway-agents-claude",
-      "dest": "skills/context/pathway-agents-claude",
-      "sha256": "62df5c74fed075888e53bd09ba1038c54910415592bfd29af10ecfa00a0c212b"
-    },
-    {
-      "kind": "context",
-      "source": "pathway-web/AGENTS.md",
-      "category": "context",
-      "name": "pathway-web-agents",
-      "dest": "skills/context/pathway-web-agents",
-      "sha256": "344ed438c563fd528c31291130f1c142c43bc13467d10937a610b20ef26ceae5"
-    },
-    {
-      "kind": "context",
-      "source": "pathway-web/CLAUDE.md",
-      "category": "context",
-      "name": "pathway-web-claude",
-      "dest": "skills/context/pathway-web-claude",
-      "sha256": "a94e3cd57c985968e193b3c463581b6b4fee38cf61e76925434fb0f96fe05e5a"
-    },
-    {
-      "kind": "context",
-      "source": "patricia/CLAUDE.md",
-      "category": "context",
-      "name": "patricia-claude",
-      "dest": "skills/context/patricia-claude",
-      "sha256": "5f38d1d18bf776cfdaf334cd8adff9a5c3a0c9f65e27ead7aa13a3579be470e2"
-    },
-    {
-      "kind": "context",
-      "source": "patty/CLAUDE.md",
-      "category": "context",
-      "name": "patty-claude",
-      "dest": "skills/context/patty-claude",
-      "sha256": "e081a92ad11db9bb0a989a12ef0b0d9d529d61049618534c1c61c76ffc202f26"
     },
     {
       "kind": "skill",
@@ -1935,6 +1894,14 @@
       "sha256": "c37225ede6d75a92f2536f5779516eb811ce48a0cdd1b0b1888bd48225908225"
     },
     {
+      "kind": "context",
+      "source": "pathway-agents/CLAUDE.md",
+      "category": "pathway-agents",
+      "name": "claude",
+      "dest": "skills/pathway-agents/claude",
+      "sha256": "62df5c74fed075888e53bd09ba1038c54910415592bfd29af10ecfa00a0c212b"
+    },
+    {
       "kind": "skill",
       "source": "pathway-agents/.claude/skills/procurement-data",
       "category": "pathway-agents",
@@ -1943,12 +1910,28 @@
       "sha256": "c3fd9f3523beef83a3b03a903858991e4d655732588d2d5b500ad6f923bf5ed5"
     },
     {
+      "kind": "context",
+      "source": "pathway-web/AGENTS.md",
+      "category": "pathway-web",
+      "name": "agents",
+      "dest": "skills/pathway-web/agents",
+      "sha256": "344ed438c563fd528c31291130f1c142c43bc13467d10937a610b20ef26ceae5"
+    },
+    {
       "kind": "skill",
       "source": "pathway-web/.agents/skills/check-pr",
       "category": "pathway-web",
       "name": "check-pr",
       "dest": "skills/pathway-web/check-pr",
       "sha256": "2ab950be3a4e34af35655f53dd1f85dfa60c16c89d0878cced2d3583b164fb12"
+    },
+    {
+      "kind": "context",
+      "source": "pathway-web/CLAUDE.md",
+      "category": "pathway-web",
+      "name": "claude",
+      "dest": "skills/pathway-web/claude",
+      "sha256": "a94e3cd57c985968e193b3c463581b6b4fee38cf61e76925434fb0f96fe05e5a"
     },
     {
       "kind": "skill",
@@ -2119,12 +2102,28 @@
       "sha256": "70e53f2afd49222069d997f64ac2dbc5ef29526d26e1586d5c6881aed9bf1c32"
     },
     {
+      "kind": "context",
+      "source": "patricia/CLAUDE.md",
+      "category": "patricia-specific",
+      "name": "claude",
+      "dest": "skills/patricia-specific/claude",
+      "sha256": "5f38d1d18bf776cfdaf334cd8adff9a5c3a0c9f65e27ead7aa13a3579be470e2"
+    },
+    {
       "kind": "skill",
       "source": "patricia/centaur-overlay/.agents/skills/patricia-workflow-authoring",
       "category": "patricia-specific",
       "name": "patricia-workflow-authoring",
       "dest": "skills/patricia-specific/patricia-workflow-authoring",
       "sha256": "275728f173615f3562c75abf89d62fec2d6a06274a50b707634ba0077b60f8c2"
+    },
+    {
+      "kind": "context",
+      "source": "patty/CLAUDE.md",
+      "category": "patty-specific",
+      "name": "claude",
+      "dest": "skills/patty-specific/claude",
+      "sha256": "e081a92ad11db9bb0a989a12ef0b0d9d529d61049618534c1c61c76ffc202f26"
     },
     {
       "kind": "skill",

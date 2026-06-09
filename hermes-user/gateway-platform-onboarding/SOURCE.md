@@ -2,5 +2,5 @@
 
 - kind: skill
 - source: `~/.hermes/skills/devops/gateway-platform-onboarding`
-- bundled_at: `2026-06-09T21:29:55.504394+00:00`
+- bundled_at: `2026-06-09T21:30:14.533634+00:00`
 - source_sha256: `c03104173e3286eb4824447f7caaf5d9ed3a96401fccbc464ab6e1f35cac049e`

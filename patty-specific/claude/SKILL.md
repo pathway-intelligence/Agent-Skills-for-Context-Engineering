@@ -1,18 +1,18 @@
 ---
-name: patricia-claude
-description: "Use when working in the source area `patricia` and needing its project context."
+name: claude
+description: "Use when working in the source area `patty` and needing its project context."
 version: 1.0.0
 author: Pathway skill bundler
 license: UNLICENSED
 metadata:
   hermes:
     tags: [imported, bundled, context]
-    source_path: "patricia/CLAUDE.md"
+    source_path: "patty/CLAUDE.md"
 ---
 
-# patricia-claude
+# claude
 
-This is an auto-bundled wrapper around `patricia/CLAUDE.md`.
+This is an auto-bundled wrapper around `patty/CLAUDE.md`.
 
 ## How to Use
 
@@ -21,5 +21,5 @@ Read `references/CONTEXT.md` and follow that source material exactly where relev
 ## Source
 
 - kind: context
-- path: `patricia/CLAUDE.md`
-- sha256: `5f38d1d18bf776cfdaf334cd8adff9a5c3a0c9f65e27ead7aa13a3579be470e2`
+- path: `patty/CLAUDE.md`
+- sha256: `e081a92ad11db9bb0a989a12ef0b0d9d529d61049618534c1c61c76ffc202f26`

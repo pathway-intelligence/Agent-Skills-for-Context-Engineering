@@ -1,18 +1,18 @@
 ---
-name: patty-claude
-description: "Use when working in the source area `patty` and needing its project context."
+name: agents
+description: "Use when working in the source area `pathway-web` and needing its project context."
 version: 1.0.0
 author: Pathway skill bundler
 license: UNLICENSED
 metadata:
   hermes:
     tags: [imported, bundled, context]
-    source_path: "patty/CLAUDE.md"
+    source_path: "pathway-web/AGENTS.md"
 ---
 
-# patty-claude
+# agents
 
-This is an auto-bundled wrapper around `patty/CLAUDE.md`.
+This is an auto-bundled wrapper around `pathway-web/AGENTS.md`.
 
 ## How to Use
 
@@ -21,5 +21,5 @@ Read `references/CONTEXT.md` and follow that source material exactly where relev
 ## Source
 
 - kind: context
-- path: `patty/CLAUDE.md`
-- sha256: `e081a92ad11db9bb0a989a12ef0b0d9d529d61049618534c1c61c76ffc202f26`
+- path: `pathway-web/AGENTS.md`
+- sha256: `344ed438c563fd528c31291130f1c142c43bc13467d10937a610b20ef26ceae5`

@@ -1,5 +1,5 @@
 ---
-name: pathway-agents-claude
+name: claude
 description: "Use when working in the source area `pathway-agents` and needing its project context."
 version: 1.0.0
 author: Pathway skill bundler
@@ -10,7 +10,7 @@ metadata:
     source_path: "pathway-agents/CLAUDE.md"
 ---
 
-# pathway-agents-claude
+# claude
 
 This is an auto-bundled wrapper around `pathway-agents/CLAUDE.md`.
 
