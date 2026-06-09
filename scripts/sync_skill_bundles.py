@@ -220,6 +220,24 @@ def copy_skill_dir(skill_md: Path, used: set[tuple[str, str]]) -> Item:
     name = frontmatter_name(skill_md) or src_dir.name
     final_name, dest = unique_dest(category, name, src_dir, used)
     shutil.copytree(src_dir, dest, ignore=shutil.ignore_patterns(".git", "node_modules", "__pycache__", ".DS_Store"))
+    dest_skill = dest / "SKILL.md"
+    copied_text = dest_skill.read_text(errors="replace")
+    if not copied_text.startswith("---"):
+        title = next((line.lstrip("# ").strip() for line in copied_text.splitlines() if line.strip()), final_name)
+        synthetic = (
+            "---\n"
+            f"name: {final_name}\n"
+            f"description: \"Auto-bundled skill from {rel(src_dir)}. Original lacked Hermes frontmatter; bundled copy adds discovery metadata.\"\n"
+            "version: 1.0.0\n"
+            "author: Pathway skill bundler\n"
+            "license: UNLICENSED\n"
+            "metadata:\n"
+            "  hermes:\n"
+            "    tags: [imported, bundled, normalized]\n"
+            f"    source_path: \"{rel(src_dir)}\"\n"
+            "---\n\n"
+        )
+        dest_skill.write_text(synthetic + copied_text, encoding="utf-8")
     source_note = dest / "SOURCE.md"
     source_note.write_text(
         f"# Source\n\n"

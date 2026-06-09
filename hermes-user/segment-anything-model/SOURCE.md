@@ -2,5 +2,5 @@
 
 - kind: skill
 - source: `~/.hermes/skills/mlops/models/segment-anything`
-- bundled_at: `2026-06-09T21:31:32.245357+00:00`
+- bundled_at: `2026-06-09T21:32:19.901283+00:00`
 - source_sha256: `bbb91c890ddf6feb6741db6416ab329a31302fc5d8a3b8831a06f04de231e668`

@@ -2,5 +2,5 @@
 
 - kind: skill
 - source: `~/.hermes/skills/research/arxiv`
-- bundled_at: `2026-06-09T21:31:32.293500+00:00`
+- bundled_at: `2026-06-09T21:32:19.951114+00:00`
 - source_sha256: `e96411bf1a846d7d769aca34143e45b1bf88f3d32c16f8279c380420227c991e`

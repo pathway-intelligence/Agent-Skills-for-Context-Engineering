@@ -2,5 +2,5 @@
 
 - kind: skill
 - source: `~/.hermes/skills/devops/pathway-herdr-preview-pr-flow`
-- bundled_at: `2026-06-09T21:31:32.148894+00:00`
+- bundled_at: `2026-06-09T21:32:19.809856+00:00`
 - source_sha256: `b29774f997335c0055344549757432beeaea5f95765870b13e9cbb87813b466e`

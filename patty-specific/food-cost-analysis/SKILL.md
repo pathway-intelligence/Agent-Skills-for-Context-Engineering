@@ -1,3 +1,15 @@
+---
+name: food-cost-analysis
+description: "Auto-bundled skill from pathway-agents/menu-manager-sdk/.claude/skills/food-cost-analysis. Original lacked Hermes frontmatter; bundled copy adds discovery metadata."
+version: 1.0.0
+author: Pathway skill bundler
+license: UNLICENSED
+metadata:
+  hermes:
+    tags: [imported, bundled, normalized]
+    source_path: "pathway-agents/menu-manager-sdk/.claude/skills/food-cost-analysis"
+---
+
 # Skill: Food Cost Analysis
 
 This skill teaches you to reason like a food cost professional. Food cost % is the SINGLE MOST IMPORTANT metric for restaurant profitability.

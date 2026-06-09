@@ -2,5 +2,5 @@
 
 - kind: skill
 - source: `~/.hermes/skills/devops/webhook-subscriptions`
-- bundled_at: `2026-06-09T21:31:32.175091+00:00`
+- bundled_at: `2026-06-09T21:32:19.831817+00:00`
 - source_sha256: `7ef378b1c093a2ac4f66b0e9d08d5f2e3881f4e7b750d65771ab2bb4b9a2b5af`

@@ -2,5 +2,5 @@
 
 - kind: skill
 - source: `pathway-agents/menu-manager-sdk/.claude/skills/recipe-drafts`
-- bundled_at: `2026-06-09T21:31:32.391675+00:00`
+- bundled_at: `2026-06-09T21:32:20.054150+00:00`
 - source_sha256: `3554aa0371749685cf442edbbf3d0b5c2adfd278bc4387d7ef46619849ac25ff`

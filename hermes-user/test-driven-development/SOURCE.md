@@ -2,5 +2,5 @@
 
 - kind: skill
 - source: `~/.hermes/skills/software-development/test-driven-development`
-- bundled_at: `2026-06-09T21:31:32.368023+00:00`
+- bundled_at: `2026-06-09T21:32:20.030033+00:00`
 - source_sha256: `02385169889cc0e3308da100fda6a200287ebc4a5ce321cc99f400653bb43ccf`

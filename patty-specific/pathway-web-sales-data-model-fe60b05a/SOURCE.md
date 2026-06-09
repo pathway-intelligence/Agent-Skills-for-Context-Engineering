@@ -2,5 +2,5 @@
 
 - kind: skill
 - source: `pathway-web/.claude/skills/sales-data`
-- bundled_at: `2026-06-09T21:31:32.421121+00:00`
+- bundled_at: `2026-06-09T21:32:20.085794+00:00`
 - source_sha256: `f5bbd85336160cc3a380584ee430b5543d4957bf2993f5cb906ff31d711e1c47`

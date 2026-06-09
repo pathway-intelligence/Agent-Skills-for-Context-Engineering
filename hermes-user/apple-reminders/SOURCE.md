@@ -2,5 +2,5 @@
 
 - kind: skill
 - source: `~/.hermes/skills/apple/apple-reminders`
-- bundled_at: `2026-06-09T21:31:31.996224+00:00`
+- bundled_at: `2026-06-09T21:32:19.652004+00:00`
 - source_sha256: `53a861ecb691ff6c5501b7cba75754e77104fc6bef6d5429ab269a729a4ac305`
