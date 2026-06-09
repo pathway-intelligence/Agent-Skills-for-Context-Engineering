@@ -52,4 +52,5 @@ When the user says “easy but visually finely as possible,” do not overbuild.
 ## Reference notes
 
 - `references/pathway-fleet-dashboard-plugin.md` captures the Pathway fleet board pattern: `agents.json` config, 401-as-reachable health probes, local Patrick SSH tunnel, and verification commands.
+- `references/import-dashboard-plugin-into-skill-bundle.md` captures the import workflow for copying an existing dashboard plugin into a repo/skill bundle, wiring known endpoints, updating bundle manifests, syncing the live plugin, and verifying authenticated plugin API routes with the injected dashboard session token.
 - `references/hermes-native-visual-tokens.md` captures the native dashboard token/style recipe for making plugin UIs visually match Hermes instead of feeling like a separate app.

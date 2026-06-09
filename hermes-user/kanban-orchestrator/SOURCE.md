@@ -2,5 +2,5 @@
 
 - kind: skill
 - source: `~/.hermes/skills/devops/kanban-orchestrator`
-- bundled_at: `2026-06-09T21:32:19.807635+00:00`
+- bundled_at: `2026-06-09T21:40:25.117162+00:00`
 - source_sha256: `fa1b6bdb356107daa2817a84bb17f1b874b97a356d894fed93519cc93aa97c7e`

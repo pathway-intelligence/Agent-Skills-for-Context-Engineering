@@ -1,0 +1,236 @@
+{
+  "unlocks": {
+    "actually_read_the_logs": {
+      "evidence": null,
+      "first_tier": "Copper",
+      "unlocked_at": 1780925462
+    },
+    "autonomous_avalanche": {
+      "evidence": null,
+      "first_tier": "Silver",
+      "unlocked_at": 1780686096
+    },
+    "browser_possession": {
+      "evidence": null,
+      "first_tier": "Copper",
+      "unlocked_at": 1780686096
+    },
+    "claude_confidant": {
+      "evidence": null,
+      "first_tier": "Diamond",
+      "unlocked_at": 1780686096
+    },
+    "codex_conjurer": {
+      "evidence": null,
+      "first_tier": "Copper",
+      "unlocked_at": 1780686096
+    },
+    "config_surgeon": {
+      "evidence": null,
+      "first_tier": "Gold",
+      "unlocked_at": 1780686096
+    },
+    "context_dragon": {
+      "evidence": null,
+      "first_tier": "Copper",
+      "unlocked_at": 1780925462
+    },
+    "css_exorcist": {
+      "evidence": null,
+      "first_tier": "Copper",
+      "unlocked_at": 1780925462
+    },
+    "dependency_hell_tourist": {
+      "evidence": null,
+      "first_tier": null,
+      "unlocked_at": 1780686096
+    },
+    "docker_name_collision": {
+      "evidence": null,
+      "first_tier": "Copper",
+      "unlocked_at": 1780925462
+    },
+    "docs_archaeologist": {
+      "evidence": null,
+      "first_tier": "Copper",
+      "unlocked_at": 1780925462
+    },
+    "file_archaeologist": {
+      "evidence": null,
+      "first_tier": "Copper",
+      "unlocked_at": 1780686096
+    },
+    "five_model_flight": {
+      "evidence": null,
+      "first_tier": "Copper",
+      "unlocked_at": 1780686096
+    },
+    "forgot_the_env_var": {
+      "evidence": null,
+      "first_tier": "Copper",
+      "unlocked_at": 1780925462
+    },
+    "gateway_dweller": {
+      "evidence": null,
+      "first_tier": "Silver",
+      "unlocked_at": 1780925462
+    },
+    "gemini_cartographer": {
+      "evidence": null,
+      "first_tier": "Copper",
+      "unlocked_at": 1780686096
+    },
+    "image_whisperer": {
+      "evidence": null,
+      "first_tier": "Copper",
+      "unlocked_at": 1780925462
+    },
+    "let_him_cook": {
+      "evidence": {
+        "session_id": "20260603_172836_c3b0b2",
+        "title": "Connect Claude Agents SDK with Telegram Bot VM",
+        "value": 249
+      },
+      "first_tier": "Copper",
+      "unlocked_at": 1780686096
+    },
+    "marathon_operator": {
+      "evidence": null,
+      "first_tier": "Copper",
+      "unlocked_at": 1780686096
+    },
+    "model_hopper": {
+      "evidence": null,
+      "first_tier": "Copper",
+      "unlocked_at": 1780925462
+    },
+    "model_sommelier": {
+      "evidence": null,
+      "first_tier": "Diamond",
+      "unlocked_at": 1780686096
+    },
+    "one_character_fix": {
+      "evidence": null,
+      "first_tier": null,
+      "unlocked_at": 1780925462
+    },
+    "openrouter_enjoyer": {
+      "evidence": null,
+      "first_tier": "Copper",
+      "unlocked_at": 1780925462
+    },
+    "patch_wizard": {
+      "evidence": null,
+      "first_tier": "Copper",
+      "unlocked_at": 1780686096
+    },
+    "permission_denied_any_percent": {
+      "evidence": null,
+      "first_tier": "Silver",
+      "unlocked_at": 1780925462
+    },
+    "pixel_goblin": {
+      "evidence": null,
+      "first_tier": "Copper",
+      "unlocked_at": 1780925462
+    },
+    "plugin_goblin": {
+      "evidence": null,
+      "first_tier": "Copper",
+      "unlocked_at": 1780925462
+    },
+    "port_3000_taken": {
+      "evidence": null,
+      "first_tier": "Silver",
+      "unlocked_at": 1780686096
+    },
+    "provider_polyglot": {
+      "evidence": null,
+      "first_tier": "Silver",
+      "unlocked_at": 1780686096
+    },
+    "rebase_acrobat": {
+      "evidence": null,
+      "first_tier": "Diamond",
+      "unlocked_at": 1780686096
+    },
+    "red_text_connoisseur": {
+      "evidence": null,
+      "first_tier": "Copper",
+      "unlocked_at": 1780686096
+    },
+    "screenshot_hunter": {
+      "evidence": null,
+      "first_tier": "Gold",
+      "unlocked_at": 1780686096
+    },
+    "skill_issue_skill_created": {
+      "evidence": null,
+      "first_tier": "Copper",
+      "unlocked_at": 1780686096
+    },
+    "skillsmith": {
+      "evidence": null,
+      "first_tier": "Silver",
+      "unlocked_at": 1780925462
+    },
+    "stack_trace_sommelier": {
+      "evidence": null,
+      "first_tier": "Copper",
+      "unlocked_at": 1780686096
+    },
+    "subagent_commander": {
+      "evidence": null,
+      "first_tier": "Copper",
+      "unlocked_at": 1780925462
+    },
+    "supposed_to_be_quick": {
+      "evidence": {
+        "session_id": "20260603_094648_dcb344",
+        "title": "Connecting to Render MCP Server",
+        "value": 563
+      },
+      "first_tier": "Copper",
+      "unlocked_at": 1780686096
+    },
+    "terminal_goblin": {
+      "evidence": null,
+      "first_tier": "Copper",
+      "unlocked_at": 1780686096
+    },
+    "test_suite_tamer": {
+      "evidence": null,
+      "first_tier": "Diamond",
+      "unlocked_at": 1780686096
+    },
+    "the_fix_was_restarting": {
+      "evidence": null,
+      "first_tier": null,
+      "unlocked_at": 1780925462
+    },
+    "toolset_cartographer": {
+      "evidence": null,
+      "first_tier": "Diamond",
+      "unlocked_at": 1780686096
+    },
+    "vibe_architect": {
+      "evidence": {
+        "session_id": "20260607_011254_00cd39",
+        "title": "Patricia Architecture and Patrick Deployment #7",
+        "value": 508
+      },
+      "first_tier": "Copper",
+      "unlocked_at": 1780925462
+    },
+    "weekend_warrior": {
+      "evidence": null,
+      "first_tier": "Copper",
+      "unlocked_at": 1780925462
+    },
+    "yaml_colon_incident": {
+      "evidence": null,
+      "first_tier": "Copper",
+      "unlocked_at": 1780686096
+    }
+  }
+}

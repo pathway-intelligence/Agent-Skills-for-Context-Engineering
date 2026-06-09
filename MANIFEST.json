@@ -1,15 +1,17 @@
 {
-  "generated_at": "2026-06-09T21:32:20.161286+00:00",
+  "generated_at": "2026-06-09T21:40:25.472804+00:00",
   "org_root": "/Users/akash/Desktop/pathway",
   "hermes_skills_root": "/Users/akash/.hermes/skills",
+  "hermes_plugins_root": "/Users/akash/.hermes/plugins",
   "destination": "/Users/akash/Desktop/pathway/skills",
   "counts": {
-    "total": 271,
+    "total": 274,
     "by_kind": {
       "skill": 192,
       "claude-command": 70,
       "claude-agent": 4,
-      "context": 5
+      "context": 5,
+      "hermes-plugin": 3
     },
     "by_category": {
       "hermes-user": 141,
@@ -21,7 +23,8 @@
       "hermes-patrick": 11,
       "hermes-patty": 3,
       "claude-commands": 70,
-      "claude-agents": 4
+      "claude-agents": 4,
+      "plugins": 3
     }
   },
   "skip_rules": {
@@ -1203,7 +1206,7 @@
       "category": "hermes-user",
       "name": "hermes-agent-skill-authoring",
       "dest": "skills/hermes-user/hermes-agent-skill-authoring",
-      "sha256": "2073e4ba00452c494f3eff031ca7235d690f08702fe00fb0308c4a1587b4a22e"
+      "sha256": "cd31f2a1daad60f46889e9670dacb8dc2c276234eef8401d183b68ca1b44e83d"
     },
     {
       "kind": "skill",
@@ -1227,7 +1230,7 @@
       "category": "hermes-user",
       "name": "hermes-dashboard-plugins",
       "dest": "skills/hermes-user/hermes-dashboard-plugins",
-      "sha256": "cc730e704990868255781cd4da2946b3ca69f3f5b0a34c4706b9b1be03015b77"
+      "sha256": "4d8299526aaac14f2e0fcddf2667449dc83d01c0f65af296cdcd732419e487ec"
     },
     {
       "kind": "skill",
@@ -2220,6 +2223,30 @@
       "name": "sku-management",
       "dest": "skills/patty-specific/sku-management",
       "sha256": "e74985a9a10c9bd44c6911e68d8c1142e1a8862fc64d87bc8ebc1e8f43968e76"
+    },
+    {
+      "kind": "hermes-plugin",
+      "source": "~/.hermes/plugins/herdr-agent-state",
+      "category": "plugins",
+      "name": "herdr-agent-state",
+      "dest": "skills/plugins/herdr-agent-state",
+      "sha256": "50cdc8435497dbc2ab7e879c086cbfd8ae43cd38b29a50daf37c281242fe9258"
+    },
+    {
+      "kind": "hermes-plugin",
+      "source": "~/.hermes/plugins/hermes-achievements",
+      "category": "plugins",
+      "name": "hermes-achievements",
+      "dest": "skills/plugins/hermes-achievements",
+      "sha256": "6a111a6723d8f2bea3adb66f70e869d5d1aa7d080cfd6a00eb3cef4f96851e13"
+    },
+    {
+      "kind": "hermes-plugin",
+      "source": "~/.hermes/plugins/pathway-agents",
+      "category": "plugins",
+      "name": "pathway-agents",
+      "dest": "skills/plugins/pathway-agents",
+      "sha256": "9232a8844ffd5f99e875bbcac5505380accf6672346c0a146cd0db4aa0d12df2"
     }
   ]
 }

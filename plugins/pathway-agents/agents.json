@@ -1,0 +1,101 @@
+[
+  {
+    "id": "local-hermes",
+    "name": "Local Hermes",
+    "subtitle": "This machine's Hermes dashboard",
+    "kind": "Hermes dashboard",
+    "env": "local",
+    "dashboard_url": "http://127.0.0.1:9119",
+    "health_url": "http://127.0.0.1:9119/api/health",
+    "accent": "#38bdf8",
+    "tags": [
+      "local",
+      "control room",
+      "dashboard"
+    ]
+  },
+  {
+    "id": "patrick",
+    "name": "Patrick",
+    "subtitle": "Pathway coding orchestrator / Patapop fleet",
+    "kind": "Hermes dashboard",
+    "env": "prod",
+    "dashboard_url": "http://127.0.0.1:9120",
+    "health_url": "http://127.0.0.1:9120/api/health",
+    "remote_dashboard": "hermes-patrick.exe.xyz:9119",
+    "tunnel_command": "ssh -i ~/.ssh/id_exe -o IdentitiesOnly=yes -o ServerAliveInterval=30 -o ExitOnForwardFailure=yes -N -L 127.0.0.1:9120:127.0.0.1:9119 exedev@hermes-patrick.exe.xyz",
+    "accent": "#fb923c",
+    "tags": [
+      "orchestrator",
+      "remote tunnel",
+      "dashboard"
+    ]
+  },
+  {
+    "id": "patricia",
+    "name": "Patricia",
+    "subtitle": "Recruiting CRM / challenge brain",
+    "kind": "Hermes dashboard",
+    "env": "prod",
+    "dashboard_url": "http://127.0.0.1:9121",
+    "health_url": "http://127.0.0.1:9121/api/health",
+    "remote_dashboard": "patricia.exe.xyz:9119",
+    "tunnel_command": "ssh -i ~/.ssh/id_exe -o IdentitiesOnly=yes -o ServerAliveInterval=30 -o ExitOnForwardFailure=yes -N -L 127.0.0.1:9121:127.0.0.1:9119 exedev@patricia.exe.xyz",
+    "accent": "#a78bfa",
+    "tags": [
+      "crm",
+      "remote tunnel",
+      "dashboard"
+    ]
+  },
+  {
+    "id": "patty-erose",
+    "name": "Patty E+Rose",
+    "subtitle": "Restaurant ops agent VM / web Smart Mode target",
+    "kind": "Business agent",
+    "env": "prod",
+    "dashboard_url": "",
+    "health_url": "https://hermes-patty-erose.exe.xyz/health",
+    "service_url": "https://hermes-patty-erose.exe.xyz",
+    "accent": "#f472b6",
+    "tags": [
+      "business",
+      "exe.dev",
+      "service"
+    ]
+  },
+  {
+    "id": "patty-elt",
+    "name": "Patty ELT",
+    "subtitle": "Primary Render Patty Hermes service from June plan",
+    "kind": "Business agent",
+    "env": "prod",
+    "dashboard_url": "",
+    "health_url": "",
+    "render_service": "patty-hermes-ELT",
+    "render_service_id": "srv-d8f0srp9rddc73c62ovg",
+    "accent": "#34d399",
+    "tags": [
+      "business",
+      "render",
+      "needs URL"
+    ]
+  },
+  {
+    "id": "patty-ggiata",
+    "name": "Patty Ggiata",
+    "subtitle": "Render Patty Hermes service from June plan",
+    "kind": "Business agent",
+    "env": "prod",
+    "dashboard_url": "",
+    "health_url": "",
+    "render_service": "patty-hermes-ggiata",
+    "render_service_id": "srv-d8g41ndckfvc73e2jtng",
+    "accent": "#fbbf24",
+    "tags": [
+      "business",
+      "render",
+      "needs URL"
+    ]
+  }
+]

@@ -23,9 +23,10 @@ from dataclasses import dataclass, asdict
 from pathlib import Path
 from typing import Iterable
 
-ORG_ROOT = Path("/Users/akash/Desktop/pathway").resolve()
 DEST_ROOT = Path(__file__).resolve().parents[1]
-HERMES_SKILLS = (Path.home() / ".hermes" / "skills").resolve()
+ORG_ROOT = Path(os.environ.get("PATHWAY_ORG_ROOT", DEST_ROOT.parent)).expanduser().resolve()
+HERMES_SKILLS = Path(os.environ.get("HERMES_SKILLS_ROOT", Path.home() / ".hermes" / "skills")).expanduser().resolve()
+HERMES_PLUGINS = Path(os.environ.get("HERMES_PLUGINS_ROOT", Path.home() / ".hermes" / "plugins")).expanduser().resolve()
 
 SKIP_DIR_NAMES = {
     ".git",
@@ -63,6 +64,7 @@ GENERATED_ROOTS = {
     "pathway-web",
     "patty-specific",
     "misc",
+    "plugins",
 }
 
 @dataclass(frozen=True)
@@ -214,6 +216,26 @@ def unique_dest(category: str, base_name: str, source: Path, used: set[tuple[str
     return c, DEST_ROOT / category / c
 
 
+def copy_plugin_dir(plugin_dir: Path, used: set[tuple[str, str]]) -> Item:
+    category = "plugins"
+    final_name, dest = unique_dest(category, plugin_dir.name, plugin_dir, used)
+    shutil.copytree(
+        plugin_dir,
+        dest,
+        ignore=shutil.ignore_patterns(".git", "node_modules", "__pycache__", ".DS_Store", "*.pyc"),
+    )
+    source_note = dest / "SOURCE.md"
+    source_note.write_text(
+        f"# Source\n\n"
+        f"- kind: hermes-plugin\n"
+        f"- source: `{rel(plugin_dir)}`\n"
+        f"- bundled_at: `{dt.datetime.now(dt.UTC).isoformat()}`\n"
+        f"- source_sha256: `{tree_sha(plugin_dir)}`\n",
+        encoding="utf-8",
+    )
+    return Item("hermes-plugin", rel(plugin_dir), category, final_name, rel(dest), tree_sha(plugin_dir))
+
+
 def copy_skill_dir(skill_md: Path, used: set[tuple[str, str]]) -> Item:
     src_dir = skill_md.parent
     category = category_for(skill_md, "skill")
@@ -309,7 +331,7 @@ def clean_generated() -> None:
         manifest.unlink()
 
 
-def discover() -> tuple[list[Path], list[Path], list[Path], list[Path]]:
+def discover() -> tuple[list[Path], list[Path], list[Path], list[Path], list[Path]]:
     roots = [ORG_ROOT]
     if HERMES_SKILLS.exists():
         roots.append(HERMES_SKILLS)
@@ -317,6 +339,7 @@ def discover() -> tuple[list[Path], list[Path], list[Path], list[Path]]:
     claude_commands: list[Path] = []
     claude_agents: list[Path] = []
     contexts: list[Path] = []
+    plugin_dirs: list[Path] = []
     for f in walk_files(roots):
         if f.name == "SKILL.md":
             skill_files.append(f)
@@ -326,8 +349,12 @@ def discover() -> tuple[list[Path], list[Path], list[Path], list[Path]]:
             claude_agents.append(f)
         elif f.name in {"CLAUDE.md", "AGENTS.md"}:
             contexts.append(f)
+    if HERMES_PLUGINS.exists():
+        for child in sorted(HERMES_PLUGINS.iterdir()):
+            if child.is_dir() and not child.name.startswith("."):
+                plugin_dirs.append(child)
     # If both .agents/skills and .claude/skills are symlink/copy duplicates, keep both; provenance matters.
-    return sorted(skill_files), sorted(claude_commands), sorted(claude_agents), sorted(contexts)
+    return sorted(skill_files), sorted(claude_commands), sorted(claude_agents), sorted(contexts), sorted(plugin_dirs)
 
 
 def run_git(args: list[str], cwd: Path = DEST_ROOT, check: bool = True) -> subprocess.CompletedProcess[str]:
@@ -360,7 +387,7 @@ def main() -> int:
     clean_generated()
     used: set[tuple[str, str]] = set()
     items: list[Item] = []
-    skill_files, commands, agents, contexts = discover()
+    skill_files, commands, agents, contexts, plugin_dirs = discover()
     for f in skill_files:
         items.append(copy_skill_dir(f, used))
     for f in commands:
@@ -369,6 +396,8 @@ def main() -> int:
         items.append(write_wrapped_markdown("claude-agent", f, used))
     for f in contexts:
         items.append(write_wrapped_markdown("context", f, used))
+    for d in plugin_dirs:
+        items.append(copy_plugin_dir(d, used))
 
     by_category: dict[str, int] = {}
     by_kind: dict[str, int] = {}
@@ -379,6 +408,7 @@ def main() -> int:
         "generated_at": dt.datetime.now(dt.UTC).isoformat(),
         "org_root": str(ORG_ROOT),
         "hermes_skills_root": str(HERMES_SKILLS),
+        "hermes_plugins_root": str(HERMES_PLUGINS),
         "destination": str(DEST_ROOT),
         "counts": {"total": len(items), "by_kind": by_kind, "by_category": by_category},
         "skip_rules": {"dir_names": sorted(SKIP_DIR_NAMES), "path_parts": [list(x) for x in sorted(SKIP_PATH_PARTS)]},

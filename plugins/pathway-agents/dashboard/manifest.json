@@ -1,0 +1,11 @@
+{
+  "name": "pathway-agents",
+  "label": "Pathway Agents",
+  "description": "Fleet view for Pathway Hermes agents and dashboards.",
+  "icon": "Network",
+  "version": "0.1.0",
+  "tab": { "path": "/pathway-agents", "position": "after:analytics" },
+  "entry": "dist/index.js",
+  "css": "dist/style.css",
+  "api": "plugin_api.py"
+}

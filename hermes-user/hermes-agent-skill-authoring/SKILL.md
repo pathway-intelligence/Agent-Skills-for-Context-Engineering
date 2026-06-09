@@ -225,6 +225,33 @@ For a detailed recipe and wrapper template, see `references/claude-skill-command
 
 In an active Hermes TUI, run `/reload-skills` or start a fresh session.
 
+## Org-Wide Skill Bundling and Daily Sync
+
+Use this when the user asks to consolidate skills across multiple repos, agent frameworks, or generated skill folders into one maintained library. Treat this as a class-level bundling job, not a one-off copy operation.
+
+Recommended pattern:
+
+1. **Choose a bundle repo/root** such as `<org>/skills` and make it a git repo if it is not one already.
+2. **Write a deterministic sync script** instead of hand-copying. It should:
+   - scan org roots plus `~/.hermes/skills` when requested;
+   - discover Hermes/Claude/agent skills via `SKILL.md`;
+   - discover `.claude/commands/*.md` and `.claude/agents/*.md` and wrap them as valid Hermes skills;
+   - discover `CLAUDE.md` / `AGENTS.md` as context-wrapper skills;
+   - write a manifest with source path, kind, category, destination, and source hash;
+   - add a `SOURCE.md` or equivalent provenance file to copied skill dirs.
+3. **Skip rotten duplicates and generated trash** by default: `.git`, `node_modules`, build/cache dirs, virtualenvs, and especially `.claude/worktrees/**`. Claude worktrees are usually stale snapshots; importing them pollutes the library with duplicates.
+4. **Route by domain before generic categories.** If paths or names mention a product/domain such as Patty, Patrick, invoices, purchases, SKUs, sales, restaurants, etc., place them into that domain bundle rather than a generic imported folder. Commands/agents can stay in `claude-commands` / `claude-agents` because the wrapper name and manifest preserve source provenance.
+5. **Normalize invalid source skills only in the bundle copy.** If a discovered `SKILL.md` lacks Hermes frontmatter, prepend synthetic frontmatter in the bundled copy with `author: Pathway skill bundler` (or equivalent), `source_path`, and `tags: [imported, bundled, normalized]`. Do not silently mutate the source repo unless the user asked.
+6. **Automate sync + commit with Hermes cron when launchd/system schedulers are fussy.** Put a shell wrapper under `~/.hermes/scripts/`, then create a `cronjob` with `no_agent=True`, `script=<wrapper>`, `deliver=local`, and a cron schedule. The wrapper should run the sync script, `git add`, commit if changed, and log to the bundle repo. Use launchd only when you actually need macOS-native scheduling; background automation from Hermes is simpler and avoids macOS Full Disk Access surprises.
+7. **Verify the pantry is cooked:** run the sync once, validate every bundled `SKILL.md` starts with frontmatter and has `name` + `description`, inspect manifest counts, check `git status --short`, and confirm the cron job is scheduled.
+
+Pitfalls:
+
+- Do not recursively ingest the generated bundle repo into itself.
+- Do not assume auto-commit means auto-push; report clearly when no git remote is configured.
+- BSD/macOS `date` may not support GNU flags like `date -Is`; use `date '+%Y-%m-%dT%H:%M:%S%z'` in portable shell wrappers.
+- If a scheduler fails due to local macOS permission state, capture the working automation route, not a permanent claim that the scheduler/tool is broken.
+
 ## Editing Existing In-Repo Skills
 
 - **Small fix (typo, added pitfall, tightened trigger):** `skill_manage(action='patch', name=..., old_string=..., new_string=...)` works fine on in-repo skills.

@@ -2,5 +2,5 @@
 
 - kind: skill
 - source: `patricia/centaur-overlay/.agents/skills/patricia-workflow-authoring`
-- bundled_at: `2026-06-09T21:32:20.093395+00:00`
+- bundled_at: `2026-06-09T21:40:25.395433+00:00`
 - source_sha256: `275728f173615f3562c75abf89d62fec2d6a06274a50b707634ba0077b60f8c2`
