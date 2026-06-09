@@ -1,0 +1,2226 @@
+{
+  "generated_at": "2026-06-09T21:29:36.270711+00:00",
+  "org_root": "/Users/akash/Desktop/pathway",
+  "hermes_skills_root": "/Users/akash/.hermes/skills",
+  "destination": "/Users/akash/Desktop/pathway/skills",
+  "counts": {
+    "total": 271,
+    "by_kind": {
+      "skill": 192,
+      "claude-command": 70,
+      "claude-agent": 4,
+      "context": 5
+    },
+    "by_category": {
+      "misc": 137,
+      "patty-specific": 16,
+      "agent-skills": 1,
+      "pathway-agents": 1,
+      "pathway-web": 21,
+      "patricia-specific": 2,
+      "hermes-patrick": 11,
+      "hermes-patty": 3,
+      "claude-commands": 70,
+      "claude-agents": 4,
+      "context": 5
+    }
+  },
+  "skip_rules": {
+    "dir_names": [
+      ".git",
+      ".mypy_cache",
+      ".next",
+      ".pytest_cache",
+      ".ruff_cache",
+      ".turbo",
+      ".venv",
+      ".vercel",
+      "__pycache__",
+      "build",
+      "coverage",
+      "dist",
+      "node_modules",
+      "venv"
+    ],
+    "path_parts": [
+      [
+        ".claude",
+        "worktrees"
+      ],
+      [
+        "pathway",
+        "skills"
+      ]
+    ]
+  },
+  "items": [
+    {
+      "kind": "skill",
+      "source": "my-video/.agents/skills/remotion-best-practices",
+      "category": "agent-skills",
+      "name": "remotion-best-practices",
+      "dest": "skills/agent-skills/remotion-best-practices",
+      "sha256": "a7b49d4256a1365f31c9ff90482798436937494b535d51102bd0453789b7d8d1"
+    },
+    {
+      "kind": "claude-agent",
+      "source": "pathway-agents/.claude/agents/patty-web.md",
+      "category": "claude-agents",
+      "name": "pathway-agents-patty-web",
+      "dest": "skills/claude-agents/pathway-agents-patty-web",
+      "sha256": "7fabb9195cb5c12b357d17b27eb25bb9ef004effa4fb9bcfc13e0cdf2ced76f9"
+    },
+    {
+      "kind": "claude-agent",
+      "source": "pathway-agents/.claude/agents/security-auditor.md",
+      "category": "claude-agents",
+      "name": "pathway-agents-security-auditor",
+      "dest": "skills/claude-agents/pathway-agents-security-auditor",
+      "sha256": "430550fc602946afa1c76525a2c1088017470f8c30907719bcdff36966101914"
+    },
+    {
+      "kind": "claude-agent",
+      "source": "pathway-web/.claude/agents/patty-web.md",
+      "category": "claude-agents",
+      "name": "pathway-web-patty-web",
+      "dest": "skills/claude-agents/pathway-web-patty-web",
+      "sha256": "7fabb9195cb5c12b357d17b27eb25bb9ef004effa4fb9bcfc13e0cdf2ced76f9"
+    },
+    {
+      "kind": "claude-agent",
+      "source": "pathway-web/.claude/agents/security-auditor.md",
+      "category": "claude-agents",
+      "name": "pathway-web-security-auditor",
+      "dest": "skills/claude-agents/pathway-web-security-auditor",
+      "sha256": "430550fc602946afa1c76525a2c1088017470f8c30907719bcdff36966101914"
+    },
+    {
+      "kind": "claude-command",
+      "source": "pathway-agents/menu-manager-sdk/.claude/commands/dish-issue-review.md",
+      "category": "claude-commands",
+      "name": "menu-manager-sdk-dish-issue-review",
+      "dest": "skills/claude-commands/menu-manager-sdk-dish-issue-review",
+      "sha256": "896ed1c92fb49e5dd407d9d8a6a4792b7d7effca37f2ad809542d4051b64e874"
+    },
+    {
+      "kind": "claude-command",
+      "source": "pathway-agents/menu-manager-sdk/.claude/commands/food-cost-insights.md",
+      "category": "claude-commands",
+      "name": "menu-manager-sdk-food-cost-insights",
+      "dest": "skills/claude-commands/menu-manager-sdk-food-cost-insights",
+      "sha256": "3f783326fe765a609cb384a56c36b442f28a8c3aa7bc18e6c3f43d2c1fc79ce3"
+    },
+    {
+      "kind": "claude-command",
+      "source": "pathway-agents/menu-manager-sdk/.claude/commands/inventory-session-review.md",
+      "category": "claude-commands",
+      "name": "menu-manager-sdk-inventory-session-review",
+      "dest": "skills/claude-commands/menu-manager-sdk-inventory-session-review",
+      "sha256": "ac690a6e21c1f6b690df2a38733d748852db65e4d99f3ef2733840a8b0fa948b"
+    },
+    {
+      "kind": "claude-command",
+      "source": "pathway-agents/menu-manager-sdk/.claude/commands/labor.md",
+      "category": "claude-commands",
+      "name": "menu-manager-sdk-labor",
+      "dest": "skills/claude-commands/menu-manager-sdk-labor",
+      "sha256": "cbe5e27d26de69899207e690afb3f2802a22ef2855f5c2031ccc152db98efa34"
+    },
+    {
+      "kind": "claude-command",
+      "source": "pathway-agents/menu-manager-sdk/.claude/commands/menu_report.md",
+      "category": "claude-commands",
+      "name": "menu-manager-sdk-menu-report",
+      "dest": "skills/claude-commands/menu-manager-sdk-menu-report",
+      "sha256": "84f85332b8de1f388f4867cd9872d7dbc27660ff70db6a7c77bb9235a6431e20"
+    },
+    {
+      "kind": "claude-command",
+      "source": "pathway-agents/menu-manager-sdk/.claude/commands/movers.md",
+      "category": "claude-commands",
+      "name": "menu-manager-sdk-movers",
+      "dest": "skills/claude-commands/menu-manager-sdk-movers",
+      "sha256": "eb807845ecd98bc380675087ba3ada29ce6224d6d36720bd6e75ae124e28da93"
+    },
+    {
+      "kind": "claude-command",
+      "source": "pathway-agents/menu-manager-sdk/.claude/commands/pricing.md",
+      "category": "claude-commands",
+      "name": "menu-manager-sdk-pricing",
+      "dest": "skills/claude-commands/menu-manager-sdk-pricing",
+      "sha256": "bf6ac0180bd1ce7770930663c5cb7bed9fb2842a835a523a94119b1e7d2570dc"
+    },
+    {
+      "kind": "claude-command",
+      "source": "pathway-agents/menu-manager-sdk/.claude/commands/purchase_insights.md",
+      "category": "claude-commands",
+      "name": "menu-manager-sdk-purchase-insights",
+      "dest": "skills/claude-commands/menu-manager-sdk-purchase-insights",
+      "sha256": "2306e56a5ea6ec90a0485f0fe7046aa140b5994088fcff498789394acebbe6c8"
+    },
+    {
+      "kind": "claude-command",
+      "source": "pathway-agents/menu-manager-sdk/.claude/commands/recipe_costing.md",
+      "category": "claude-commands",
+      "name": "menu-manager-sdk-recipe-costing",
+      "dest": "skills/claude-commands/menu-manager-sdk-recipe-costing",
+      "sha256": "47e425daeed75008eeb833707c27d66988d79b6eb316747e4f7885d7a260f71b"
+    },
+    {
+      "kind": "claude-command",
+      "source": "pathway-agents/menu-manager-sdk/.claude/commands/review-recipe.md",
+      "category": "claude-commands",
+      "name": "menu-manager-sdk-review-recipe",
+      "dest": "skills/claude-commands/menu-manager-sdk-review-recipe",
+      "sha256": "296532d48ff1e62e70a658ad2e31eef1f1d4462ba2a9a20d53d3ead4571dc40c"
+    },
+    {
+      "kind": "claude-command",
+      "source": "pathway-agents/menu-manager-sdk/.claude/commands/review-sku.md",
+      "category": "claude-commands",
+      "name": "menu-manager-sdk-review-sku",
+      "dest": "skills/claude-commands/menu-manager-sdk-review-sku",
+      "sha256": "8de4ad8ba33ec4a9594a094ca2052af02a8a1fa80a614608e8880fc4a9e53188"
+    },
+    {
+      "kind": "claude-command",
+      "source": "pathway-agents/menu-manager-sdk/.claude/commands/review-sku-batch.md",
+      "category": "claude-commands",
+      "name": "menu-manager-sdk-review-sku-batch",
+      "dest": "skills/claude-commands/menu-manager-sdk-review-sku-batch",
+      "sha256": "e723f9b97d23d9d94f3add1f6317e601e4ae296e306af97b4e9f0840221a7dcd"
+    },
+    {
+      "kind": "claude-command",
+      "source": "pathway-agents/menu-manager-sdk/.claude/commands/sales.md",
+      "category": "claude-commands",
+      "name": "menu-manager-sdk-sales",
+      "dest": "skills/claude-commands/menu-manager-sdk-sales",
+      "sha256": "d0c20398a535b25164b95cd2bedf5c2f83efe058ef6bdd040f03dd40bfe962b6"
+    },
+    {
+      "kind": "claude-command",
+      "source": "pathway-agents/menu-manager-sdk/.claude/commands/sales_daypart.md",
+      "category": "claude-commands",
+      "name": "menu-manager-sdk-sales-daypart",
+      "dest": "skills/claude-commands/menu-manager-sdk-sales-daypart",
+      "sha256": "c75afa281b7bd9ae9ea734594fc0bdf7b6e687273deaa98de2ee626e829ee935"
+    },
+    {
+      "kind": "claude-command",
+      "source": "pathway-agents/menu-manager-sdk/.claude/commands/sales_per_employee.md",
+      "category": "claude-commands",
+      "name": "menu-manager-sdk-sales-per-employee",
+      "dest": "skills/claude-commands/menu-manager-sdk-sales-per-employee",
+      "sha256": "582db7a0bfefab67d567ba6f90a0cab9cee4fa13d167c40625c333e63f06259d"
+    },
+    {
+      "kind": "claude-command",
+      "source": "pathway-agents/menu-manager-sdk/.claude/commands/sales_preview.md",
+      "category": "claude-commands",
+      "name": "menu-manager-sdk-sales-preview",
+      "dest": "skills/claude-commands/menu-manager-sdk-sales-preview",
+      "sha256": "15d911effac31db59616439e0bd949c978e697d1d8adc57dfc2739988ae8ec0a"
+    },
+    {
+      "kind": "claude-command",
+      "source": "pathway-agents/menu-manager-sdk/.claude/commands/weather.md",
+      "category": "claude-commands",
+      "name": "menu-manager-sdk-weather",
+      "dest": "skills/claude-commands/menu-manager-sdk-weather",
+      "sha256": "139a451c030286f7f2ff05c023a291b3ee567741591df4fb5a3fefc03d4cf08c"
+    },
+    {
+      "kind": "claude-command",
+      "source": "pathway-agents/menu-manager-sdk/.claude/commands/yaag.md",
+      "category": "claude-commands",
+      "name": "menu-manager-sdk-yaag",
+      "dest": "skills/claude-commands/menu-manager-sdk-yaag",
+      "sha256": "4357a5409b4cfdaf6a0d7b3005b4c0b5e8276b9ac6f09e71d33cc3a8495d333c"
+    },
+    {
+      "kind": "claude-command",
+      "source": "pathway-agents/.claude/commands/abhi.md",
+      "category": "claude-commands",
+      "name": "pathway-agents-abhi",
+      "dest": "skills/claude-commands/pathway-agents-abhi",
+      "sha256": "0c5c9bfee62e0bbc064e7b944d5d681ee236e40df786bf321ca295123d0fd914"
+    },
+    {
+      "kind": "claude-command",
+      "source": "pathway-agents/.claude/commands/context.md",
+      "category": "claude-commands",
+      "name": "pathway-agents-context",
+      "dest": "skills/claude-commands/pathway-agents-context",
+      "sha256": "5c6ca0bd86a307fe56104ff61aad5b9a19bc007f1e0afb43e6d8a76976f17423"
+    },
+    {
+      "kind": "claude-command",
+      "source": "pathway-agents/.claude/commands/db_context.md",
+      "category": "claude-commands",
+      "name": "pathway-agents-db-context",
+      "dest": "skills/claude-commands/pathway-agents-db-context",
+      "sha256": "a98bb83f0890ef429534b165a1ce899b6ca748d22f568f4ac5e14641c0eb89cd"
+    },
+    {
+      "kind": "claude-command",
+      "source": "pathway-agents/.claude/commands/debug_mode.md",
+      "category": "claude-commands",
+      "name": "pathway-agents-debug-mode",
+      "dest": "skills/claude-commands/pathway-agents-debug-mode",
+      "sha256": "8bbbb22af98cd624c82b79444255e2fdb47871622e77cbfdcc7f52c572d51013"
+    },
+    {
+      "kind": "claude-command",
+      "source": "pathway-agents/.claude/commands/deep_breath.md",
+      "category": "claude-commands",
+      "name": "pathway-agents-deep-breath",
+      "dest": "skills/claude-commands/pathway-agents-deep-breath",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "kind": "claude-command",
+      "source": "pathway-agents/.claude/commands/eng.md",
+      "category": "claude-commands",
+      "name": "pathway-agents-eng",
+      "dest": "skills/claude-commands/pathway-agents-eng",
+      "sha256": "9e50dbd43e742dbbfb009b91848423b1f1df447ceb412eabe810e96e6163918b"
+    },
+    {
+      "kind": "claude-command",
+      "source": "pathway-agents/.claude/commands/get_context.md",
+      "category": "claude-commands",
+      "name": "pathway-agents-get-context",
+      "dest": "skills/claude-commands/pathway-agents-get-context",
+      "sha256": "5c6ca0bd86a307fe56104ff61aad5b9a19bc007f1e0afb43e6d8a76976f17423"
+    },
+    {
+      "kind": "claude-command",
+      "source": "pathway-agents/.claude/commands/linear.md",
+      "category": "claude-commands",
+      "name": "pathway-agents-linear",
+      "dest": "skills/claude-commands/pathway-agents-linear",
+      "sha256": "560e7757341f3ed80cef22a39be542b3a012c2761d0eae575ee8dd4acc9a21c2"
+    },
+    {
+      "kind": "claude-command",
+      "source": "pathway-agents/.claude/commands/movers.md",
+      "category": "claude-commands",
+      "name": "pathway-agents-movers",
+      "dest": "skills/claude-commands/pathway-agents-movers",
+      "sha256": "24bf8d98c7f93af04b830774d24ea094eb650613b3ec62b77a29c2a731160e80"
+    },
+    {
+      "kind": "claude-command",
+      "source": "pathway-agents/.claude/commands/patty-read.md",
+      "category": "claude-commands",
+      "name": "pathway-agents-patty-read",
+      "dest": "skills/claude-commands/pathway-agents-patty-read",
+      "sha256": "4b1bbbe28a106653d645a03d83e1eb05eb4b3f2bee393884a0b61b18b194e703"
+    },
+    {
+      "kind": "claude-command",
+      "source": "pathway-agents/.claude/commands/pm.md",
+      "category": "claude-commands",
+      "name": "pathway-agents-pm",
+      "dest": "skills/claude-commands/pathway-agents-pm",
+      "sha256": "e787d7cbbfed24f749f49828d87c2e31c4fa50d8375db105aaed332b6eaa36a6"
+    },
+    {
+      "kind": "claude-command",
+      "source": "pathway-agents/.claude/commands/review-recipe.md",
+      "category": "claude-commands",
+      "name": "pathway-agents-review-recipe",
+      "dest": "skills/claude-commands/pathway-agents-review-recipe",
+      "sha256": "0ec5708366a31a88deb6ee5fec4f3734e44fda32fb6dc0b39c98c503342d62ab"
+    },
+    {
+      "kind": "claude-command",
+      "source": "pathway-agents/.claude/commands/spec.md",
+      "category": "claude-commands",
+      "name": "pathway-agents-spec",
+      "dest": "skills/claude-commands/pathway-agents-spec",
+      "sha256": "6f3d5c2f538ef285f96789c9ffc086360aae2833709aee8c882620979e0c31e2"
+    },
+    {
+      "kind": "claude-command",
+      "source": "pathway-agents/.claude/commands/yaag.md",
+      "category": "claude-commands",
+      "name": "pathway-agents-yaag",
+      "dest": "skills/claude-commands/pathway-agents-yaag",
+      "sha256": "f7835491d4b86f0859bcc79eb2ae7d73ed6f7ba54120d6d12493eae761583509"
+    },
+    {
+      "kind": "claude-command",
+      "source": "pathway-web/.claude/commands/bugbash-report.md",
+      "category": "claude-commands",
+      "name": "pathway-web-bugbash-report",
+      "dest": "skills/claude-commands/pathway-web-bugbash-report",
+      "sha256": "3882bb662c43c402143756aa11ea9d4510f741fa6ce877a1a7a0d4eab46542dc"
+    },
+    {
+      "kind": "claude-command",
+      "source": "pathway-web/.claude/commands/check-intro-emails.md",
+      "category": "claude-commands",
+      "name": "pathway-web-check-intro-emails",
+      "dest": "skills/claude-commands/pathway-web-check-intro-emails",
+      "sha256": "294bb599f9ec334091ede450d0ada3f40e21542c4fa877446a768ce5a4d8eabd"
+    },
+    {
+      "kind": "claude-command",
+      "source": "pathway-web/.claude/commands/code_review.md",
+      "category": "claude-commands",
+      "name": "pathway-web-code-review",
+      "dest": "skills/claude-commands/pathway-web-code-review",
+      "sha256": "3a8a306c43fcf3a2be18ad2a475434524c3e20e2cd8a10c2ffd23f6a3c9c18cd"
+    },
+    {
+      "kind": "claude-command",
+      "source": "pathway-web/.claude/commands/codex_review.md",
+      "category": "claude-commands",
+      "name": "pathway-web-codex-review",
+      "dest": "skills/claude-commands/pathway-web-codex-review",
+      "sha256": "913fec9c19faabe01ca17fb967a914a654f456f2070de4c0fe1575ea2f8bd08f"
+    },
+    {
+      "kind": "claude-command",
+      "source": "pathway-web/.claude/commands/codex_spec_review.md",
+      "category": "claude-commands",
+      "name": "pathway-web-codex-spec-review",
+      "dest": "skills/claude-commands/pathway-web-codex-spec-review",
+      "sha256": "73607f92dfcedfff5fdf019d3052558ed98e685a81c76db2ccc2c173d18616be"
+    },
+    {
+      "kind": "claude-command",
+      "source": "pathway-web/.claude/commands/context.md",
+      "category": "claude-commands",
+      "name": "pathway-web-context",
+      "dest": "skills/claude-commands/pathway-web-context",
+      "sha256": "5c6ca0bd86a307fe56104ff61aad5b9a19bc007f1e0afb43e6d8a76976f17423"
+    },
+    {
+      "kind": "claude-command",
+      "source": "pathway-web/.claude/commands/data_hat.md",
+      "category": "claude-commands",
+      "name": "pathway-web-data-hat",
+      "dest": "skills/claude-commands/pathway-web-data-hat",
+      "sha256": "73b0c3230ffe9d4abd3de9c4ee2ca34a1a43dc8acbe86f10afff5cacc7c27c5f"
+    },
+    {
+      "kind": "claude-command",
+      "source": "pathway-web/.claude/commands/db_context.md",
+      "category": "claude-commands",
+      "name": "pathway-web-db-context",
+      "dest": "skills/claude-commands/pathway-web-db-context",
+      "sha256": "01f180aa5c0419805f24daf0570e0a7952d4f2e59adf7fe6171b8d6976b12c13"
+    },
+    {
+      "kind": "claude-command",
+      "source": "pathway-web/.claude/commands/get_context.md",
+      "category": "claude-commands",
+      "name": "pathway-web-get-context",
+      "dest": "skills/claude-commands/pathway-web-get-context",
+      "sha256": "5c6ca0bd86a307fe56104ff61aad5b9a19bc007f1e0afb43e6d8a76976f17423"
+    },
+    {
+      "kind": "claude-command",
+      "source": "pathway-web/.claude/commands/linear.md",
+      "category": "claude-commands",
+      "name": "pathway-web-linear",
+      "dest": "skills/claude-commands/pathway-web-linear",
+      "sha256": "560e7757341f3ed80cef22a39be542b3a012c2761d0eae575ee8dd4acc9a21c2"
+    },
+    {
+      "kind": "claude-command",
+      "source": "pathway-web/.claude/commands/never-do-that-again.md",
+      "category": "claude-commands",
+      "name": "pathway-web-never-do-that-again",
+      "dest": "skills/claude-commands/pathway-web-never-do-that-again",
+      "sha256": "df9433b965008b62597b9bd76288e280402e8761758e65e9594b7def9592318b"
+    },
+    {
+      "kind": "claude-command",
+      "source": "pathway-web/.claude/commands/open-prs.md",
+      "category": "claude-commands",
+      "name": "pathway-web-open-prs",
+      "dest": "skills/claude-commands/pathway-web-open-prs",
+      "sha256": "9cc95a1963206a6cb783dc7efa475c62391445e8d08473bc6ea109f9c4042f74"
+    },
+    {
+      "kind": "claude-command",
+      "source": "pathway-web/.claude/commands/respond-intro-emails.md",
+      "category": "claude-commands",
+      "name": "pathway-web-respond-intro-emails",
+      "dest": "skills/claude-commands/pathway-web-respond-intro-emails",
+      "sha256": "b7b5ed8fef0865168e72752006021ee6a8ee503c368267a4dcb1e07763b12180"
+    },
+    {
+      "kind": "claude-command",
+      "source": "pathway-web/.claude/commands/shipped-review.md",
+      "category": "claude-commands",
+      "name": "pathway-web-shipped-review",
+      "dest": "skills/claude-commands/pathway-web-shipped-review",
+      "sha256": "cc4e07bbf30799b9a7b7dae662f36f133f5f4684bda9aa4e18a6eab0adc007b8"
+    },
+    {
+      "kind": "claude-command",
+      "source": "pathway-web/.claude/commands/spec.md",
+      "category": "claude-commands",
+      "name": "pathway-web-spec",
+      "dest": "skills/claude-commands/pathway-web-spec",
+      "sha256": "f3835d6cde713aec37635aa07f18cf223843b9cc7b411d095e22cef0ff4439cd"
+    },
+    {
+      "kind": "claude-command",
+      "source": "pathway-web/.claude/commands/tests.md",
+      "category": "claude-commands",
+      "name": "pathway-web-tests",
+      "dest": "skills/claude-commands/pathway-web-tests",
+      "sha256": "afa98bd279f84c4030dafb43d436c12a6315b9a3719a04371ee6473c86f16d49"
+    },
+    {
+      "kind": "claude-command",
+      "source": "pathway-web/.claude/commands/validation.md",
+      "category": "claude-commands",
+      "name": "pathway-web-validation",
+      "dest": "skills/claude-commands/pathway-web-validation",
+      "sha256": "15da8a1e8980c18e8abd9435370ef41cb4c51990979af2661dc7318dc80446a8"
+    },
+    {
+      "kind": "claude-command",
+      "source": "patricia/.claude/commands/abhi.md",
+      "category": "claude-commands",
+      "name": "patricia-abhi",
+      "dest": "skills/claude-commands/patricia-abhi",
+      "sha256": "0c5c9bfee62e0bbc064e7b944d5d681ee236e40df786bf321ca295123d0fd914"
+    },
+    {
+      "kind": "claude-command",
+      "source": "patricia/.claude/commands/codex_review.md",
+      "category": "claude-commands",
+      "name": "patricia-codex-review",
+      "dest": "skills/claude-commands/patricia-codex-review",
+      "sha256": "913fec9c19faabe01ca17fb967a914a654f456f2070de4c0fe1575ea2f8bd08f"
+    },
+    {
+      "kind": "claude-command",
+      "source": "patricia/.claude/commands/context.md",
+      "category": "claude-commands",
+      "name": "patricia-context",
+      "dest": "skills/claude-commands/patricia-context",
+      "sha256": "5c6ca0bd86a307fe56104ff61aad5b9a19bc007f1e0afb43e6d8a76976f17423"
+    },
+    {
+      "kind": "claude-command",
+      "source": "patricia/.claude/commands/db_context.md",
+      "category": "claude-commands",
+      "name": "patricia-db-context",
+      "dest": "skills/claude-commands/patricia-db-context",
+      "sha256": "a98bb83f0890ef429534b165a1ce899b6ca748d22f568f4ac5e14641c0eb89cd"
+    },
+    {
+      "kind": "claude-command",
+      "source": "patricia/.claude/commands/debug_mode.md",
+      "category": "claude-commands",
+      "name": "patricia-debug-mode",
+      "dest": "skills/claude-commands/patricia-debug-mode",
+      "sha256": "8bbbb22af98cd624c82b79444255e2fdb47871622e77cbfdcc7f52c572d51013"
+    },
+    {
+      "kind": "claude-command",
+      "source": "patricia/.claude/commands/deep_breath.md",
+      "category": "claude-commands",
+      "name": "patricia-deep-breath",
+      "dest": "skills/claude-commands/patricia-deep-breath",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "kind": "claude-command",
+      "source": "patricia/.claude/commands/eng.md",
+      "category": "claude-commands",
+      "name": "patricia-eng",
+      "dest": "skills/claude-commands/patricia-eng",
+      "sha256": "9e50dbd43e742dbbfb009b91848423b1f1df447ceb412eabe810e96e6163918b"
+    },
+    {
+      "kind": "claude-command",
+      "source": "patricia/.claude/commands/get_context.md",
+      "category": "claude-commands",
+      "name": "patricia-get-context",
+      "dest": "skills/claude-commands/patricia-get-context",
+      "sha256": "5c6ca0bd86a307fe56104ff61aad5b9a19bc007f1e0afb43e6d8a76976f17423"
+    },
+    {
+      "kind": "claude-command",
+      "source": "patricia/.claude/commands/gws-create-user.md",
+      "category": "claude-commands",
+      "name": "patricia-gws-create-user",
+      "dest": "skills/claude-commands/patricia-gws-create-user",
+      "sha256": "f9ef2eb041d88ddab240af3ebe99c1328a45e597a2a4ca02f185abb78a1eeb0f"
+    },
+    {
+      "kind": "claude-command",
+      "source": "patricia/.claude/commands/gws-onboard-client.md",
+      "category": "claude-commands",
+      "name": "patricia-gws-onboard-client",
+      "dest": "skills/claude-commands/patricia-gws-onboard-client",
+      "sha256": "ce8f7cb58cf85302f3fbbb5e28249d25393dd391e5e77c8a5385566b072a84b5"
+    },
+    {
+      "kind": "claude-command",
+      "source": "patricia/.claude/commands/linear.md",
+      "category": "claude-commands",
+      "name": "patricia-linear",
+      "dest": "skills/claude-commands/patricia-linear",
+      "sha256": "560e7757341f3ed80cef22a39be542b3a012c2761d0eae575ee8dd4acc9a21c2"
+    },
+    {
+      "kind": "claude-command",
+      "source": "patricia/.claude/commands/movers.md",
+      "category": "claude-commands",
+      "name": "patricia-movers",
+      "dest": "skills/claude-commands/patricia-movers",
+      "sha256": "24bf8d98c7f93af04b830774d24ea094eb650613b3ec62b77a29c2a731160e80"
+    },
+    {
+      "kind": "claude-command",
+      "source": "patricia/.claude/commands/patty-read.md",
+      "category": "claude-commands",
+      "name": "patricia-patty-read",
+      "dest": "skills/claude-commands/patricia-patty-read",
+      "sha256": "4b1bbbe28a106653d645a03d83e1eb05eb4b3f2bee393884a0b61b18b194e703"
+    },
+    {
+      "kind": "claude-command",
+      "source": "patricia/.claude/commands/pm.md",
+      "category": "claude-commands",
+      "name": "patricia-pm",
+      "dest": "skills/claude-commands/patricia-pm",
+      "sha256": "e787d7cbbfed24f749f49828d87c2e31c4fa50d8375db105aaed332b6eaa36a6"
+    },
+    {
+      "kind": "claude-command",
+      "source": "patricia/.claude/commands/process-call.md",
+      "category": "claude-commands",
+      "name": "patricia-process-call",
+      "dest": "skills/claude-commands/patricia-process-call",
+      "sha256": "a802b1d916e2f4df9b15d083048447c3fc8b7d55f5183bd151dc7689b4102ee6"
+    },
+    {
+      "kind": "claude-command",
+      "source": "patricia/.claude/commands/review-recipe.md",
+      "category": "claude-commands",
+      "name": "patricia-review-recipe",
+      "dest": "skills/claude-commands/patricia-review-recipe",
+      "sha256": "0ec5708366a31a88deb6ee5fec4f3734e44fda32fb6dc0b39c98c503342d62ab"
+    },
+    {
+      "kind": "claude-command",
+      "source": "patricia/.claude/commands/spec.md",
+      "category": "claude-commands",
+      "name": "patricia-spec",
+      "dest": "skills/claude-commands/patricia-spec",
+      "sha256": "6f3d5c2f538ef285f96789c9ffc086360aae2833709aee8c882620979e0c31e2"
+    },
+    {
+      "kind": "claude-command",
+      "source": "patricia/.claude/commands/tests.md",
+      "category": "claude-commands",
+      "name": "patricia-tests",
+      "dest": "skills/claude-commands/patricia-tests",
+      "sha256": "afa98bd279f84c4030dafb43d436c12a6315b9a3719a04371ee6473c86f16d49"
+    },
+    {
+      "kind": "claude-command",
+      "source": "patricia/.claude/commands/yaag.md",
+      "category": "claude-commands",
+      "name": "patricia-yaag",
+      "dest": "skills/claude-commands/patricia-yaag",
+      "sha256": "f7835491d4b86f0859bcc79eb2ae7d73ed6f7ba54120d6d12493eae761583509"
+    },
+    {
+      "kind": "claude-command",
+      "source": "patty/.claude/commands/linear.md",
+      "category": "claude-commands",
+      "name": "patty-linear",
+      "dest": "skills/claude-commands/patty-linear",
+      "sha256": "9650712d1acc9934bbacd44ab28f859c18158503c51d0ad3bb83bf12a4b18430"
+    },
+    {
+      "kind": "claude-command",
+      "source": "patty/.claude/commands/patty-read.md",
+      "category": "claude-commands",
+      "name": "patty-patty-read",
+      "dest": "skills/claude-commands/patty-patty-read",
+      "sha256": "4b1bbbe28a106653d645a03d83e1eb05eb4b3f2bee393884a0b61b18b194e703"
+    },
+    {
+      "kind": "context",
+      "source": "pathway-agents/CLAUDE.md",
+      "category": "context",
+      "name": "pathway-agents-claude",
+      "dest": "skills/context/pathway-agents-claude",
+      "sha256": "62df5c74fed075888e53bd09ba1038c54910415592bfd29af10ecfa00a0c212b"
+    },
+    {
+      "kind": "context",
+      "source": "pathway-web/AGENTS.md",
+      "category": "context",
+      "name": "pathway-web-agents",
+      "dest": "skills/context/pathway-web-agents",
+      "sha256": "344ed438c563fd528c31291130f1c142c43bc13467d10937a610b20ef26ceae5"
+    },
+    {
+      "kind": "context",
+      "source": "pathway-web/CLAUDE.md",
+      "category": "context",
+      "name": "pathway-web-claude",
+      "dest": "skills/context/pathway-web-claude",
+      "sha256": "a94e3cd57c985968e193b3c463581b6b4fee38cf61e76925434fb0f96fe05e5a"
+    },
+    {
+      "kind": "context",
+      "source": "patricia/CLAUDE.md",
+      "category": "context",
+      "name": "patricia-claude",
+      "dest": "skills/context/patricia-claude",
+      "sha256": "5f38d1d18bf776cfdaf334cd8adff9a5c3a0c9f65e27ead7aa13a3579be470e2"
+    },
+    {
+      "kind": "context",
+      "source": "patty/CLAUDE.md",
+      "category": "context",
+      "name": "patty-claude",
+      "dest": "skills/context/patty-claude",
+      "sha256": "e081a92ad11db9bb0a989a12ef0b0d9d529d61049618534c1c61c76ffc202f26"
+    },
+    {
+      "kind": "skill",
+      "source": "patricia/hermes-patrick/skills/patapop-coding-worker",
+      "category": "hermes-patrick",
+      "name": "patapop-coding-worker",
+      "dest": "skills/hermes-patrick/patapop-coding-worker",
+      "sha256": "9948003630463d9c0b56a92aae9a3930e7b19f134b2430d85cfbf56b424647d1"
+    },
+    {
+      "kind": "skill",
+      "source": "patricia/hermes-patrick/skills/patapop-reviewer",
+      "category": "hermes-patrick",
+      "name": "patapop-reviewer",
+      "dest": "skills/hermes-patrick/patapop-reviewer",
+      "sha256": "96247d86880e346c2d7003328810b3c1a703f6ff0b9a17f4ce1022068ee9e771"
+    },
+    {
+      "kind": "skill",
+      "source": "patricia/hermes-patrick/skills/software-development/pathway-engineering-context",
+      "category": "hermes-patrick",
+      "name": "pathway-engineering-context",
+      "dest": "skills/hermes-patrick/pathway-engineering-context",
+      "sha256": "ffbfc1bd7d7a0e71711a2b7f707945b060cd3e337f93ee834e0e44381caa47e7"
+    },
+    {
+      "kind": "skill",
+      "source": "patricia/hermes-patrick/skills/patrick-diagnose",
+      "category": "hermes-patrick",
+      "name": "patrick-diagnose",
+      "dest": "skills/hermes-patrick/patrick-diagnose",
+      "sha256": "bdcce3a2363afcf11a3b313e3eace98d86c03ce8d062ef76665b9f648b8f5097"
+    },
+    {
+      "kind": "skill",
+      "source": "patricia/hermes-patrick/skills/patrick-handoff",
+      "category": "hermes-patrick",
+      "name": "patrick-handoff",
+      "dest": "skills/hermes-patrick/patrick-handoff",
+      "sha256": "a4b04427807d26ab1173ad4a835dd632fa2c424d0517e6cd4d32d140c28ff423"
+    },
+    {
+      "kind": "skill",
+      "source": "patricia/hermes-patrick/skills/patrick-kanban-orchestrator",
+      "category": "hermes-patrick",
+      "name": "patrick-kanban-orchestrator",
+      "dest": "skills/hermes-patrick/patrick-kanban-orchestrator",
+      "sha256": "db6ba0cdbbe34f2cdbc528cc7039e01943e80efbfb74f4e8e9251a1a8ed740e5"
+    },
+    {
+      "kind": "skill",
+      "source": "patricia/hermes-patrick/skills/patrick-review",
+      "category": "hermes-patrick",
+      "name": "patrick-review",
+      "dest": "skills/hermes-patrick/patrick-review",
+      "sha256": "ae53e3709f54b7cf9d34175bee092cdef2a1d1deac83cabc2b02f1257c110737"
+    },
+    {
+      "kind": "skill",
+      "source": "patricia/hermes-patrick/skills/patrick-tdd",
+      "category": "hermes-patrick",
+      "name": "patrick-tdd",
+      "dest": "skills/hermes-patrick/patrick-tdd",
+      "sha256": "58d8b71b469da2df6a324966269d9b20489e07a5b4487bc4ddffc11e3cf06487"
+    },
+    {
+      "kind": "skill",
+      "source": "patricia/hermes-patrick/skills/patrick-to-issues",
+      "category": "hermes-patrick",
+      "name": "patrick-to-issues",
+      "dest": "skills/hermes-patrick/patrick-to-issues",
+      "sha256": "f1648ce129a035d934f35dacf26f2dfcbeaa5fad7a2e70a844152aa86d53896c"
+    },
+    {
+      "kind": "skill",
+      "source": "patricia/hermes-patrick/skills/patrick-triage",
+      "category": "hermes-patrick",
+      "name": "patrick-triage",
+      "dest": "skills/hermes-patrick/patrick-triage",
+      "sha256": "b0af17c34df67635edb6414979ec4e6ee9b653fbd3f50844573a525b99fe6098"
+    },
+    {
+      "kind": "skill",
+      "source": "patricia/hermes-patrick/skills/patrick-zoom-out",
+      "category": "hermes-patrick",
+      "name": "patrick-zoom-out",
+      "dest": "skills/hermes-patrick/patrick-zoom-out",
+      "sha256": "c18eaf1d7dd25ec7ef2ab6cbbf82e8955e06423d8bd681f373e73328e65f9875"
+    },
+    {
+      "kind": "skill",
+      "source": "patty/hermes-patty/skills/patty-pdf-reports",
+      "category": "hermes-patty",
+      "name": "patty-pdf-reports",
+      "dest": "skills/hermes-patty/patty-pdf-reports",
+      "sha256": "db614c43b0fde469923caea89909e9b5bfed5b2bfb28735a297b60d3d500f53d"
+    },
+    {
+      "kind": "skill",
+      "source": "patty/hermes-patty/skills/patty-purchase-data",
+      "category": "hermes-patty",
+      "name": "patty-purchase-data",
+      "dest": "skills/hermes-patty/patty-purchase-data",
+      "sha256": "9029889648cc1892e44f1fa023c80f3a0b1530f84c02a46f70da17192b6fd62c"
+    },
+    {
+      "kind": "skill",
+      "source": "patty/hermes-patty/skills/patty-sales-data",
+      "category": "hermes-patty",
+      "name": "patty-sales-data",
+      "dest": "skills/hermes-patty/patty-sales-data",
+      "sha256": "63325202e516c902095e1dba91413199d948d2796abf96b74ecd92f845527839"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/productivity/airtable",
+      "category": "misc",
+      "name": "airtable",
+      "dest": "skills/misc/airtable",
+      "sha256": "2bc85c58df57bf109fe4406e91c0374926b0a639cd15e432c38825dfed87fbf6"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/apple/apple-notes",
+      "category": "misc",
+      "name": "apple-notes",
+      "dest": "skills/misc/apple-notes",
+      "sha256": "73a81df608c79d2b70d1f43d35a4bce66eca6edd2ce22d0b69d44264035122b3"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/apple/apple-reminders",
+      "category": "misc",
+      "name": "apple-reminders",
+      "dest": "skills/misc/apple-reminders",
+      "sha256": "53a861ecb691ff6c5501b7cba75754e77104fc6bef6d5429ab269a729a4ac305"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/creative/architecture-diagram",
+      "category": "misc",
+      "name": "architecture-diagram",
+      "dest": "skills/misc/architecture-diagram",
+      "sha256": "7fb9288cd31a8d419ab858368f16a2eb5ef166fac7e499524a31dd8daea13c00"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/research/arxiv",
+      "category": "misc",
+      "name": "arxiv",
+      "dest": "skills/misc/arxiv",
+      "sha256": "e96411bf1a846d7d769aca34143e45b1bf88f3d32c16f8279c380420227c991e"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/creative/ascii-art",
+      "category": "misc",
+      "name": "ascii-art",
+      "dest": "skills/misc/ascii-art",
+      "sha256": "0622bc01c1494f13a2ae06fcb0bc19bfc42e13eabca858d27637e2fb174153c4"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/creative/ascii-video",
+      "category": "misc",
+      "name": "ascii-video",
+      "dest": "skills/misc/ascii-video",
+      "sha256": "abece008606e656cedaba3de432f2c5f312f694d671d208553b3561938b69f86"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/mlops/models/audiocraft",
+      "category": "misc",
+      "name": "audiocraft-audio-generation",
+      "dest": "skills/misc/audiocraft-audio-generation",
+      "sha256": "84df7e9a79f71696003d81728777f11c5c4068a0abdd0f9c904f8ab20a772f8c"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/creative/baoyu-article-illustrator",
+      "category": "misc",
+      "name": "baoyu-article-illustrator",
+      "dest": "skills/misc/baoyu-article-illustrator",
+      "sha256": "32f12d4389447100abbb5991a42fcff2f43db767540caea1737354f8a489085f"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/creative/baoyu-comic",
+      "category": "misc",
+      "name": "baoyu-comic",
+      "dest": "skills/misc/baoyu-comic",
+      "sha256": "5a9f0fb07eafeeacbcd46d4c2d836f11e4fb797ed59b0222d9d614dd5c24eecd"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/creative/baoyu-infographic",
+      "category": "misc",
+      "name": "baoyu-infographic",
+      "dest": "skills/misc/baoyu-infographic",
+      "sha256": "7ea0ef937798a261bc1032d3b4585e86ee84ef29fbbbaae02a728d39279027e2"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/research/blogwatcher",
+      "category": "misc",
+      "name": "blogwatcher",
+      "dest": "skills/misc/blogwatcher",
+      "sha256": "23adfd9effa30fbb23bd7b6c2fd59b0e51244f9b89d937628575a5d02d5c997c"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/devops/bug-explainer-nvim-pane",
+      "category": "misc",
+      "name": "bug-explainer-nvim-pane",
+      "dest": "skills/misc/bug-explainer-nvim-pane",
+      "sha256": "6edb8c70cfabffd5efb18a8e17643f50d236af32ec1207f18623aaa4585d41cb"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/imported-claude-repo-commands/bugbash-report",
+      "category": "misc",
+      "name": "bugbash-report",
+      "dest": "skills/misc/bugbash-report",
+      "sha256": "15a43aa3917b8a0cfffa1e11cfda790d9575803b2e971f252efa4f0f9821abfc"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/devops/business-scoped-hermes-render-gateways",
+      "category": "misc",
+      "name": "business-scoped-hermes-render-gateways",
+      "dest": "skills/misc/business-scoped-hermes-render-gateways",
+      "sha256": "9c5e97faf314d837bf45077eeadd6d664372cb35862f1ca93fd33562d3e6f417"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/imported-claude-repo-commands/check-intro-emails",
+      "category": "misc",
+      "name": "check-intro-emails",
+      "dest": "skills/misc/check-intro-emails",
+      "sha256": "bdb8cc4750ce86bb95bd8f771a7f8dc765da8048b613367c9ca7be375c101e86"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/autonomous-ai-agents/claude-code",
+      "category": "misc",
+      "name": "claude-code",
+      "dest": "skills/misc/claude-code",
+      "sha256": "fef18b4b16b66839f3929e15616a60cbc3ecbf4faed111585ebcb51d3e10fc17"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/creative/claude-design",
+      "category": "misc",
+      "name": "claude-design",
+      "dest": "skills/misc/claude-design",
+      "sha256": "713b9688b14e7fffea8038c77792500b458fdb7f8512c200020d21be0b1c7366"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/imported-claude-repo-commands/code_review",
+      "category": "misc",
+      "name": "code-review",
+      "dest": "skills/misc/code-review",
+      "sha256": "5d53406f3eeef816cbef4a33d5dae9bdeae4f9a56054fecd081a40da736ee559"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/github/codebase-inspection",
+      "category": "misc",
+      "name": "codebase-inspection",
+      "dest": "skills/misc/codebase-inspection",
+      "sha256": "5aed240eba9845706b4234425593212b05ca47eee1c60e90797779751789693a"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/autonomous-ai-agents/codex",
+      "category": "misc",
+      "name": "codex",
+      "dest": "skills/misc/codex",
+      "sha256": "5cd8c4cbf27f22f48498ae177a79aecc91085630b208d86aec06f006c7faaa08"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/imported-claude-repo-commands/codex_review",
+      "category": "misc",
+      "name": "codex-review",
+      "dest": "skills/misc/codex-review",
+      "sha256": "6723e502a60e73628c9fb50bd64d91bdef60fec67dcd6b64d76b30cd89faa7df"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/imported-claude-repo-commands/codex_spec_review",
+      "category": "misc",
+      "name": "codex-spec-review",
+      "dest": "skills/misc/codex-spec-review",
+      "sha256": "0cf0a9388cd51eea669adc10343adfb28ea5f17e84c8b16bae7588b075197997"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/devops/coding-agent-deployment",
+      "category": "misc",
+      "name": "coding-agent-deployment",
+      "dest": "skills/misc/coding-agent-deployment",
+      "sha256": "9007d5138e2ced973ad333991daf7cd9349e06993bf4b0213b2bc41731504265"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/creative/comfyui",
+      "category": "misc",
+      "name": "comfyui",
+      "dest": "skills/misc/comfyui",
+      "sha256": "21704728b76643daaecb3ea4ce209f26f0ea432434e5f368c2169f62d485ad33"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/imported-claude-repo-commands/context",
+      "category": "misc",
+      "name": "context",
+      "dest": "skills/misc/context",
+      "sha256": "df52344e281728afcf50c7e0aac95abbe3c8ae068e9e4a10e9cdc004d20afd45"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/imported-claude-repo-commands/data_hat",
+      "category": "misc",
+      "name": "data-hat",
+      "dest": "skills/misc/data-hat",
+      "sha256": "763582d81c613c5b62d9fd887c3bb6125813597d573ff498c8ee3db96617cfc6"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/imported-claude-repo-commands/db_context",
+      "category": "misc",
+      "name": "db-context",
+      "dest": "skills/misc/db-context",
+      "sha256": "3d6caab28b1ecc6fcd84f39d2f8d7a1c6f92a87741bd3819d87479287b8f21d8"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/software-development/debugging-hermes-tui-commands",
+      "category": "misc",
+      "name": "debugging-hermes-tui-commands",
+      "dest": "skills/misc/debugging-hermes-tui-commands",
+      "sha256": "2ba1e1b975f76ebebafff0e51447566bb0fabcd44852dc2a63161d1cde844567"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/software-development/derived-state-staleness-reconcile",
+      "category": "misc",
+      "name": "derived-state-staleness-reconcile",
+      "dest": "skills/misc/derived-state-staleness-reconcile",
+      "sha256": "82ff431b076c19fc37d1637adeaef478e00443472acf8b957f726b65031f7b16"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/creative/design-md",
+      "category": "misc",
+      "name": "design-md",
+      "dest": "skills/misc/design-md",
+      "sha256": "8688793e50fe5415e2017589f0a4063c7934b07448bf891cba2ec7cdfc3b6ec1"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/dogfood",
+      "category": "misc",
+      "name": "dogfood",
+      "dest": "skills/misc/dogfood",
+      "sha256": "0134d8b398fc708f58a208326d01f2dc680dfae8671a8b32519aa1f3a0b6acb5"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/mlops/research/dspy",
+      "category": "misc",
+      "name": "dspy",
+      "dest": "skills/misc/dspy",
+      "sha256": "eed8df1d7735fa5ed5f6fb6a08485945266a4eea2de9816a0d6b8423f0e53e6e"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/devops/escalate-to-worktree",
+      "category": "misc",
+      "name": "escalate-to-worktree",
+      "dest": "skills/misc/escalate-to-worktree",
+      "sha256": "6dee30e6caa6d24f47c17be171102b66a95f2aefa6fc5b1176082bcec9560c6b"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/mlops/evaluation/lm-evaluation-harness",
+      "category": "misc",
+      "name": "evaluating-llms-harness",
+      "dest": "skills/misc/evaluating-llms-harness",
+      "sha256": "5ad064e25bdb85d402595c6a408afa0eac21a65ab7c2a228fc7a324dae3b78bf"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/creative/excalidraw",
+      "category": "misc",
+      "name": "excalidraw",
+      "dest": "skills/misc/excalidraw",
+      "sha256": "a203ff6d8802cc2391d1ea7cc7b72e419faf9e78d65f3c78ce3475b29c2a5fd5"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/software-development/expo-mobile-apps",
+      "category": "misc",
+      "name": "expo-mobile-apps",
+      "dest": "skills/misc/expo-mobile-apps",
+      "sha256": "1c181650da534e20ebf5a8234714242f19fc1c491f64207e9eab2869f8cf1a67"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/mobile/expo-react-native-apps",
+      "category": "misc",
+      "name": "expo-react-native-apps",
+      "dest": "skills/misc/expo-react-native-apps",
+      "sha256": "b2f0010104cd47f6437cfa5787bc4bd14b035da9cee3d46906ce15a8bbbc12cf"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/apple/findmy",
+      "category": "misc",
+      "name": "findmy",
+      "dest": "skills/misc/findmy",
+      "sha256": "ddff964d35ee5d3f15e3e16e7cef4aac6eb7edac14e10e443efc4839d21f2692"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/devops/gateway-platform-onboarding",
+      "category": "misc",
+      "name": "gateway-platform-onboarding",
+      "dest": "skills/misc/gateway-platform-onboarding",
+      "sha256": "c03104173e3286eb4824447f7caaf5d9ed3a96401fccbc464ab6e1f35cac049e"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/imported-claude-repo-commands/get_context",
+      "category": "misc",
+      "name": "get-context",
+      "dest": "skills/misc/get-context",
+      "sha256": "5ddf5b0e9f5f0e494632df51d611d057c0f0220c79332bb1bd6c604224344eb2"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/media/gif-search",
+      "category": "misc",
+      "name": "gif-search",
+      "dest": "skills/misc/gif-search",
+      "sha256": "0f4ef5561b224fd3474dcc3db44afdb265654e2574a8a444724100122c484297"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/github/github-auth",
+      "category": "misc",
+      "name": "github-auth",
+      "dest": "skills/misc/github-auth",
+      "sha256": "02e2cc4f5ae260c5d53d74c2c242e1c2bd01af83f42d45932363dfefe1702807"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/github/github-code-review",
+      "category": "misc",
+      "name": "github-code-review",
+      "dest": "skills/misc/github-code-review",
+      "sha256": "5b70a7d41c44d4c0aead92abff9287249d68dff174e18ad2ed503040fe9a640f"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/github/github-issues",
+      "category": "misc",
+      "name": "github-issues",
+      "dest": "skills/misc/github-issues",
+      "sha256": "fb80b6180ebf52a0ce9f7b6b5a145f72d6a15d241c1ec4d7d141ee6829fb9953"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/github/github-pr-workflow",
+      "category": "misc",
+      "name": "github-pr-workflow",
+      "dest": "skills/misc/github-pr-workflow",
+      "sha256": "111f6c7170b089cab87ea97d11f9e0f0c658a93b2d9a4290d75bcec963d4ccc0"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/github/github-repo-management",
+      "category": "misc",
+      "name": "github-repo-management",
+      "dest": "skills/misc/github-repo-management",
+      "sha256": "ea4688738a4e0cda492f2bccf744fa287abf0974dac5285845d0089b251fb65d"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/red-teaming/godmode",
+      "category": "misc",
+      "name": "godmode",
+      "dest": "skills/misc/godmode",
+      "sha256": "aefc4e16fea9df5707de6c839a962843f3603d8a586f5d99db13d15fd6d71e7b"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/productivity/google-workspace",
+      "category": "misc",
+      "name": "google-workspace",
+      "dest": "skills/misc/google-workspace",
+      "sha256": "2305c75595dc198e10e690be709e2a454a96a1481c476ac58b85c835048fd04d"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/grill-with-docs",
+      "category": "misc",
+      "name": "grill-with-docs",
+      "dest": "skills/misc/grill-with-docs",
+      "sha256": "c6702d9250d13e63483fff54f6cedfd37d6bd3d4c2b4f814badd2d60466de671"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/media/heartmula",
+      "category": "misc",
+      "name": "heartmula",
+      "dest": "skills/misc/heartmula",
+      "sha256": "e9b8c1248da9c2c20053459a9060ac95d53ecef1b5bdddca8edc23c04b2b35ef"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/devops/herdr",
+      "category": "misc",
+      "name": "herdr",
+      "dest": "skills/misc/herdr",
+      "sha256": "92a2d05562715d00a81af44d88d807e9ddaf4b6fe8ae5f8e2c510209819e7ebd"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/devops/herdr-environment",
+      "category": "misc",
+      "name": "herdr-environment",
+      "dest": "skills/misc/herdr-environment",
+      "sha256": "c94e229d5a188f526fba61c3dd6b187e98e796c8f4971e9a782db959c6d833d0"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/autonomous-ai-agents/hermes-agent",
+      "category": "misc",
+      "name": "hermes-agent",
+      "dest": "skills/misc/hermes-agent",
+      "sha256": "b045bc3e196dc2b4811d51afaceda56b8e735b4740e2df4f0c2829a01d581c57"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/software-development/hermes-agent-skill-authoring",
+      "category": "misc",
+      "name": "hermes-agent-skill-authoring",
+      "dest": "skills/misc/hermes-agent-skill-authoring",
+      "sha256": "2073e4ba00452c494f3eff031ca7235d690f08702fe00fb0308c4a1587b4a22e"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/devops/hermes-coding-agent-deployment",
+      "category": "misc",
+      "name": "hermes-coding-agent-deployment",
+      "dest": "skills/misc/hermes-coding-agent-deployment",
+      "sha256": "0850fe8f4be37f78afd2917102babc9711fe63bc31ef23b3c8a3468b7ad83f10"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/software-development/hermes-dashboard-plugin-design",
+      "category": "misc",
+      "name": "hermes-dashboard-plugin-design",
+      "dest": "skills/misc/hermes-dashboard-plugin-design",
+      "sha256": "f7070bcb078fd3147db7f3af69a5b516e6db100069a8875142bcb9e6044bf349"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/software-development/hermes-dashboard-plugins",
+      "category": "misc",
+      "name": "hermes-dashboard-plugins",
+      "dest": "skills/misc/hermes-dashboard-plugins",
+      "sha256": "cc730e704990868255781cd4da2946b3ca69f3f5b0a34c4706b9b1be03015b77"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/productivity/linear",
+      "category": "misc",
+      "name": "hermes-linear",
+      "dest": "skills/misc/hermes-linear",
+      "sha256": "cb11f9a35c189a592307cdb105095e9eb716a5af3cdcacf684865cc2acfe4ef5"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/creative/hermes-native-ui-design",
+      "category": "misc",
+      "name": "hermes-native-ui-design",
+      "dest": "skills/misc/hermes-native-ui-design",
+      "sha256": "9ad9c36421f05c45b36ab9199e479a9539b155dcf463ea51067f870b38ae9df5"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/software-development/hermes-s6-container-supervision",
+      "category": "misc",
+      "name": "hermes-s6-container-supervision",
+      "dest": "skills/misc/hermes-s6-container-supervision",
+      "sha256": "d69b3c0c99d88e7e95f55caa0df467bd958e90678d73420f7d902070b9120534"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/email/himalaya",
+      "category": "misc",
+      "name": "himalaya",
+      "dest": "skills/misc/himalaya",
+      "sha256": "d042f8f8bd1153f77a38053309204fa4209c0ce1e5c62b7d67993ec0abe2ef71"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/mlops/huggingface-hub",
+      "category": "misc",
+      "name": "huggingface-hub",
+      "dest": "skills/misc/huggingface-hub",
+      "sha256": "fa94317d8233c0e0c01f5ef5e0d6e44657afc8a2bd9d821dce037fd970e98f6a"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/creative/humanizer",
+      "category": "misc",
+      "name": "humanizer",
+      "dest": "skills/misc/humanizer",
+      "sha256": "ca486109824c4620de52a8f3830e56df443aa48fd0e0ae0bf317275d81c3aefb"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/creative/creative-ideation",
+      "category": "misc",
+      "name": "ideation",
+      "dest": "skills/misc/ideation",
+      "sha256": "ac853cd491c8624f5a7db234822240707785e2f1f8b4d1c03070bd45681edd79"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/apple/imessage",
+      "category": "misc",
+      "name": "imessage",
+      "dest": "skills/misc/imessage",
+      "sha256": "31b1d40f615964c00892b65644b0d6cef670035040f57b5b1fc8ef89e129e84e"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/imported-claude-repo/integration-nextjs-app-router",
+      "category": "misc",
+      "name": "integration-nextjs-app-router",
+      "dest": "skills/misc/integration-nextjs-app-router",
+      "sha256": "6b1114d9cd8b4eb22bdb0e597cba7d929868cc6f8022e65f32e50bc8bcec7201"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/productivity/internal-report-previews",
+      "category": "misc",
+      "name": "internal-report-previews",
+      "dest": "skills/misc/internal-report-previews",
+      "sha256": "5998ab89d541d043a1ae70f18000eee11b3d3008a0235960e5e40946b87bc7ad"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/data-science/jupyter-live-kernel",
+      "category": "misc",
+      "name": "jupyter-live-kernel",
+      "dest": "skills/misc/jupyter-live-kernel",
+      "sha256": "5eb40567439d0504900866aeafa547a6085f50ffa68be07d3277f0b1c16fe2ae"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/autonomous-ai-agents/kanban-codex-lane",
+      "category": "misc",
+      "name": "kanban-codex-lane",
+      "dest": "skills/misc/kanban-codex-lane",
+      "sha256": "bc029017ade22cf9eb634ed755f4120d1820d153f3c9185ba5671ba66fd54e35"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/devops/kanban-orchestrator",
+      "category": "misc",
+      "name": "kanban-orchestrator",
+      "dest": "skills/misc/kanban-orchestrator",
+      "sha256": "fa1b6bdb356107daa2817a84bb17f1b874b97a356d894fed93519cc93aa97c7e"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/devops/kanban-worker",
+      "category": "misc",
+      "name": "kanban-worker",
+      "dest": "skills/misc/kanban-worker",
+      "sha256": "d4c4e70dece718d7711342b39c1ade72b1b2f8e554c6a6ff6532ca2689cec1d2"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/imported-claude-repo-commands/linear",
+      "category": "misc",
+      "name": "linear",
+      "dest": "skills/misc/linear",
+      "sha256": "14867b5774d57ef5be0877ac5d078ba1146c7056980a07597377f3e80fbaa27d"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/mlops/inference/llama-cpp",
+      "category": "misc",
+      "name": "llama-cpp",
+      "dest": "skills/misc/llama-cpp",
+      "sha256": "d09d4f8f2774ddd6c28c80900e2b1a4ec78322f8b6512c21c6dedb9231202df7"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/research/llm-wiki",
+      "category": "misc",
+      "name": "llm-wiki",
+      "dest": "skills/misc/llm-wiki",
+      "sha256": "567154ae818247eade9ef07347384820fdb5a92743df8de57e5d472a9075bbd6"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/apple/macos-computer-use",
+      "category": "misc",
+      "name": "macos-computer-use",
+      "dest": "skills/misc/macos-computer-use",
+      "sha256": "30e1059f2b71a4d8141e05fe61eac840ccde62f25c991682d7bdaaaf615e76b9"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/creative/manim-video",
+      "category": "misc",
+      "name": "manim-video",
+      "dest": "skills/misc/manim-video",
+      "sha256": "861b209946f4696f01b45bcf96463734f108676f9ed7ffe8d5e8d63da13d39dc"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/productivity/maps",
+      "category": "misc",
+      "name": "maps",
+      "dest": "skills/misc/maps",
+      "sha256": "32746d159f9d78302ce4b962a5467a8931254a9b129ab665892addc6e349aec4"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/gaming/minecraft-modpack-server",
+      "category": "misc",
+      "name": "minecraft-modpack-server",
+      "dest": "skills/misc/minecraft-modpack-server",
+      "sha256": "7b280be63bf365e98ee8c32b574d323101d63ead46e7934e8a17d9daf89742e2"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/software-development/multi-tenant-agent-isolation",
+      "category": "misc",
+      "name": "multi-tenant-agent-isolation",
+      "dest": "skills/misc/multi-tenant-agent-isolation",
+      "sha256": "9cb2e5604fb229f392b9abc3aecc282d521e0ce4ed30797b7fcdf191d2a6b90e"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/productivity/nano-pdf",
+      "category": "misc",
+      "name": "nano-pdf",
+      "dest": "skills/misc/nano-pdf",
+      "sha256": "2abe830f0ef935e60a4bdb138161bd4534e4b393481e361ed31f084e7b818c7b"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/mcp/native-mcp",
+      "category": "misc",
+      "name": "native-mcp",
+      "dest": "skills/misc/native-mcp",
+      "sha256": "f57d524186e2f6dbbd2af97bbe8d953bf54c254decda8a7c4b9fc03c19920124"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/imported-claude-repo-commands/never-do-that-again",
+      "category": "misc",
+      "name": "never-do-that-again",
+      "dest": "skills/misc/never-do-that-again",
+      "sha256": "f50ef8803f35e3171b25ffe652719b6157e3b756e26b11012d75c8b6091b4740"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/software-development/nextjs-app-conventions",
+      "category": "misc",
+      "name": "nextjs-app-conventions",
+      "dest": "skills/misc/nextjs-app-conventions",
+      "sha256": "cba85417bc879b621d4be4311d24c7f15a2f1f361e8aabd821f14ace42319615"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/software-development/node-inspect-debugger",
+      "category": "misc",
+      "name": "node-inspect-debugger",
+      "dest": "skills/misc/node-inspect-debugger",
+      "sha256": "0e25db08b20925cc864a5b91e1dcfcebf1ec5fa31d4845edd9d6a6044a71fe18"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/productivity/notion",
+      "category": "misc",
+      "name": "notion",
+      "dest": "skills/misc/notion",
+      "sha256": "98bfccaef84ba1d9dbeb7328a30232cef57d96e761ee4739819637876df164b2"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/mlops/inference/obliteratus",
+      "category": "misc",
+      "name": "obliteratus",
+      "dest": "skills/misc/obliteratus",
+      "sha256": "499c64f75c35522fa0f13359a6a4e357286379715b4dee25bd317ce0166270e1"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/note-taking/obsidian",
+      "category": "misc",
+      "name": "obsidian",
+      "dest": "skills/misc/obsidian",
+      "sha256": "757b5f08836aaa346ad7db597b1d57d221a3d7229ac856d848eb99a454527042"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/productivity/ocr-and-documents",
+      "category": "misc",
+      "name": "ocr-and-documents",
+      "dest": "skills/misc/ocr-and-documents",
+      "sha256": "38aea6795fefd40e8e0ba1ae670c3a4f66e9853ccbd22c1a4f5e4e9a553b8177"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/imported-claude-repo-commands/open-prs",
+      "category": "misc",
+      "name": "open-prs",
+      "dest": "skills/misc/open-prs",
+      "sha256": "87c3ddf0ece3ae96ba736ce4c1295fa546d294b04c82171dfe4d93d58ccdcbcb"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/autonomous-ai-agents/opencode",
+      "category": "misc",
+      "name": "opencode",
+      "dest": "skills/misc/opencode",
+      "sha256": "843019fd291c0bdb52f718537bfd84272da6252ac6bb06bd89703f2fc15fd67a"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/smart-home/openhue",
+      "category": "misc",
+      "name": "openhue",
+      "dest": "skills/misc/openhue",
+      "sha256": "9d78ad339fc1a8112fba5e1d5cb264410b9c7cc694c25da6e69ddded6168ab3f"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/creative/p5js",
+      "category": "misc",
+      "name": "p5js",
+      "dest": "skills/misc/p5js",
+      "sha256": "a44157a17340c441260c1442801212ec4416d7dad9ee4609845512179a823e38"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/productivity/package-tracking",
+      "category": "misc",
+      "name": "package-tracking",
+      "dest": "skills/misc/package-tracking",
+      "sha256": "0e3bea9b5cbab3f0ee3543448b2e5945b4584f8e560958d7f7d8266480d94562"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/devops/pathway-herdr-preview-pr-flow",
+      "category": "misc",
+      "name": "pathway-herdr-preview-pr-flow",
+      "dest": "skills/misc/pathway-herdr-preview-pr-flow",
+      "sha256": "b29774f997335c0055344549757432beeaea5f95765870b13e9cbb87813b466e"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/devops/pathway-hermes-exedev-agents",
+      "category": "misc",
+      "name": "pathway-hermes-exedev-agents",
+      "dest": "skills/misc/pathway-hermes-exedev-agents",
+      "sha256": "2b8add6ed8388437f9b37a3cea4ff018a09a0cf4dba1984d9f7e03cd67dec6b8"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/software-development/pathway-mobile-app",
+      "category": "misc",
+      "name": "pathway-mobile-app",
+      "dest": "skills/misc/pathway-mobile-app",
+      "sha256": "e4d7cd8f869260a3518dabde4902680b8004c891caac93c6a5b0abd752170eae"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/devops/pathway-review-worker-loops",
+      "category": "misc",
+      "name": "pathway-review-worker-loops",
+      "dest": "skills/misc/pathway-review-worker-loops",
+      "sha256": "73b5db74449b84c16b47f040162687ec3697d1b9f0c4d2a71a3110eb70683e35"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/software-development/pathway-web-testing",
+      "category": "misc",
+      "name": "pathway-web-testing",
+      "dest": "skills/misc/pathway-web-testing",
+      "sha256": "96a34b834ca776a8b3be9b5a16d97ce8b67461c9797f83551815a890a6549bed"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/creative/pixel-art",
+      "category": "misc",
+      "name": "pixel-art",
+      "dest": "skills/misc/pixel-art",
+      "sha256": "02ab8fb81e5e6da52397c9521458284c10ef9c8653ddbc9c7349134a1aff098a"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/software-development/plan",
+      "category": "misc",
+      "name": "plan",
+      "dest": "skills/misc/plan",
+      "sha256": "e4042f244986f352b7e1101f79408243026bfdb50c194eee6cc40281e5abf8e7"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/gaming/pokemon-player",
+      "category": "misc",
+      "name": "pokemon-player",
+      "dest": "skills/misc/pokemon-player",
+      "sha256": "8e611a65654769924da5a3bd8d7a1b4c1e58e857bf0d6ffaa1218386681033a1"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/research/polymarket",
+      "category": "misc",
+      "name": "polymarket",
+      "dest": "skills/misc/polymarket",
+      "sha256": "3d091185188db2e1e022d5d97fa527fb937d30bec107b9a082347276f1676449"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/creative/popular-web-designs",
+      "category": "misc",
+      "name": "popular-web-designs",
+      "dest": "skills/misc/popular-web-designs",
+      "sha256": "0ff333a9c1c8f400632a2299c396c2e46a9382654035106853f6e0fe87065b03"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/mcp/porting-mcp-servers-to-hermes",
+      "category": "misc",
+      "name": "porting-mcp-servers-to-hermes",
+      "dest": "skills/misc/porting-mcp-servers-to-hermes",
+      "sha256": "62579d262cb89cd578886fdf95f82db87c70f56ff33027037c590eee339a6ff8"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/productivity/powerpoint",
+      "category": "misc",
+      "name": "powerpoint",
+      "dest": "skills/misc/powerpoint",
+      "sha256": "84be81bf35b03ea8e9bdaa175ea3de6f91053953930864ce215aee414b1abc42"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/creative/pretext",
+      "category": "misc",
+      "name": "pretext",
+      "dest": "skills/misc/pretext",
+      "sha256": "ad01a9e0ad49dcfb131c3fb773a7ba4ae02b4cce1efa3f7c7b0494453793cebe"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/imported-claude-repo-root/procurement-data-model",
+      "category": "misc",
+      "name": "procurement-data-model",
+      "dest": "skills/misc/procurement-data-model",
+      "sha256": "f3befda0704bcfb761378d945fb8e910fd243db0e1d0818b91b2cca60c38b629"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/software-development/python-debugpy",
+      "category": "misc",
+      "name": "python-debugpy",
+      "dest": "skills/misc/python-debugpy",
+      "sha256": "9dd995f21508de9bbecc2caf21e244a56e0b36a34e6b103926ce1414c0fa59a5"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/devops/render-mcp-operations",
+      "category": "misc",
+      "name": "render-mcp-operations",
+      "dest": "skills/misc/render-mcp-operations",
+      "sha256": "b9f935e22650a9c31ac9c38b5dfb700cf158d3f5b10f4e56c8d304a43be05816"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/software-development/requesting-code-review",
+      "category": "misc",
+      "name": "requesting-code-review",
+      "dest": "skills/misc/requesting-code-review",
+      "sha256": "722578772ec28e163558b031f89898860b1d39c22ef09b554d060d3ffaca7ed4"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/research/research-paper-writing",
+      "category": "misc",
+      "name": "research-paper-writing",
+      "dest": "skills/misc/research-paper-writing",
+      "sha256": "cb92cf154527cb5e0bc4893e16acb8099a6784bcf4ba858dc92a4e06a4f53f79"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/imported-claude-repo-commands/respond-intro-emails",
+      "category": "misc",
+      "name": "respond-intro-emails",
+      "dest": "skills/misc/respond-intro-emails",
+      "sha256": "1291291de998ce9f86967527a1fdcde159a88fbf1fcd5ca03ba7ff39b5530472"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/mlops/models/segment-anything",
+      "category": "misc",
+      "name": "segment-anything-model",
+      "dest": "skills/misc/segment-anything-model",
+      "sha256": "bbb91c890ddf6feb6741db6416ab329a31302fc5d8a3b8831a06f04de231e668"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/mlops/inference/vllm",
+      "category": "misc",
+      "name": "serving-llms-vllm",
+      "dest": "skills/misc/serving-llms-vllm",
+      "sha256": "c8a279f44d9b38306a38b575436540ffcc02c5d8f2a7b03d670770d52968f78d"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/imported-claude-repo-commands/shipped-review",
+      "category": "misc",
+      "name": "shipped-review",
+      "dest": "skills/misc/shipped-review",
+      "sha256": "42daa1e2d0e8c40648f64cfba187c2e0c642ac2028e476ecbc2fc2cf352e5b16"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/creative/sketch",
+      "category": "misc",
+      "name": "sketch",
+      "dest": "skills/misc/sketch",
+      "sha256": "8ff15d6a8beb71f55c38c7038d8753199011a73919de47995459078fa86b2475"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/media/songsee",
+      "category": "misc",
+      "name": "songsee",
+      "dest": "skills/misc/songsee",
+      "sha256": "84b2eec93a6e5b978e39275a4a0f9df108d6004b03f1284377ce699fda3efc09"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/creative/songwriting-and-ai-music",
+      "category": "misc",
+      "name": "songwriting-and-ai-music",
+      "dest": "skills/misc/songwriting-and-ai-music",
+      "sha256": "c9d9fb17a6d9299dbf2615117c65039bd68151b4525c8ec402c449acadb31fc6"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/imported-claude-repo-commands/spec",
+      "category": "misc",
+      "name": "spec",
+      "dest": "skills/misc/spec",
+      "sha256": "7b796da7b0b39ed183a34c1bd51053bad160646fab9aad7b6db8ff4b287aaa04"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/software-development/spike",
+      "category": "misc",
+      "name": "spike",
+      "dest": "skills/misc/spike",
+      "sha256": "235c43dd7c8591d90295166f6a73b12dc7281d657d95cf7b29801a70f65f9955"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/media/spotify",
+      "category": "misc",
+      "name": "spotify",
+      "dest": "skills/misc/spotify",
+      "sha256": "c72fc64f946601d40cb10295cd9a95fa823075155c968f104aa2e837db4c80bb"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/software-development/subagent-driven-development",
+      "category": "misc",
+      "name": "subagent-driven-development",
+      "dest": "skills/misc/subagent-driven-development",
+      "sha256": "488b368008f3ff04f246723a1d1bdd828e55a4c0d3f52b7ee6564472c76fe1a9"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/software-development/systematic-debugging",
+      "category": "misc",
+      "name": "systematic-debugging",
+      "dest": "skills/misc/systematic-debugging",
+      "sha256": "6becd3171226f3fc55497e6815105a529475339f57e976d3677288a77f3d883a"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/productivity/teams-meeting-pipeline",
+      "category": "misc",
+      "name": "teams-meeting-pipeline",
+      "dest": "skills/misc/teams-meeting-pipeline",
+      "sha256": "6c8d86f2e8473e47dd3b03e17fca6041ce11ff651fee9104e6d432214d268443"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/software-development/test-driven-development",
+      "category": "misc",
+      "name": "test-driven-development",
+      "dest": "skills/misc/test-driven-development",
+      "sha256": "02385169889cc0e3308da100fda6a200287ebc4a5ce321cc99f400653bb43ccf"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/imported-claude-repo-commands/tests",
+      "category": "misc",
+      "name": "tests",
+      "dest": "skills/misc/tests",
+      "sha256": "4ef0a3f2c60854f3a0bd7c34ff3a37a62cecab9f1e39230d4ae846e04f3ad3d7"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/creative/touchdesigner-mcp",
+      "category": "misc",
+      "name": "touchdesigner-mcp",
+      "dest": "skills/misc/touchdesigner-mcp",
+      "sha256": "40040b02e28620385e4ffa6cda14732968a243e06169d2ce4f7ff1eea4172835"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/devops/using-exe-dev",
+      "category": "misc",
+      "name": "using-exe-dev",
+      "dest": "skills/misc/using-exe-dev",
+      "sha256": "c37279cd984f67593d2addfe71ffb09ae33076c57ddce6db9b1285b7b1315066"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/imported-claude-repo-commands/validation",
+      "category": "misc",
+      "name": "validation",
+      "dest": "skills/misc/validation",
+      "sha256": "d55be512850b530751c73c68f8960fe72ab13e1d7eec3458422408047c1830c6"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/devops/via-qmk-keyboard-config",
+      "category": "misc",
+      "name": "via-qmk-keyboard-config",
+      "dest": "skills/misc/via-qmk-keyboard-config",
+      "sha256": "71902b4378e11284a2dff107339a2c1044033f00dcabad748191020a1b64975a"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/devops/webhook-subscriptions",
+      "category": "misc",
+      "name": "webhook-subscriptions",
+      "dest": "skills/misc/webhook-subscriptions",
+      "sha256": "7ef378b1c093a2ac4f66b0e9d08d5f2e3881f4e7b750d65771ab2bb4b9a2b5af"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/mlops/evaluation/weights-and-biases",
+      "category": "misc",
+      "name": "weights-and-biases",
+      "dest": "skills/misc/weights-and-biases",
+      "sha256": "49346f3085e4959e74fba812f4c0873ed0e538c730ec81bdbb26145e79b46670"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/software-development/writing-plans",
+      "category": "misc",
+      "name": "writing-plans",
+      "dest": "skills/misc/writing-plans",
+      "sha256": "10f90617ee2ab1a78f157a48b9006d15a82761e2316bf6b360857c14a748a0d5"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/social-media/xurl",
+      "category": "misc",
+      "name": "xurl",
+      "dest": "skills/misc/xurl",
+      "sha256": "7718886dc2e8cbe8ceca92c63f80e94bb4416957933f31649da6d42ce05ba5a1"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/media/youtube-content",
+      "category": "misc",
+      "name": "youtube-content",
+      "dest": "skills/misc/youtube-content",
+      "sha256": "c2b310ab578da57b5e7f9c48c491b546b6c23877339eaa843aa03f55300ac659"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/yuanbao",
+      "category": "misc",
+      "name": "yuanbao",
+      "dest": "skills/misc/yuanbao",
+      "sha256": "c37225ede6d75a92f2536f5779516eb811ce48a0cdd1b0b1888bd48225908225"
+    },
+    {
+      "kind": "skill",
+      "source": "pathway-agents/.claude/skills/procurement-data",
+      "category": "pathway-agents",
+      "name": "procurement-data-model",
+      "dest": "skills/pathway-agents/procurement-data-model",
+      "sha256": "c3fd9f3523beef83a3b03a903858991e4d655732588d2d5b500ad6f923bf5ed5"
+    },
+    {
+      "kind": "skill",
+      "source": "pathway-web/.agents/skills/check-pr",
+      "category": "pathway-web",
+      "name": "check-pr",
+      "dest": "skills/pathway-web/check-pr",
+      "sha256": "2ab950be3a4e34af35655f53dd1f85dfa60c16c89d0878cced2d3583b164fb12"
+    },
+    {
+      "kind": "skill",
+      "source": "pathway-web/.agents/skills/debate",
+      "category": "pathway-web",
+      "name": "debate",
+      "dest": "skills/pathway-web/debate",
+      "sha256": "cbb2025fcb86395163a3fe6ded483fc9ab21661bc26e46466198925a640b9d43"
+    },
+    {
+      "kind": "skill",
+      "source": "pathway-web/my-app/.claude/skills/posthog-integration-nextjs-app-router",
+      "category": "pathway-web",
+      "name": "integration-nextjs-app-router",
+      "dest": "skills/pathway-web/integration-nextjs-app-router",
+      "sha256": "da0383be83a2428ccb5303ef15eb66255f19d27e7be3451807d6ee6f5bc3435e"
+    },
+    {
+      "kind": "skill",
+      "source": "pathway-web/.claude/skills/labor-analysis",
+      "category": "pathway-web",
+      "name": "labor-analysis",
+      "dest": "skills/pathway-web/labor-analysis",
+      "sha256": "9cbf98d7086d7903c929f23791fbbf80777cab45f68d4d00313015ae4e3b1353"
+    },
+    {
+      "kind": "skill",
+      "source": "pathway-web/.agents/skills/pathway-browse",
+      "category": "pathway-web",
+      "name": "pathway-browse",
+      "dest": "skills/pathway-web/pathway-browse",
+      "sha256": "c03c506f6c99dc47238f2962f3d1d2c55ff8da3a94b26844872320c751ce26b0"
+    },
+    {
+      "kind": "skill",
+      "source": "pathway-web/.agents/skills/pathway-browse-bb",
+      "category": "pathway-web",
+      "name": "pathway-browse-bb",
+      "dest": "skills/pathway-web/pathway-browse-bb",
+      "sha256": "7b89735820db7834e173d4e77740c6be1caff5d5afa6d8dd73612df26c4c4317"
+    },
+    {
+      "kind": "skill",
+      "source": "pathway-web/.claude/skills/check-pr",
+      "category": "pathway-web",
+      "name": "pathway-web-check-pr",
+      "dest": "skills/pathway-web/pathway-web-check-pr",
+      "sha256": "6c36f170097c51d12df33576b2d0d8f690267e3ced8e7ebee7c15847f1dddc7a"
+    },
+    {
+      "kind": "skill",
+      "source": "pathway-web/.claude/skills/debate",
+      "category": "pathway-web",
+      "name": "pathway-web-debate",
+      "dest": "skills/pathway-web/pathway-web-debate",
+      "sha256": "af77acffad79b503fd28a69738542b607e9cea0abb4e542f1f9a4ff166b68c08"
+    },
+    {
+      "kind": "skill",
+      "source": "pathway-web/.claude/skills/pathway-browse",
+      "category": "pathway-web",
+      "name": "pathway-web-pathway-browse",
+      "dest": "skills/pathway-web/pathway-web-pathway-browse",
+      "sha256": "c03c506f6c99dc47238f2962f3d1d2c55ff8da3a94b26844872320c751ce26b0"
+    },
+    {
+      "kind": "skill",
+      "source": "pathway-web/.claude/skills/pathway-browse-bb",
+      "category": "pathway-web",
+      "name": "pathway-web-pathway-browse-bb",
+      "dest": "skills/pathway-web/pathway-web-pathway-browse-bb",
+      "sha256": "7b89735820db7834e173d4e77740c6be1caff5d5afa6d8dd73612df26c4c4317"
+    },
+    {
+      "kind": "skill",
+      "source": "pathway-web/.claude/skills/price-optimization",
+      "category": "pathway-web",
+      "name": "pathway-web-price-optimization",
+      "dest": "skills/pathway-web/pathway-web-price-optimization",
+      "sha256": "8b36e2ecc8c7651df08a3a9dcfec42ca1b0dbad91531f13cfb937b6859f7c95e"
+    },
+    {
+      "kind": "skill",
+      "source": "pathway-web/.claude/skills/procurement-data",
+      "category": "pathway-web",
+      "name": "pathway-web-procurement-data-model",
+      "dest": "skills/pathway-web/pathway-web-procurement-data-model",
+      "sha256": "c3fd9f3523beef83a3b03a903858991e4d655732588d2d5b500ad6f923bf5ed5"
+    },
+    {
+      "kind": "skill",
+      "source": "pathway-web/.claude/skills/setup-browser-use-cloud",
+      "category": "pathway-web",
+      "name": "pathway-web-setup-browser-use-cloud",
+      "dest": "skills/pathway-web/pathway-web-setup-browser-use-cloud",
+      "sha256": "0c063974715d611d0b880e97dd81a10277fcba6e58781b9f8f91e07319cd0056"
+    },
+    {
+      "kind": "skill",
+      "source": "pathway-web/.claude/skills/ubereats-audit",
+      "category": "pathway-web",
+      "name": "pathway-web-ubereats-audit",
+      "dest": "skills/pathway-web/pathway-web-ubereats-audit",
+      "sha256": "2aed8fb1fd55ced1dd0baa038f2368a1208ba10d0350bc6338494048a52b15c0"
+    },
+    {
+      "kind": "skill",
+      "source": "pathway-web/.claude/skills/pdf-report",
+      "category": "pathway-web",
+      "name": "pdf-report",
+      "dest": "skills/pathway-web/pdf-report",
+      "sha256": "479756e605fa6b76ee12fdbc83d31b0134656b863f63b36484dce3ef37f8f936"
+    },
+    {
+      "kind": "skill",
+      "source": "pathway-web/.agents/skills/price-optimization",
+      "category": "pathway-web",
+      "name": "price-optimization",
+      "dest": "skills/pathway-web/price-optimization",
+      "sha256": "97306276fe1d56c10efae1d95d01c08644730e99f890a62798f80275dc15ba0d"
+    },
+    {
+      "kind": "skill",
+      "source": "pathway-web/.agents/skills/procurement-data",
+      "category": "pathway-web",
+      "name": "procurement-data-model",
+      "dest": "skills/pathway-web/procurement-data-model",
+      "sha256": "c3fd9f3523beef83a3b03a903858991e4d655732588d2d5b500ad6f923bf5ed5"
+    },
+    {
+      "kind": "skill",
+      "source": "pathway-web/.claude/skills/report-gen",
+      "category": "pathway-web",
+      "name": "report-gen",
+      "dest": "skills/pathway-web/report-gen",
+      "sha256": "fb4d24de641fd0a3389cc39dd62847266b1bdb00ba42ba583dcf95d8cbe3cadf"
+    },
+    {
+      "kind": "skill",
+      "source": "pathway-web/.agents/skills/setup-browser-use-cloud",
+      "category": "pathway-web",
+      "name": "setup-browser-use-cloud",
+      "dest": "skills/pathway-web/setup-browser-use-cloud",
+      "sha256": "0c063974715d611d0b880e97dd81a10277fcba6e58781b9f8f91e07319cd0056"
+    },
+    {
+      "kind": "skill",
+      "source": "pathway-web/.agents/skills/ubereats-audit",
+      "category": "pathway-web",
+      "name": "ubereats-audit",
+      "dest": "skills/pathway-web/ubereats-audit",
+      "sha256": "a099630d9f7478af65cd6f7a83883f586898ad1c5939b9e24b711e4561ea437b"
+    },
+    {
+      "kind": "skill",
+      "source": "pathway-web/.claude/skills/ux-critic",
+      "category": "pathway-web",
+      "name": "ux-critic",
+      "dest": "skills/pathway-web/ux-critic",
+      "sha256": "b3fb7220da1165df913a22bc9abc0ee9827fbc0099a8ea004253ca61b5024ffa"
+    },
+    {
+      "kind": "skill",
+      "source": "patricia/centaur-overlay/.agents/skills/acme-support",
+      "category": "patricia-specific",
+      "name": "acme-support",
+      "dest": "skills/patricia-specific/acme-support",
+      "sha256": "70e53f2afd49222069d997f64ac2dbc5ef29526d26e1586d5c6881aed9bf1c32"
+    },
+    {
+      "kind": "skill",
+      "source": "patricia/centaur-overlay/.agents/skills/patricia-workflow-authoring",
+      "category": "patricia-specific",
+      "name": "patricia-workflow-authoring",
+      "dest": "skills/patricia-specific/patricia-workflow-authoring",
+      "sha256": "275728f173615f3562c75abf89d62fec2d6a06274a50b707634ba0077b60f8c2"
+    },
+    {
+      "kind": "skill",
+      "source": "pathway-agents/menu-manager-sdk/.claude/skills/dish-issue-review",
+      "category": "patty-specific",
+      "name": "dish-issue-review",
+      "dest": "skills/patty-specific/dish-issue-review",
+      "sha256": "9822d5870419b780f9d8979f15e4e9a79d6bacbb83ee60bd3fbff8c16be8f733"
+    },
+    {
+      "kind": "skill",
+      "source": "pathway-agents/menu-manager-sdk/.claude/skills/food-cost-analysis",
+      "category": "patty-specific",
+      "name": "food-cost-analysis",
+      "dest": "skills/patty-specific/food-cost-analysis",
+      "sha256": "d155e6f49019b53c8ff1f0e259452b7093b8bb95e57c359fe2445894bf1de92a"
+    },
+    {
+      "kind": "skill",
+      "source": "pathway-agents/menu-manager-sdk/.claude/skills/food-cost-audit",
+      "category": "patty-specific",
+      "name": "food-cost-audit",
+      "dest": "skills/patty-specific/food-cost-audit",
+      "sha256": "3bbdef91bdd153854c7213ff80b4e8d2fb8f8a957ae96b7ed8d8dc8c23bba6e0"
+    },
+    {
+      "kind": "skill",
+      "source": "pathway-agents/menu-manager-sdk/.claude/skills/inventory-session-review",
+      "category": "patty-specific",
+      "name": "inventory-session-review",
+      "dest": "skills/patty-specific/inventory-session-review",
+      "sha256": "8f32835fb60243b9c31a58125f766ff01da56c7687fa5f9eb0e421974de20ddb"
+    },
+    {
+      "kind": "skill",
+      "source": "pathway-agents/.claude/skills/sales-data",
+      "category": "patty-specific",
+      "name": "pathway-agents-sales-data-model",
+      "dest": "skills/patty-specific/pathway-agents-sales-data-model",
+      "sha256": "f5bbd85336160cc3a380584ee430b5543d4957bf2993f5cb906ff31d711e1c47"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/devops/pathway-hermes-patty-agents",
+      "category": "patty-specific",
+      "name": "pathway-hermes-patty-agents",
+      "dest": "skills/patty-specific/pathway-hermes-patty-agents",
+      "sha256": "4da94f3b68d5ba25037b6456b97d5790f643107b850a6795cf3e1fce8d06e717"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/software-development/pathway-invoice-pipeline",
+      "category": "patty-specific",
+      "name": "pathway-invoice-pipeline",
+      "dest": "skills/patty-specific/pathway-invoice-pipeline",
+      "sha256": "c8d3d90df2ac9c6cd598dcfd35b05b96819b40d6f9d1a8a04a938859b1c18207"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/software-development/pathway-patty-hermes",
+      "category": "patty-specific",
+      "name": "pathway-patty-hermes",
+      "dest": "skills/patty-specific/pathway-patty-hermes",
+      "sha256": "a799544e4421665923cc98841420452bc206b063bfa32bfff734c1a36baf6bfb"
+    },
+    {
+      "kind": "skill",
+      "source": "pathway-web/.agents/skills/sales-data",
+      "category": "patty-specific",
+      "name": "pathway-web-sales-data-model",
+      "dest": "skills/patty-specific/pathway-web-sales-data-model",
+      "sha256": "f5bbd85336160cc3a380584ee430b5543d4957bf2993f5cb906ff31d711e1c47"
+    },
+    {
+      "kind": "skill",
+      "source": "pathway-web/.claude/skills/sales-data",
+      "category": "patty-specific",
+      "name": "pathway-web-sales-data-model-fe60b05a",
+      "dest": "skills/patty-specific/pathway-web-sales-data-model-fe60b05a",
+      "sha256": "f5bbd85336160cc3a380584ee430b5543d4957bf2993f5cb906ff31d711e1c47"
+    },
+    {
+      "kind": "skill",
+      "source": "pathway-agents/.claude/skills/patty-architecture",
+      "category": "patty-specific",
+      "name": "patty-architecture",
+      "dest": "skills/patty-specific/patty-architecture",
+      "sha256": "c820bda835d41943954dce556bd908bf1a6dd4109f8e2781f6e32fe0d2987f55"
+    },
+    {
+      "kind": "skill",
+      "source": "pathway-agents/menu-manager-sdk/.claude/skills/recipe-drafts",
+      "category": "patty-specific",
+      "name": "recipe-drafts",
+      "dest": "skills/patty-specific/recipe-drafts",
+      "sha256": "3554aa0371749685cf442edbbf3d0b5c2adfd278bc4387d7ef46619849ac25ff"
+    },
+    {
+      "kind": "skill",
+      "source": "pathway-agents/menu-manager-sdk/.claude/skills/sales-menu-insights",
+      "category": "patty-specific",
+      "name": "sales",
+      "dest": "skills/patty-specific/sales",
+      "sha256": "d119e132c57df84611315a987f804455b280766850c763a759ec9b8bd6b9aa6f"
+    },
+    {
+      "kind": "skill",
+      "source": "~.hermes/skills/imported-claude-repo-root/sales-data-model",
+      "category": "patty-specific",
+      "name": "sales-data-model",
+      "dest": "skills/patty-specific/sales-data-model",
+      "sha256": "b9dbbabfa0dbf978a3adef753abdc49b6f632b034b761578ea07f749b75bf409"
+    },
+    {
+      "kind": "skill",
+      "source": "pathway-agents/menu-manager-sdk/.claude/skills/scheduled-reports",
+      "category": "patty-specific",
+      "name": "scheduled-reports",
+      "dest": "skills/patty-specific/scheduled-reports",
+      "sha256": "ec28f5aef97fc52810c94f64ed8f688b19c9858896b0cf179ee1b10c3ce47253"
+    },
+    {
+      "kind": "skill",
+      "source": "pathway-agents/menu-manager-sdk/.claude/skills/sku-management",
+      "category": "patty-specific",
+      "name": "sku-management",
+      "dest": "skills/patty-specific/sku-management",
+      "sha256": "e74985a9a10c9bd44c6911e68d8c1142e1a8862fc64d87bc8ebc1e8f43968e76"
+    }
+  ]
+}

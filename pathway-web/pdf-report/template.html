@@ -1,0 +1,305 @@
+<!doctype html>
+<!--
+  pdf-report template
+  ===================
+  Copy this file to /tmp/<slug>.html and fill in the placeholders marked with
+  {{ DOUBLE_BRACES }}. Strip any section you don't need. Keep the inline <style>
+  block intact unless you intentionally rebrand.
+
+  Render with:
+    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
+      --headless --disable-gpu --no-pdf-header-footer \
+      --print-to-pdf="/path/to/output.pdf" \
+      "file:///tmp/<slug>.html"
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>{{ TITLE }} — {{ SUBTITLE }}</title>
+<style>
+  @page { size: Letter; margin: 0.6in 0.55in 0.6in 0.55in; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    color: #1f2a26;
+    line-height: 1.45;
+    font-size: 10.5pt;
+  }
+  h1, h2, h3, h4 { font-family: "Georgia", "Times New Roman", serif; color: #143b2b; margin: 0; }
+  h1 { font-size: 36pt; line-height: 1.05; letter-spacing: -0.5pt; }
+  h2 { font-size: 22pt; line-height: 1.15; margin-bottom: 14px; letter-spacing: -0.3pt; }
+  h3 { font-size: 14pt; line-height: 1.2; margin-bottom: 6px; }
+  h4 { font-size: 11.5pt; margin-bottom: 4px; }
+
+  .page { page-break-after: always; padding-top: 6px; }
+  .page:last-child { page-break-after: avoid; }
+
+  /* --- Cover ------------------------------------------------- */
+  .cover {
+    height: 9.6in;
+    /* The negative margin makes the gradient bleed to all four page edges,
+       cancelling the @page margin. Adjust if you change @page above. */
+    margin: -0.6in -0.55in;
+    padding: 1.2in 0.9in;
+    background: linear-gradient(155deg, #1d4f37 0%, #2d6e4d 45%, #5fa57f 100%);
+    color: #f6f3eb;
+    display: flex; flex-direction: column; justify-content: space-between;
+    page-break-after: always;
+  }
+  .cover .brandstrip {
+    font-family: "Georgia", serif; font-style: italic; font-size: 11pt;
+    letter-spacing: 0.5pt; opacity: 0.85;
+  }
+  .cover h1 { color: #f6f3eb; font-size: 52pt; line-height: 1.0; font-weight: 700; margin-top: 18px; }
+  .cover .subtitle { font-family: "Georgia", serif; font-style: italic; font-size: 17pt; margin-top: 10px; opacity: 0.92; }
+  .cover .meta {
+    border-top: 1px solid rgba(255,255,255,0.35);
+    padding-top: 14px; font-size: 10pt; line-height: 1.7;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6px 24px;
+  }
+  .cover .meta b { font-weight: 600; letter-spacing: 0.4pt; text-transform: uppercase; font-size: 8.5pt; opacity: 0.7; display: block; }
+  .cover .footer { font-size: 9pt; opacity: 0.6; letter-spacing: 0.3pt; }
+
+  /* --- Section header --------------------------------------- */
+  .section-eyebrow {
+    text-transform: uppercase; font-size: 8.5pt; letter-spacing: 2pt;
+    color: #6b7d72; margin-bottom: 6px; font-weight: 600;
+  }
+  .lede {
+    font-family: Georgia, serif; font-style: italic; color: #3a4f44;
+    font-size: 11.5pt; line-height: 1.5; margin: 0 0 14px 0;
+  }
+
+  /* --- Exec summary table ----------------------------------- */
+  table.summary { width: 100%; border-collapse: collapse; font-size: 9.5pt; margin-top: 6px; }
+  table.summary th {
+    text-align: left; padding: 8px 10px; background: #143b2b; color: #f6f3eb;
+    font-weight: 600; font-size: 8.5pt; letter-spacing: 1pt; text-transform: uppercase;
+  }
+  table.summary td { padding: 10px 10px; border-bottom: 1px solid #e1e6e2; vertical-align: top; }
+  table.summary tr:nth-child(even) td { background: #f5f7f4; }
+
+  /* --- Priority pills --------------------------------------- */
+  .pill {
+    display: inline-block; font-size: 8pt; font-weight: 700; letter-spacing: 0.8pt;
+    padding: 2px 8px; border-radius: 99px; color: white;
+  }
+  .pill.p0 { background: #b1452c; }
+  .pill.p1 { background: #d18a3d; }
+  .pill.p2 { background: #5b8c70; }
+
+  /* --- Detail cards ----------------------------------------- */
+  .card {
+    border: 1px solid #d9e0db; border-radius: 6px;
+    padding: 14px 16px; margin: 12px 0; page-break-inside: avoid;
+    background: white;
+  }
+  .card .card-head {
+    display: flex; align-items: baseline; gap: 12px; margin-bottom: 8px;
+    border-bottom: 1px solid #eaeee9; padding-bottom: 8px;
+  }
+  .card h3 { flex: 1; font-size: 13pt; color: #143b2b; }
+  .card .what, .card .why, .card .how, .card .impact { margin: 6px 0; font-size: 10pt; }
+  .card .what b   { color: #143b2b; }
+  .card .why b    { color: #b1452c; }
+  .card .how b    { color: #2d6e4d; }
+  .card .impact b { color: #5b8c70; }
+  .card .impact {
+    background: #f0f6ee; padding: 8px 10px; border-radius: 4px; font-size: 9.5pt;
+  }
+  .card ul { margin: 4px 0 4px 16px; padding: 0; }
+  .card li { margin: 2px 0; }
+
+  /* --- Data tables ------------------------------------------ */
+  table.data {
+    width: 100%; border-collapse: collapse; font-size: 9pt;
+    margin: 10px 0; page-break-inside: avoid;
+  }
+  table.data th {
+    text-align: left; padding: 6px 8px; background: #eaeee9; color: #143b2b;
+    font-weight: 700; font-size: 8.5pt; border-bottom: 2px solid #c6d1ca;
+  }
+  table.data td { padding: 6px 8px; border-bottom: 1px solid #eaeee9; }
+  table.data tr:nth-child(even) td { background: #f9faf8; }
+  table.data .num { text-align: right; font-variant-numeric: tabular-nums; }
+  table.data .flag { color: #b1452c; font-weight: 700; }
+  table.data .good { color: #2d6e4d; font-weight: 700; }
+
+  /* --- Callout ---------------------------------------------- */
+  .callout {
+    background: #fbf5ec; border-left: 4px solid #d18a3d;
+    padding: 12px 14px; border-radius: 4px; font-size: 10pt;
+    margin: 10px 0;
+  }
+  .callout b { color: #8a4f1a; }
+
+  /* --- Action plan ------------------------------------------ */
+  table.plan { width: 100%; border-collapse: collapse; font-size: 9.5pt; }
+  table.plan th {
+    background: #143b2b; color: #f6f3eb; padding: 8px 10px;
+    text-align: left; font-size: 8.5pt; letter-spacing: 1pt; text-transform: uppercase;
+  }
+  table.plan td { padding: 8px 10px; border-bottom: 1px solid #e1e6e2; vertical-align: top; }
+  table.plan tr:nth-child(even) td { background: #f5f7f4; }
+
+  .footnote { font-size: 8.5pt; color: #6b7d72; margin-top: 4px; line-height: 1.4; }
+</style>
+</head>
+<body>
+
+<!-- ============================ COVER ============================ -->
+<div class="cover">
+  <div>
+    <div class="brandstrip">{{ COVER_EYEBROW }}</div>
+    <h1>{{ COVER_TITLE }}</h1>
+    <div class="subtitle">{{ COVER_SUBTITLE }}</div>
+  </div>
+  <div>
+    <div class="meta">
+      <div><b>{{ META_1_LABEL }}</b>{{ META_1_VALUE }}</div>
+      <div><b>{{ META_2_LABEL }}</b>{{ META_2_VALUE }}</div>
+      <div><b>{{ META_3_LABEL }}</b>{{ META_3_VALUE }}</div>
+      <div><b>{{ META_4_LABEL }}</b>{{ META_4_VALUE }}</div>
+    </div>
+    <div class="footer" style="margin-top: 32px;">{{ COVER_FOOTER }}</div>
+  </div>
+</div>
+
+<!-- ====================== EXECUTIVE SUMMARY ====================== -->
+<div class="page">
+  <div class="section-eyebrow">EXECUTIVE SUMMARY</div>
+  <h2>{{ EXEC_HEADLINE }}</h2>
+  <p class="lede">{{ EXEC_LEDE_PARAGRAPH }}</p>
+
+  <table class="summary">
+    <thead>
+      <tr>
+        <th style="width: 8%">Pri</th>
+        <th style="width: 36%">Change</th>
+        <th style="width: 38%">Why it matters</th>
+        <th style="width: 18%">Est. monthly impact</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- Repeat one <tr> per recommendation -->
+      <tr>
+        <td><span class="pill p0">P0</span></td>
+        <td><b>{{ ITEM_TITLE }}</b> — {{ ITEM_DESCRIPTION }}</td>
+        <td>{{ ITEM_WHY }}</td>
+        <td>{{ ITEM_IMPACT }}</td>
+      </tr>
+      <!-- ... -->
+    </tbody>
+  </table>
+</div>
+
+<!-- ============================ P0 PAGE ============================ -->
+<div class="page">
+  <div class="section-eyebrow">PRIORITY 0 — SHIP THIS WEEK</div>
+  <h2>{{ P0_PAGE_HEADLINE }}</h2>
+
+  <!-- Repeat .card per recommendation -->
+  <div class="card">
+    <div class="card-head">
+      <span class="pill p0">P0 · #1</span>
+      <h3>{{ CARD_TITLE }}</h3>
+    </div>
+    <div class="what"><b>What:</b> {{ WHAT_SENTENCE }}</div>
+    <ul>
+      <li>{{ DETAIL_BULLET_1 }}</li>
+      <li>{{ DETAIL_BULLET_2 }}</li>
+    </ul>
+
+    <!-- Optional embedded data table -->
+    <table class="data">
+      <thead>
+        <tr><th>{{ COL_1 }}</th><th class="num">{{ COL_2 }}</th><th class="num">{{ COL_3 }}</th><th>{{ COL_4 }}</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>{{ ROW_LABEL }}</td><td class="num">{{ NUM }}</td><td class="num flag">{{ FLAGGED_NUM }}</td><td>{{ NOTE }}</td></tr>
+      </tbody>
+    </table>
+
+    <div class="why"><b>Why:</b> {{ WHY_PARAGRAPH }}</div>
+    <div class="impact"><b>Expected impact:</b> {{ IMPACT_SENTENCE }}</div>
+  </div>
+</div>
+
+<!-- ============================ P1 PAGE ============================ -->
+<div class="page">
+  <div class="section-eyebrow">PRIORITY 1 — SHIP THIS MONTH</div>
+  <h2>{{ P1_PAGE_HEADLINE }}</h2>
+  <!-- .card blocks with class pill.p1 -->
+</div>
+
+<!-- ============================ P2 PAGE ============================ -->
+<div class="page">
+  <div class="section-eyebrow">PRIORITY 2 — POLISH</div>
+  <h2>{{ P2_PAGE_HEADLINE }}</h2>
+  <!-- .card blocks with class pill.p2 -->
+</div>
+
+<!-- ============================ APPENDIX ============================ -->
+<div class="page">
+  <div class="section-eyebrow">APPENDIX A</div>
+  <h2>{{ APPENDIX_TITLE }}</h2>
+  <p class="lede">{{ APPENDIX_METHODOLOGY_LEDE }}</p>
+
+  <table class="data">
+    <thead>
+      <tr><th>{{ COL_1 }}</th><th>{{ COL_2 }}</th><th class="num">{{ COL_3 }}</th><th>{{ COL_4 }}</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>{{ R1_LABEL }}</td><td>{{ R1_DETAIL }}</td><td class="num">{{ R1_NUM }}</td><td class="good">{{ R1_STATUS }}</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout"><b>Net finding:</b> {{ NET_FINDING }}</div>
+</div>
+
+<!-- ============================ ACTION PLAN ============================ -->
+<div class="page">
+  <div class="section-eyebrow">ACTION PLAN</div>
+  <h2>{{ ACTION_PLAN_HEADLINE }}</h2>
+  <p class="lede">{{ ACTION_PLAN_LEDE }}</p>
+
+  <table class="plan">
+    <thead>
+      <tr>
+        <th style="width: 5%">Pri</th>
+        <th style="width: 30%">Change</th>
+        <th style="width: 15%">Owner</th>
+        <th style="width: 12%">Effort</th>
+        <th style="width: 38%">Dependency</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="pill p0">P0</span></td>
+        <td>{{ ACTION }}</td>
+        <td>{{ OWNER }}</td>
+        <td>{{ EFFORT }}</td>
+        <td>{{ DEPENDENCY }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3 style="margin-top: 24px;">Cumulative expected impact</h3>
+  <table class="data">
+    <thead>
+      <tr><th>Bucket</th><th class="num">Estimated monthly impact</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>P0</td><td class="num good">{{ P0_IMPACT }}</td></tr>
+      <tr><td>P1</td><td class="num good">{{ P1_IMPACT }}</td></tr>
+      <tr><td>P2</td><td class="num good">{{ P2_IMPACT }}</td></tr>
+      <tr><td><b>Total addressable impact</b></td><td class="num good"><b>{{ TOTAL_IMPACT }}</b></td></tr>
+    </tbody>
+  </table>
+
+  <div class="footnote">{{ ASSUMPTIONS_FOOTNOTE }}</div>
+</div>
+
+</body>
+</html>
