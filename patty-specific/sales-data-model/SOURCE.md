@@ -1,6 +1,6 @@
 # Source
 
 - kind: skill
-- source: `~.hermes/skills/imported-claude-repo-root/sales-data-model`
-- bundled_at: `2026-06-09T21:29:36.006627+00:00`
-- source_sha256: `b9dbbabfa0dbf978a3adef753abdc49b6f632b034b761578ea07f749b75bf409`
+- source: `pathway-agents/.claude/skills/sales-data`
+- bundled_at: `2026-06-09T21:29:55.747049+00:00`
+- source_sha256: `f5bbd85336160cc3a380584ee430b5543d4957bf2993f5cb906ff31d711e1c47`

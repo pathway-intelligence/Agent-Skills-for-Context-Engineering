@@ -1,12 +1,7 @@
 ---
-name: sales-data-model
-description: "This skill should be used when the user mentions"
+name: Sales Data Model
+description: This skill should be used when the user mentions "order", "orders", "order_actual", "sales", "revenue", "transactions", "Toast", "Square", "Otter", "POS", "menu item", "menu items", "item_matches", "item match", "dishes", "dish", "forecast", "forecasts", "weekly_forecasts", "raw_forecasts", or any database work involving sales, orders, or forecasting tables.
 version: 1.0.0
-author: Claude import
-license: private
-metadata:
-  hermes:
-    tags: [imported, claude]
 ---
 
 # Sales Data Model
@@ -138,6 +133,3 @@ For complete column definitions, see:
 - @references/schema-orders.md
 - @references/schema-items.md
 - @references/schema-forecasts.md
-
-For a reusable operator-facing report pattern, see:
-- @references/sales-momentum-report.md

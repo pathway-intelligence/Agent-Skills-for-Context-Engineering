@@ -80,7 +80,7 @@ def rel(path: Path) -> str:
         return str(path.resolve().relative_to(ORG_ROOT))
     except ValueError:
         try:
-            return "~" + str(path.resolve().relative_to(Path.home()))
+            return "~/" + str(path.resolve().relative_to(Path.home()))
         except ValueError:
             return str(path.resolve())
 
