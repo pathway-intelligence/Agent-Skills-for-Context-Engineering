@@ -2,5 +2,5 @@
 
 - kind: skill
 - source: `~/.hermes/skills/creative/claude-design`
-- bundled_at: `2026-06-09T21:31:14.519324+00:00`
+- bundled_at: `2026-06-09T21:31:32.049708+00:00`
 - source_sha256: `713b9688b14e7fffea8038c77792500b458fdb7f8512c200020d21be0b1c7366`

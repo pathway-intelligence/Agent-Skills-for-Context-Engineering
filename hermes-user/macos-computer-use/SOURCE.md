@@ -2,5 +2,5 @@
 
 - kind: skill
 - source: `~/.hermes/skills/apple/macos-computer-use`
-- bundled_at: `2026-06-09T21:31:14.462898+00:00`
+- bundled_at: `2026-06-09T21:31:31.999268+00:00`
 - source_sha256: `30e1059f2b71a4d8141e05fe61eac840ccde62f25c991682d7bdaaaf615e76b9`

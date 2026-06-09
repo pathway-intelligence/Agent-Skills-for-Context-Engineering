@@ -2,5 +2,5 @@
 
 - kind: skill
 - source: `pathway-agents/.claude/skills/patty-architecture`
-- bundled_at: `2026-06-09T21:31:14.869691+00:00`
+- bundled_at: `2026-06-09T21:31:32.383954+00:00`
 - source_sha256: `c820bda835d41943954dce556bd908bf1a6dd4109f8e2781f6e32fe0d2987f55`
