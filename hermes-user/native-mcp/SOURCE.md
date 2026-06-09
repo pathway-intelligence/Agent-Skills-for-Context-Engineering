@@ -2,5 +2,5 @@
 
 - kind: skill
 - source: `~/.hermes/skills/mcp/native-mcp`
-- bundled_at: `2026-06-09T21:40:25.189910+00:00`
+- bundled_at: `2026-06-09T21:41:23.135986+00:00`
 - source_sha256: `f57d524186e2f6dbbd2af97bbe8d953bf54c254decda8a7c4b9fc03c19920124`

@@ -2,5 +2,5 @@
 
 - kind: skill
 - source: `~/.hermes/skills/autonomous-ai-agents/opencode`
-- bundled_at: `2026-06-09T21:40:24.981532+00:00`
+- bundled_at: `2026-06-09T21:41:22.958747+00:00`
 - source_sha256: `843019fd291c0bdb52f718537bfd84272da6252ac6bb06bd89703f2fc15fd67a`
