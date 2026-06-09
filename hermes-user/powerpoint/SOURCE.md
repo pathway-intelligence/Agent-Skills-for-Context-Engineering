@@ -2,5 +2,5 @@
 
 - kind: skill
 - source: `~/.hermes/skills/productivity/powerpoint`
-- bundled_at: `2026-06-09T21:30:14.668496+00:00`
+- bundled_at: `2026-06-09T21:31:14.738483+00:00`
 - source_sha256: `84be81bf35b03ea8e9bdaa175ea3de6f91053953930864ce215aee414b1abc42`
