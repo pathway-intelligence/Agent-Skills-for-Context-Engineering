@@ -17,14 +17,18 @@ That connects the pantry to:
 - Claude: flat skill links under `~/.claude/skills/pathway-*`, command files under `~/.claude/commands/pathway-*.md`, agent files under `~/.claude/agents/pathway-*.md`
 - Codex: flat skill links under `~/.codex/skills/pathway-*`
 
-It also installs a daily crontab sync that pulls the repo if it has a remote, re-discovers local org skills, re-links new skills, and commits generated changes.
+It also installs:
+
+- a daily crontab sync that pulls the repo if it has a remote, re-discovers local org skills, re-links new skills, and commits generated changes
+- a weekly Hermes skill curator run against this skills repo, with any curator edits auto-committed
 
 Useful options:
 
 ```bash
 ./install.sh --dry-run                    # print actions only
 ./install.sh --copy                       # copy instead of symlink
-./install.sh --no-schedule                # connect skills but skip cron
+./install.sh --no-schedule                # connect skills but skip daily sync cron
+./install.sh --no-curator                 # connect skills but skip weekly curator cron
 ./install.sh --org-root ~/Desktop/pathway # org root scanned by future syncs
 ./install.sh --push                       # daily sync also git-pushes if a remote exists
 ```

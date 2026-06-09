@@ -22,6 +22,9 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_SCHEDULE = "15 3 * * *"
 MARKER_BEGIN = "# BEGIN PATHWAY_SKILL_BUNDLE_SYNC"
 MARKER_END = "# END PATHWAY_SKILL_BUNDLE_SYNC"
+CURATOR_MARKER_BEGIN = "# BEGIN PATHWAY_SKILL_BUNDLE_CURATOR"
+CURATOR_MARKER_END = "# END PATHWAY_SKILL_BUNDLE_CURATOR"
+DEFAULT_CURATOR_SCHEDULE = "30 4 * * 1"
 SKIP_TOP_LEVEL = {".git", "logs", "scripts", "plugins", "__pycache__"}
 
 
@@ -207,7 +210,7 @@ export PATHWAY_ORG_ROOT={env_org!r}
     return target
 
 
-def install_crontab(wrapper: Path, schedule: str, dry_run: bool) -> bool:
+def install_crontab_block(wrapper: Path, schedule: str, marker_begin: str, marker_end: str, dry_run: bool) -> bool:
     if platform.system().lower().startswith("win"):
         log("skip crontab on Windows; run the wrapper from Task Scheduler instead")
         return False
@@ -217,15 +220,15 @@ def install_crontab(wrapper: Path, schedule: str, dry_run: bool) -> bool:
     cleaned: list[str] = []
     in_block = False
     for line in lines:
-        if line.strip() == MARKER_BEGIN:
+        if line.strip() == marker_begin:
             in_block = True
             continue
-        if line.strip() == MARKER_END:
+        if line.strip() == marker_end:
             in_block = False
             continue
         if not in_block:
             cleaned.append(line)
-    block = [MARKER_BEGIN, f"{schedule} {wrapper}", MARKER_END]
+    block = [marker_begin, f"{schedule} {wrapper}", marker_end]
     new_text = "\n".join([*cleaned, *block]).strip() + "\n"
     log(f"install crontab schedule: {schedule} {wrapper}")
     if dry_run:
@@ -237,12 +240,23 @@ def install_crontab(wrapper: Path, schedule: str, dry_run: bool) -> bool:
     return True
 
 
+def install_crontab(wrapper: Path, schedule: str, dry_run: bool) -> bool:
+    return install_crontab_block(wrapper, schedule, MARKER_BEGIN, MARKER_END, dry_run)
+
+
+def install_curator_crontab(schedule: str, dry_run: bool) -> bool:
+    wrapper = REPO_ROOT / "scripts" / "curate-skill-bundle.sh"
+    return install_crontab_block(wrapper, schedule, CURATOR_MARKER_BEGIN, CURATOR_MARKER_END, dry_run)
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="Connect Pathway bundled skills to Hermes, Claude, and Codex.")
     ap.add_argument("--copy", action="store_true", help="copy instead of symlink (symlink is default and recommended)")
     ap.add_argument("--dry-run", action="store_true", help="show actions without writing")
     ap.add_argument("--no-schedule", action="store_true", help="do not install/update the daily crontab sync")
+    ap.add_argument("--no-curator", action="store_true", help="do not install/update the weekly Hermes skill curator crontab")
     ap.add_argument("--schedule", default=DEFAULT_SCHEDULE, help=f"cron expression for daily sync (default: {DEFAULT_SCHEDULE})")
+    ap.add_argument("--curator-schedule", default=DEFAULT_CURATOR_SCHEDULE, help=f"cron expression for weekly curator (default: {DEFAULT_CURATOR_SCHEDULE})")
     ap.add_argument("--org-root", default=os.environ.get("PATHWAY_ORG_ROOT"), help="org root to scan during future syncs; default is repo parent")
     ap.add_argument("--push", action="store_true", help="daily sync also git push if a remote exists")
     args = ap.parse_args()
@@ -251,6 +265,7 @@ def main() -> int:
     counts = install_skills(copy=args.copy, dry_run=args.dry_run)
     wrapper = write_sync_wrapper(schedule=args.schedule, org_root=args.org_root, push=args.push, dry_run=args.dry_run)
     scheduled = False if args.no_schedule else install_crontab(wrapper, args.schedule, dry_run=args.dry_run)
+    curator_scheduled = False if args.no_curator else install_curator_crontab(args.curator_schedule, dry_run=args.dry_run)
 
     log("\nSummary:")
     for key, value in counts.items():
@@ -258,6 +273,7 @@ def main() -> int:
     log(f"  repo: {REPO_ROOT}")
     log(f"  git_remote: {'yes' if has_remote(REPO_ROOT) else 'no'}")
     log(f"  daily_sync: {'installed' if scheduled else 'not installed'}")
+    log(f"  weekly_curator: {'installed' if curator_scheduled else 'not installed'}")
     if not has_remote(REPO_ROOT):
         log("\nNo git remote configured. Auto-commit works locally; auto-pull/push needs a remote. Add one with: git remote add origin <url>")
     log("\nRestart Claude/Codex/Hermes or run Hermes /reload-skills to see new skills.")

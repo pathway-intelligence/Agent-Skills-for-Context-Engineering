@@ -66,6 +66,23 @@ The scheduled wrapper:
 3. Re-runs `scripts/install_bundled_skills.py --no-schedule` so newly discovered categories/skills are linked.
 4. Optionally pushes if installed with `--push`.
 
+## Weekly Curator
+
+The installer also schedules the Hermes skill curator against this repo every Monday at 04:30 by default:
+
+```text
+# BEGIN PATHWAY_SKILL_BUNDLE_CURATOR
+# END PATHWAY_SKILL_BUNDLE_CURATOR
+```
+
+The wrapper `scripts/curate-skill-bundle.sh` creates a small private Hermes home at `~/.pathway-skill-bundle/curator-hermes-home` and symlinks its `skills/` directory to this repo. That lets `hermes curator run` operate on the bundled skill pantry without requiring the repo to be cloned under `~/.hermes/skills`. Any curator edits are committed as `chore: weekly skill curator (...)`.
+
+Skip this with:
+
+```bash
+./install.sh --no-curator
+```
+
 ## Troubleshooting
 
 - If no remote is configured, auto-commit still works locally but pull/push do nothing.
