@@ -4,12 +4,14 @@ This repo is the consolidated skill pantry for Pathway. It is generated from eve
 
 ## One-command install for teammates
 
-Clone this repo, then run:
+Clone this repo as `pathway/skills` beside the other Pathway repos, then run:
 
 ```bash
-cd skills
+cd pathway/skills
 ./install.sh
 ```
+
+By default the sync scanner assumes the org root is the parent folder of this clone — i.e. `pathway/` — and scans every repo inside it. If someone clones the skills repo somewhere else, pass `--org-root /path/to/pathway`.
 
 That connects the pantry to:
 

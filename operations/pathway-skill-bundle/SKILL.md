@@ -20,12 +20,14 @@ Use this skill when someone asks how to install the pantry, refresh it, connect 
 
 ## Install
 
-From a fresh clone:
+From a fresh clone placed at `pathway/skills` beside the other Pathway repos:
 
 ```bash
-cd /path/to/skills
+cd pathway/skills
 ./install.sh
 ```
+
+The default org root is the parent of the skills clone (`pathway/`). Future syncs scan every repo inside that folder. If the clone lives elsewhere, run `./install.sh --org-root /path/to/pathway`.
 
 The installer links:
 
