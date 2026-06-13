@@ -1,0 +1,11 @@
+{
+  "name": "pathway-product-roadmap",
+  "label": "Product Roadmap",
+  "description": "Pathway product roadmap mind map across Skills, Patty, and RMS with active PR placement.",
+  "icon": "Map",
+  "version": "0.1.0",
+  "tab": { "path": "/pathway-product-roadmap", "position": "after:linear-business-tickets" },
+  "entry": "dist/index.js",
+  "css": "dist/style.css",
+  "api": "plugin_api.py"
+}

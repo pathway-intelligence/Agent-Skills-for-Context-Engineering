@@ -65,6 +65,16 @@ def ensure_git(repo: Path) -> None:
     run(["git", "config", "user.email", "skills-bundler@localhost"], cwd=repo, check=False)
 
 
+def read_skill_name(skill_md: Path) -> str | None:
+    try:
+        for line in skill_md.read_text(encoding="utf-8", errors="ignore").splitlines()[:40]:
+            if line.startswith("name:"):
+                return line.split(":", 1)[1].strip().strip('"').strip("'") or None
+    except OSError:
+        return None
+    return None
+
+
 def skill_dirs() -> list[tuple[str, Path]]:
     out: list[tuple[str, Path]] = []
     for category in sorted(p for p in REPO_ROOT.iterdir() if p.is_dir() and p.name not in SKIP_TOP_LEVEL and not p.name.startswith(".")):
@@ -72,6 +82,15 @@ def skill_dirs() -> list[tuple[str, Path]]:
             if (child / "SKILL.md").exists():
                 out.append((category.name, child))
     return out
+
+
+def repo_skill_names() -> set[str]:
+    names: set[str] = set()
+    for _category, skill in skill_dirs():
+        name = read_skill_name(skill / "SKILL.md")
+        if name:
+            names.add(name)
+    return names
 
 
 def category_dirs() -> list[Path]:
@@ -132,11 +151,56 @@ def link_or_copy(source: Path, dest: Path, copy: bool, dry_run: bool) -> None:
                 shutil.copy2(source, dest)
 
 
+def is_under(path: Path, parent: Path) -> bool:
+    try:
+        path.resolve().relative_to(parent.resolve())
+        return True
+    except (OSError, ValueError):
+        return False
+
+
+def shadow_hermes_duplicate_skills(hermes_skills: Path, dry_run: bool) -> int:
+    """Hide non-repo Hermes skills whose `name:` collides with this repo bundle.
+
+    The Pathway bundle is linked into Hermes as `pathway-<category>` symlinks.
+    If an older copy of the same skill still exists elsewhere under
+    `~/.hermes/skills`, bare `hermes -s <name>` can fail or load the wrong copy.
+
+    Do NOT delete or move the old skill directory. Instead, rename only its
+    `SKILL.md` to `SKILL.md.pathway-shadowed` and leave all references/scripts
+    in place. Hermes only indexes files named exactly `SKILL.md`, so the repo
+    copy becomes the sole active one while the original remains restorable.
+    """
+    if not hermes_skills.exists():
+        return 0
+
+    names = repo_skill_names()
+    duplicate_files: list[tuple[str, Path]] = []
+    for skill_md in sorted(hermes_skills.rglob("SKILL.md")):
+        if is_under(skill_md, REPO_ROOT):
+            continue
+        name = read_skill_name(skill_md)
+        if name and name in names:
+            duplicate_files.append((name, skill_md))
+
+    for name, skill_md in duplicate_files:
+        shadowed = skill_md.with_name("SKILL.md.pathway-shadowed")
+        if shadowed.exists():
+            suffix = dt.datetime.now().strftime("%Y%m%d-%H%M%S")
+            shadowed = skill_md.with_name(f"SKILL.md.pathway-shadowed-{suffix}")
+        log(f"shadow duplicate Hermes skill '{name}': {skill_md} -> {shadowed}")
+        if dry_run:
+            continue
+        skill_md.rename(shadowed)
+    return len(duplicate_files)
+
+
 def install_skills(copy: bool, dry_run: bool) -> dict[str, int]:
-    counts = {"hermes_categories": 0, "claude_skills": 0, "codex_skills": 0, "claude_commands": 0, "claude_agents": 0, "hermes_plugins": 0}
+    counts = {"hermes_categories": 0, "hermes_duplicate_skills_shadowed": 0, "claude_skills": 0, "codex_skills": 0, "claude_commands": 0, "claude_agents": 0, "hermes_plugins": 0}
 
     # Hermes understands category/skill/SKILL.md, so link whole bundle categories.
     hermes_skills = Path(os.environ.get("HERMES_HOME", str(home_path(".hermes")))) / "skills"
+    counts["hermes_duplicate_skills_shadowed"] = shadow_hermes_duplicate_skills(hermes_skills, dry_run)
     for category in category_dirs():
         link_or_copy(category, hermes_skills / f"pathway-{category.name}", copy, dry_run)
         counts["hermes_categories"] += 1

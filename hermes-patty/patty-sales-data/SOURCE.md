@@ -2,5 +2,5 @@
 
 - kind: skill
 - source: `patty/hermes-patty/skills/patty-sales-data`
-- bundled_at: `2026-06-09T21:41:23.339149+00:00`
+- bundled_at: `2026-06-13T07:40:28.289342+00:00`
 - source_sha256: `63325202e516c902095e1dba91413199d948d2796abf96b74ecd92f845527839`

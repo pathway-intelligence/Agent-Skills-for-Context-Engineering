@@ -1,0 +1,11 @@
+{
+  "name": "linear-business-tickets",
+  "label": "Linear Tickets",
+  "description": "Business-by-business Linear ticket dashboard grouped by Linear team.",
+  "icon": "Ticket",
+  "version": "0.1.0",
+  "tab": { "path": "/linear-business-tickets", "position": "after:pathway-agents" },
+  "entry": "dist/index.js",
+  "css": "dist/style.css",
+  "api": "plugin_api.py"
+}
