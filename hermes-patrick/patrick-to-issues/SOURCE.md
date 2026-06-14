@@ -2,5 +2,5 @@
 
 - kind: skill
 - source: `patricia/hermes-patrick/skills/patrick-to-issues`
-- bundled_at: `2026-06-13T07:40:28.282103+00:00`
+- bundled_at: `2026-06-14T07:15:01.736890+00:00`
 - source_sha256: `f1648ce129a035d934f35dacf26f2dfcbeaa5fad7a2e70a844152aa86d53896c`

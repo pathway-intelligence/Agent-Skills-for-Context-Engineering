@@ -2,5 +2,5 @@
 
 - kind: skill
 - source: `pathway-web/.agents/skills/pathway-browse-bb`
-- bundled_at: `2026-06-13T07:40:28.243701+00:00`
+- bundled_at: `2026-06-14T07:15:01.703751+00:00`
 - source_sha256: `7b89735820db7834e173d4e77740c6be1caff5d5afa6d8dd73612df26c4c4317`

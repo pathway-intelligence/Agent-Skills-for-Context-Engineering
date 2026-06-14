@@ -10,10 +10,20 @@
       "first_tier": "Silver",
       "unlocked_at": 1780686096
     },
+    "background_process_enjoyer": {
+      "evidence": null,
+      "first_tier": "Copper",
+      "unlocked_at": 1781386210
+    },
     "browser_possession": {
       "evidence": null,
       "first_tier": "Copper",
       "unlocked_at": 1780686096
+    },
+    "cache_hit_appreciator": {
+      "evidence": null,
+      "first_tier": "Copper",
+      "unlocked_at": 1781386210
     },
     "claude_confidant": {
       "evidence": null,
@@ -158,6 +168,11 @@
       "evidence": null,
       "first_tier": "Copper",
       "unlocked_at": 1780686096
+    },
+    "rollback_wizard": {
+      "evidence": null,
+      "first_tier": "Copper",
+      "unlocked_at": 1781386210
     },
     "screenshot_hunter": {
       "evidence": null,

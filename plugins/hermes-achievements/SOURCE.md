@@ -2,5 +2,5 @@
 
 - kind: hermes-plugin
 - source: `~/.hermes/plugins/hermes-achievements`
-- bundled_at: `2026-06-13T07:40:28.358380+00:00`
-- source_sha256: `6a111a6723d8f2bea3adb66f70e869d5d1aa7d080cfd6a00eb3cef4f96851e13`
+- bundled_at: `2026-06-14T07:15:01.807592+00:00`
+- source_sha256: `7d26cd9b32e47d0d4adb5ef1342a3b281cee371aea6e7d1a005d3a90419b28ce`

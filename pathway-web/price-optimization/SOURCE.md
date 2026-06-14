@@ -2,5 +2,5 @@
 
 - kind: skill
 - source: `pathway-web/.agents/skills/price-optimization`
-- bundled_at: `2026-06-13T07:40:28.244706+00:00`
+- bundled_at: `2026-06-14T07:15:01.705172+00:00`
 - source_sha256: `97306276fe1d56c10efae1d95d01c08644730e99f890a62798f80275dc15ba0d`

@@ -10,14 +10,18 @@ import time
 import urllib.error
 import urllib.request
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Tuple
+from urllib.parse import urljoin, urlparse
 
 try:
-    from fastapi import APIRouter
+    from fastapi import APIRouter, Request
 except Exception:  # pragma: no cover - lets import smoke tests run without FastAPI
     class APIRouter:  # type: ignore
         def get(self, *_args: Any, **_kwargs: Any):
             return lambda fn: fn
+
+    class Request:  # type: ignore
+        headers: Dict[str, str] = {}
 
 router = APIRouter()
 
@@ -205,6 +209,144 @@ def _probe_agent(agent: Dict[str, Any]) -> Dict[str, Any]:
     return row
 
 
+def _forward_headers(request: Optional[Request]) -> Dict[str, str]:
+    headers = {"User-Agent": "Hermes-Pathway-Agents/0.1"}
+    if request is None:
+        return headers
+    for source, target in (
+        ("x-hermes-session-token", "X-Hermes-Session-Token"),
+        ("authorization", "Authorization"),
+        ("cookie", "Cookie"),
+    ):
+        value = request.headers.get(source)
+        if value:
+            headers[target] = value
+    return headers
+
+
+def _agent_base_url(agent: Dict[str, Any]) -> str:
+    return str(agent.get("dashboard_url") or agent.get("service_url") or "").strip().rstrip("/")
+
+
+def _fetch_json(url: str, headers: Dict[str, str], timeout: float = 3.5) -> Tuple[Optional[Any], Optional[str]]:
+    try:
+        req = urllib.request.Request(url, headers=headers)
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            body = resp.read(2_000_000)
+            return json.loads(body.decode("utf-8")), None
+    except urllib.error.HTTPError as exc:
+        return None, f"HTTP {exc.code} from {url}"
+    except Exception as exc:
+        return None, f"{type(exc).__name__}: {str(exc)[:220]}"
+
+
+def _normalize_skill_item(item: Any) -> Optional[Dict[str, Any]]:
+    if not isinstance(item, dict):
+        return None
+    name = item.get("name") or item.get("title") or item.get("id")
+    if not name:
+        return None
+    return {
+        "name": str(name),
+        "description": item.get("description") or item.get("summary") or item.get("path") or "",
+        "category": item.get("category") or item.get("source") or "",
+        "path": item.get("path") or item.get("skill_dir") or "",
+        "enabled": item.get("enabled", True),
+    }
+
+
+def _normalize_toolset_item(item: Any) -> Optional[Dict[str, Any]]:
+    if not isinstance(item, dict):
+        return None
+    name = item.get("name") or item.get("label")
+    if not name:
+        return None
+    tools = item.get("tools") if isinstance(item.get("tools"), list) else []
+    return {
+        "name": str(item.get("name") or name),
+        "label": item.get("label") or item.get("name") or "Unnamed toolset",
+        "description": item.get("description") or "",
+        "enabled": bool(item.get("enabled")),
+        "configured": bool(item.get("configured")),
+        "tools": [str(t) for t in tools],
+    }
+
+
+def _find_agent(agent_id: str) -> Optional[Dict[str, Any]]:
+    agents = _load_file_agents() or _load_config_agents() or DEFAULT_AGENTS
+    for agent in agents:
+        if str(agent.get("id") or agent.get("name")) == agent_id:
+            return dict(agent)
+    return None
+
+
+def _is_same_local_dashboard(base_url: str) -> bool:
+    try:
+        parsed = urlparse(base_url)
+        return parsed.hostname in {"127.0.0.1", "localhost"} and (parsed.port or 80) == 9119
+    except Exception:
+        return False
+
+
+def _local_skills_and_toolsets() -> Tuple[List[Dict[str, Any]], Optional[str], List[Dict[str, Any]], Optional[str]]:
+    skills_error = None
+    toolsets_error = None
+    skills: List[Dict[str, Any]] = []
+    toolsets: List[Dict[str, Any]] = []
+
+    try:
+        from tools.skills_tool import _find_all_skills
+        from hermes_cli.config import load_config
+        from hermes_cli.skills_config import get_disabled_skills
+
+        config = load_config()
+        disabled = get_disabled_skills(config)
+        for skill in _find_all_skills(skip_disabled=True):
+            item = dict(skill)
+            item["enabled"] = item.get("name") not in disabled
+            normalized = _normalize_skill_item(item)
+            if normalized:
+                skills.append(normalized)
+    except Exception as exc:
+        skills_error = f"Local skills introspection failed: {type(exc).__name__}: {str(exc)[:180]}"
+
+    try:
+        from hermes_cli.config import load_config
+        from hermes_cli.tools_config import (
+            _get_effective_configurable_toolsets,
+            _get_platform_tools,
+            _toolset_has_keys,
+            gui_toolset_label,
+        )
+        from toolsets import resolve_toolset
+
+        config = load_config()
+        enabled_toolsets = _get_platform_tools(
+            config,
+            "cli",
+            include_default_mcp_servers=False,
+        )
+        for name, label, desc in _get_effective_configurable_toolsets():
+            try:
+                tools = sorted(set(resolve_toolset(name)))
+            except Exception:
+                tools = []
+            normalized = _normalize_toolset_item({
+                "name": name,
+                "label": gui_toolset_label(label),
+                "description": desc,
+                "enabled": name in enabled_toolsets,
+                "configured": _toolset_has_keys(name, config),
+                "tools": tools,
+            })
+            if normalized:
+                toolsets.append(normalized)
+    except Exception as exc:
+        toolsets_error = f"Local toolset introspection failed: {type(exc).__name__}: {str(exc)[:180]}"
+
+    return skills, skills_error, toolsets, toolsets_error
+
+
 @router.get("/agents")
 def get_agents() -> Dict[str, Any]:
     agents = _load_file_agents() or _load_config_agents() or DEFAULT_AGENTS
@@ -222,4 +364,61 @@ def get_agents() -> Dict[str, Any]:
             "unconfigured": sum(1 for a in probed if a.get("status") == "unconfigured"),
         },
         "agents": probed,
+    }
+
+
+@router.get("/agents/{agent_id}/capabilities")
+def get_agent_capabilities(agent_id: str, request: Request) -> Dict[str, Any]:
+    agent = _find_agent(agent_id)
+    if not agent:
+        return {
+            "ok": False,
+            "agent_id": agent_id,
+            "error": "Unknown agent",
+            "skills": {"items": [], "count": 0, "error": "Unknown agent"},
+            "toolsets": {"items": [], "count": 0, "enabled_count": 0, "tool_count": 0, "error": "Unknown agent"},
+        }
+
+    base_url = _agent_base_url(agent)
+    headers = _forward_headers(request)
+    if not base_url:
+        message = "No dashboard_url or service_url configured for this agent"
+        return {
+            "ok": False,
+            "agent": agent,
+            "base_url": "",
+            "checked_at": int(time.time()),
+            "skills": {"items": [], "count": 0, "error": message},
+            "toolsets": {"items": [], "count": 0, "enabled_count": 0, "tool_count": 0, "error": message},
+        }
+
+    if _is_same_local_dashboard(base_url):
+        skill_items, skills_error, toolset_items, toolsets_error = _local_skills_and_toolsets()
+    else:
+        skills_payload, skills_error = _fetch_json(urljoin(base_url + "/", "api/skills"), headers)
+        toolsets_payload, toolsets_error = _fetch_json(urljoin(base_url + "/", "api/tools/toolsets"), headers)
+
+        raw_skills = skills_payload if isinstance(skills_payload, list) else []
+        skill_items = [item for item in (_normalize_skill_item(s) for s in raw_skills) if item]
+        raw_toolsets = toolsets_payload if isinstance(toolsets_payload, list) else []
+        toolset_items = [item for item in (_normalize_toolset_item(t) for t in raw_toolsets) if item]
+    enabled_toolsets = [t for t in toolset_items if t.get("enabled")]
+
+    return {
+        "ok": not (skills_error and toolsets_error),
+        "agent": agent,
+        "base_url": base_url,
+        "checked_at": int(time.time()),
+        "skills": {
+            "items": skill_items,
+            "count": len(skill_items),
+            "error": skills_error,
+        },
+        "toolsets": {
+            "items": toolset_items,
+            "count": len(toolset_items),
+            "enabled_count": len(enabled_toolsets),
+            "tool_count": sum(len(t.get("tools") or []) for t in enabled_toolsets),
+            "error": toolsets_error,
+        },
     }

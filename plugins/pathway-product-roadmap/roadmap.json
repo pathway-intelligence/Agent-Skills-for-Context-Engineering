@@ -3,7 +3,7 @@
   "context_excerpt": "# Pathway Intelligence Mental Model Context\n\nThis file is the human correction layer for the roadmap plugin. Edit it when the generated mental model puts something in the wrong place, misses a product area, or needs a persistent note.\n\n## What this map is\n\nThis is NOT a PR board and NOT a docs index. PRs and docs are supporting evidence.\n\nThis is a mental model of Pathway Intelligence: the whole company/product/system as a restaurant intelligence platform.\n\n## Canonical system layers\n\n- Restaurant Reality: owners, GMs, shifts, menus, vendors, invoices, prep, labor, sales, margin pressure, real operational decisions.\n- Data Foundation: ingestion, normalization, entity matching, source systems, business context graph, historical facts.\n- RMS Operating System: inventory, purchasing, invoices, recipes, menu, production scheduling, admin workflows, system-of-record surfaces.\n- Patty Intelligence: AI GM, Smart Mode/chat, reports, analytical engines, recommendations, memory, proactive judgment.\n- Execution Loops: review queues, approval gates, task management, progress tracking, human-in-the-loop control.\n- Agent Platform & Skills: Hermes/Patty business agents, skills, internal operators,",
   "context_path": "/Users/akash/.hermes/plugins/pathway-product-roadmap/CONTEXT.md",
   "data_path": "/Users/akash/.hermes/plugins/pathway-product-roadmap/roadmap.json",
-  "generated_at": 1781260786,
+  "generated_at": 1781346758,
   "ok": true,
   "roadmap": {
     "children": [
@@ -257,9 +257,27 @@
                 "path": "skills/claude-commands/menu-manager-sdk-sales-daypart/references/CLAUDE_COMMAND.md",
                 "title": "Goal",
                 "type": "doc"
+              },
+              {
+                "content": "---\nname: pathway-verified-metric-pdfs\ndescription: Build small Pathway-style data-only PDF metric exhibits from restaurant/POS data with a verified data contract, restrained editorial design, and audit proof for every number. Use for pilot trackers, delivery/order metric readouts, margin exhibits, and any customer-facing PDF where the user is likely to challenge data correctness.\nversion: 1.0.0\nmetadata:\n  hermes:\n    tags: [pathway, reports, pdf, metrics, verification, data-quality]\n---\n\n# Pathway Verified Metric PDFs\n\nUse this skill when creating or revising a small Pathway-style PDF report where the output is mostly metrics, tables, and simple charts. This is for high-trust data exhibits, not narrative decks.\n\n## Non-negotiable workflow\n\n1. **Lock the data contract before design.** State the source table/view, restaurant IDs, date field, timezone, filters, and whether each metric is observed or modeled.\n2. **Compute every displayed number from one source of truth.** Do not mix CSV baselines, spreadsheet baselines, and DB recomputations unless the user explicitly declares which is canonical.\n3. **Use the user-requested date field.** For POS orders, `business_date` and `sent_date` can differ. If the user says to use order timing, use `sent_date` converted to the restaurant timezone.\n4. **Keep modeled metrics labeled.** If a number uses assumptions, call it modeled or show the formula. Do not present planned assumptions as observed store performance.\n5. **Generate audit proof before final.** Save a text audit with raw rows/totals and extract PDF text to prove the rendered PDF matches the query.\n6. **Render and visually inspect the PDF.** Verify no clipping, no off-page overflow, and full-page background treatment before reporting done.\n\n## Data contract checklist\n\nBefore writing HTML/CSS, write down:\n\n- Restaurant/business/location IDs.\n- Source table/view and connection context.\n- Date field: `sent_date`, `business_date`, invoice date, etc.\n- Timezone and exact window boundaries.\n- Inclusion/exclusion filters, especially order source and void flags.\n- Baseline window and latest/comparison window.\n- Which values are observed directly and which are modeled.\n\nIf the user provided a tracker CSV, decide explicitly whether it is:\n\n- **Layout/context only**, while all numbers are recomputed from DB; or\n- **Canonical baseline**, while latest is pulled from DB.\n\nNever silently mix the two.\n\n## POS date-window rule\n\nWhen using `sent_date`, convert to the business timezone and use half-open windows:\n\n```sql\n(sent_date at time zone 'America/Denver') >= timestamp '2026-06-04 00:00:00'\nand (sent_date at time zone 'America/Denver') < timestamp '2026-06-11 00:00:00'\n```\n\nThis includes all of 6/4 and all of 6/10 in local business time. Avoid UTC calendar boundaries unless UTC is explicitly requested.\n\n## Observed markup / net delivery margin pattern\n\nFor delivery markup pilots, do not assume all stores achieved the planned markup. Compute observed markup when possible:\n\n```text\nobserved_markup = delivery_revenue / same-period non-API menu-price-equivalent revenue\nnet_delivery_margin_pct = 0.85 - 0.35 / observed_markup\n```\n\nWhere:\n\n- `delivery_revenue` comes from delivery/API order rows.\n- `base_equivalent_revenue` is delivery item quantity multiplied by same-period non-API unit price for the same menu item/location.\n- `0.85` means revenue after 15% commission.\n- `0.35` is the assumed food cost numerator.\n\nA fixed planned markup like `1.10` or `1.15` produces identical margin percentages for every store by construction. Only use fixed markup if the report is explicitly modeling the plan, not measuring observed performance.\n\n## Audit proof file\n\nFor high-stakes/customer metric PDFs, write `/Users/<user>/Downloads/<slug>_audit_<date>.txt` with:\n\n- DB identity / source statement.\n- Location ID lookup.\n- Raw daily rows used.\n- Period totals used in the report.\n- Boundary-day inclusion proof.\n- Formula notes.\n- `pdftotext` extract of the rendered PDF.\n\nThe final response should include both the PDF path and audit path.\n\n## Visual rules for tiny data exhibits\n\n- Keep to one page when possible.\n- If the user asks for data only, omit recommendations, rollbacks, and narrative judgment.\n- Avoid fat SaaS cards, generic dashboard chrome, badges, and excessive colored backgrounds.\n- Use Pathway warmth: cream canvas, dark green/charcoal ink, restrained red only for material negative variance.\n- For edge-to-edge background, set `@page { margin: 0 }`, make an explicit `8.5in x 11in` sheet, and put padding inside the sheet.\n- Avoid wide 7-column tables in portrait; split into per-location compact tables when needed.\n- Verify the rendered PDF as an image and with `pdftotext`.\n\n## Reference\n\nSee `references/delivery-markup-pilot-verification.md` for the session pattern that motivated this skill: Toast/Supabase delivery metrics, sent-date windows, observed markup, and audit proof.",
+                "excerpt": "name: pathway-verified-metric-pdfs description: Build small Pathway-style data-only PDF metric exhibits from restaurant/POS data with a verified data contract, restrained editorial design, and audit proof for every number. Use for pilot trackers, delivery/order metric readouts, margin exhibits, and any customer-facing PDF where the user is likely to challenge data correctness. version: 1.0.0 metadata:",
+                "headings": [
+                  "Pathway Verified Metric PDFs",
+                  "Non-negotiable workflow",
+                  "Data contract checklist",
+                  "POS date-window rule",
+                  "Observed markup / net delivery margin pattern",
+                  "Audit proof file",
+                  "Visual rules for tiny data exhibits",
+                  "Reference"
+                ],
+                "lineCount": 98,
+                "path": "skills/hermes-user/pathway-verified-metric-pdfs/SKILL.md",
+                "title": "Pathway Verified Metric PDFs",
+                "type": "doc"
               }
             ],
-            "evidenceSummary": "12 docs",
+            "evidenceSummary": "13 docs",
             "id": "customer_reality:owner-visibility",
             "kind": "concept",
             "prs": [],
@@ -1262,24 +1280,10 @@
                 "type": "doc"
               }
             ],
-            "evidenceSummary": "27 docs \u00b7 1 PRs",
+            "evidenceSummary": "27 docs",
             "id": "data_foundation:ingestion-pipelines",
             "kind": "concept",
-            "prs": [
-              {
-                "author": "app/devin-ai-integration",
-                "base": "main",
-                "branch": "devin/PAT-1385-1778202772",
-                "isDraft": false,
-                "labels": [],
-                "number": 444,
-                "repo": "pathway-intelligence/pathway-web",
-                "title": "fix(PAT-1385): sync pack_size/pack_unit from invoices to canonical_sku during ingestion",
-                "type": "pr",
-                "updatedAt": "2026-05-30T15:23:00Z",
-                "url": "https://github.com/pathway-intelligence/pathway-web/pull/444"
-              }
-            ],
+            "prs": [],
             "summary": "How raw restaurant data enters Pathway and stays fresh enough to trust.",
             "title": "Ingestion pipelines"
           },
@@ -1480,6 +1484,22 @@
                 "type": "doc"
               },
               {
+                "content": "---\nname: pathway-metric-pdf-exhibits\ndescription: Build compact Pathway-style PDF metric exhibits from verified restaurant/POS data. Use when the user asks for a small data-only PDF/report with charts/tables, especially baseline-vs-latest or week-vs-week comparisons from Toast/Supabase data.\nversion: 1.0.0\nmetadata:\n  hermes:\n    tags: [pathway, pdf, metrics, reports, sales-data, verification]\n---\n\n# Pathway Metric PDF Exhibits\n\nUse this skill for small Pathway-style PDF metric exhibits: one-page or two-page data-only PDFs with restrained charts/tables and a verified data contract. This is not a narrative deck skill and not a recommendation generator.\n\n## Core rule\n\nSeparate the data contract from the visual pass.\n\n1. Define every metric, source table, date field, timezone, filters, and formulas before rendering.\n2. Pull all report values from one canonical query/output.\n3. Generate the PDF from that output only.\n4. If the user changes a metric/window, rerun the data query and regenerate; do not hand-edit isolated labels or mix old spreadsheet baselines with database pulls.\n5. When the user says \u201cbeautify\u201d or critiques visual quality, preserve the data contract and only restyle the artifact.\n\n## Data contract checklist\n\nBefore making the PDF, record:\n\n- Business/location names and IDs.\n- Source table/view, e.g. `order_actual`.\n- Date field: use exactly what the user requested. If they say not `business_date`, use `sent_date` converted to the business timezone.\n- Timezone and window semantics: local-time inclusive start / exclusive end is preferred for timestamp fields.\n- Filters: order source, void handling, location scope, row exclusions.\n- Whether each metric is observed or modeled.\n\nFor Toast delivery reports from Pathway Supabase:\n\n- Delivery rows: `order_actual.order_source = 'API'`.\n- Exclude voided rows: `coalesce(void_flag, 'false') <> 'true'`.\n- Average order value / basket value: `sum(net_price) / count(distinct order_id)`.\n- Items/order: item rows divided by distinct orders, unless the user explicitly asks for quantity-based items/order.\n- Adjacent-week comparison: compare latest 7 local dates to the immediate prior 7 local dates, not an older pilot baseline.\n\n## Net delivery margin %\n\nDo not assume planned markup if the user asks for observed margin.\n\nObserved markup:\n\n```text\nm_observed = delivery_revenue / same_period_non_API_menu_price_equivalent_revenue\n```\n\nNet delivery margin %:\n\n```text\n0.85 - 0.35 / m_observed\n```\n\nWhere:\n\n- `delivery_revenue` comes from delivery rows (`order_source = 'API'`) and `net_price`.\n- `same_period_non_API_menu_price_equivalent_revenue` is delivery item quantity multiplied by same-location, same-period non-API unit price for the same menu item.\n- `0.85` reflects 15% delivery commission retained after commission.\n- `0.35` is the food-cost assumption.\n\nLabel this as `Net delivery margin %`; if any part is formula-based, note the formula in the artifact.\n\n## Design rules\n\nUse the Pathway warm house style:\n\n- Canvas: `#F5F3F0`.\n- Surface cards: `#FBFAF8`.\n- Tinted containers: `#EEF3EF`.\n- Ink: `#2D2A26`; headings/key numbers: `#1F1D1A`.\n- Sage/green: `#4A7C59` / `#1B4332`.\n- Amber for attention: `#FBF1DE` / `#9A6B16`.\n- Borders over shadows; no decorative gradients.\n- Use pill geometry for badges/deltas and rounded cards.\n- Keep it data-only if the user asks for \u201cjust the data\u201d: no rollback/hold/recommendation language.\n\n## Verification proof\n\nWhen a user questions correctness, produce an audit trail before arguing:\n\n- Raw daily rows for the full date range.\n- Period totals used in the report.\n- Boundary-day proof for first and last days.\n- Formula inputs and computed outputs.\n- Text extract of the rendered PDF to prove the file matches the query output.\n\nSee `references/every-little-thing-delivery-markup-audit.md` for the session pattern that motivated these guardrails.",
+                "excerpt": "name: pathway-metric-pdf-exhibits description: Build compact Pathway-style PDF metric exhibits from verified restaurant/POS data. Use when the user asks for a small data-only PDF/report with charts/tables, especially baseline-vs-latest or week-vs-week comparisons from Toast/Supabase data. version: 1.0.0 metadata:",
+                "headings": [
+                  "Pathway Metric PDF Exhibits",
+                  "Core rule",
+                  "Data contract checklist",
+                  "Net delivery margin %",
+                  "Design rules",
+                  "Verification proof"
+                ],
+                "lineCount": 93,
+                "path": "skills/hermes-user/pathway-metric-pdf-exhibits/SKILL.md",
+                "title": "Pathway Metric PDF Exhibits",
+                "type": "doc"
+              },
+              {
                 "content": "---\nname: Sales Data Model\ndescription: This skill should be used when the user mentions \"order\", \"orders\", \"order_actual\", \"sales\", \"revenue\", \"transactions\", \"Toast\", \"Square\", \"Otter\", \"POS\", \"menu item\", \"menu items\", \"item_matches\", \"item match\", \"dishes\", \"dish\", \"forecast\", \"forecasts\", \"weekly_forecasts\", \"raw_forecasts\", or any database work involving sales, orders, or forecasting tables.\nversion: 1.0.0\n---\n\n# Sales Data Model\n\n## Mental Model\n\n### Sales Data Flow\n\n```\nPOS Systems (Toast, Square, Otter)\n    \u2193 (cron jobs, daily)\norder_actual (raw sales transactions)\n    \u2193\nitem_matches (LINKING TABLE: POS menu item \u2192 recipe)\n    \u2193\nrecipes / dishes (for food cost calculations)\n```\n\nSales data comes from multiple POS systems (Toast, Square, Otter) via cron jobs that run daily. The data lands in `order_actual`.\n\nTo calculate food costs, POS menu items must be linked to internal recipes. This is done via `item_matches` - a **critical linking table**.\n\n### Forecast Flow\n\n```\norder_actual (historical sales)\n    \u2193 (ML pipeline)\nraw_forecasts (ML model output)\n    \u2193 (cleanup/processing)\nweekly_forecasts (cleaned version for consumption)\n```\n\nSales history feeds into the ML forecasting pipeline. `raw_forecasts` is the direct model output. `weekly_forecasts` is the cleaned/processed version.\n\n---\n\n## Table Purposes\n\n| Table | Purpose |\n|-------|---------|\n| `order_actual` | Raw sales transactions from POS systems (Toast, Square, Otter) |\n| `item_matches` | **LINKING TABLE** - Connects POS menu items to recipes for food cost calculations |\n| `dishes` | Summary table for recipes - aggregated cost data per dish |\n| `raw_forecasts` | Raw ML model forecast output |\n| `weekly_forecasts` | Cleaned/processed forecasts for consumption |\n| `v_sales_daily_item` | View: Daily sales aggregated by menu item |\n| `v_sales_daily_location` | View: Daily sales aggregated by location |\n\n---\n\n## Critical: item_matches\n\nThis is the most important linking table in the sales domain.\n\n**Purpose:** Connect POS menu items (e.g., \"Chicken Sandwich\" from Toast) to internal recipes for food cost calculations.\n\n**How it gets populated:**\n- Scripts run to match items automatically\n- Users can manually edit matches via the item_matches route in the app\n\n**Key columns:**\n- `toast_item` - The menu item name from POS\n- `recipe_dish_id` - FK to `recipes.dish_id`\n- `final_match` - The matched recipe name\n- `confidence` - Match confidence score\n- `method` - How the match was determined\n\nWithout proper item matches, food cost calculations cannot be performed.\n\n---\n\n## dishes vs recipes\n\n- `dishes` is a **summary table** for recipes\n- Both use the same `dish_id`\n- `recipes` contains ingredient-level details (one row per ingredient)\n- `dishes` contains aggregated data (total_food_cost, food_cost_pct, etc.)\n\n```\ndishes.dish_id = recipes.dish_id\n```\n\n---\n\n## Key Relationships\n\n```\norder_actual.menu_item \u2190\u2192 item_matches.toast_item (text matching)\nitem_matches.recipe_dish_id \u2192 recipes.dish_id\nitem_matches.recipe_dish_id \u2192 dishes.dish_id\ndishes.dish_id = recipes.dish_id (same ID, dishes is summary)\n```\n\n---\n\n## Scoping Rules\n\n### business_id\nUse for multi-location restaurant groups. Scopes data across all locations.\n\n### restaurant_id\nUse when data needs to be scoped to a specific location.\n\n**Tables with restaurant_id:**\n- `order_actual`\n- `dishes`\n- `weekly_forecasts`\n- `raw_forecasts`\n\n---\n\n## Data Sources\n\n`order_actual` receives data from multiple POS systems:\n\n| Source | Notes |\n|--------|-------|\n| Toast | Common POS system |\n| Square | Another POS system |\n| Otter | Aggregator platform |\n\nCron jobs run daily to sync data from each source.\n\n---\n\n## Detailed Schemas\n\nFor complete column definitions, see:\n- @references/schema-orders.md\n- @references/schema-items.md\n- @references/schema-forecasts.md",
                 "excerpt": "name: Sales Data Model description: This skill should be used when the user mentions \"order\", \"orders\", \"order_actual\", \"sales\", \"revenue\", \"transactions\", \"Toast\", \"Square\", \"Otter\", \"POS\", \"menu item\", \"menu items\", \"item_matches\", \"item match\", \"dishes\", \"dish\", \"forecast\", \"forecasts\", \"weekly_forecasts\", \"raw_forecasts\", or any database work involving sales, orders, or forecasting tables. version: 1.0.0 POS Systems (Toast, Square, Otter)",
                 "headings": [
@@ -1594,7 +1614,7 @@
                 "type": "doc"
               }
             ],
-            "evidenceSummary": "17 docs \u00b7 1 PRs",
+            "evidenceSummary": "18 docs \u00b7 1 PRs",
             "id": "data_foundation:source-systems",
             "kind": "concept",
             "prs": [
@@ -2695,23 +2715,10 @@
                 "type": "doc"
               }
             ],
-            "evidenceSummary": "29 docs \u00b7 5 PRs",
+            "evidenceSummary": "29 docs \u00b7 6 PRs",
             "id": "rms_os:inventory",
             "kind": "concept",
             "prs": [
-              {
-                "author": "app/devin-ai-integration",
-                "base": "main",
-                "branch": "devin/PAT-1384-1778194953",
-                "isDraft": false,
-                "labels": [],
-                "number": 442,
-                "repo": "pathway-intelligence/pathway-web",
-                "title": "feat(PAT-1384): Inventory Detail \u2014 Data Issue Flags, Food Cost column & distributor grouping fixes",
-                "type": "pr",
-                "updatedAt": "2026-05-08T16:39:22Z",
-                "url": "https://github.com/pathway-intelligence/pathway-web/pull/442"
-              },
               {
                 "author": "app/devin-ai-integration",
                 "base": "main",
@@ -2763,6 +2770,32 @@
                 "type": "pr",
                 "updatedAt": "2026-06-03T13:27:30Z",
                 "url": "https://github.com/pathway-intelligence/pathway-web/pull/542"
+              },
+              {
+                "author": "sytzhou",
+                "base": "main",
+                "branch": "feat/springbone-par-chicken-breast",
+                "isDraft": false,
+                "labels": [],
+                "number": 597,
+                "repo": "pathway-intelligence/pathway-web",
+                "title": "Add chicken breast to Dynamic PAR (ingredient-aware)",
+                "type": "pr",
+                "updatedAt": "2026-06-12T13:30:21Z",
+                "url": "https://github.com/pathway-intelligence/pathway-web/pull/597"
+              },
+              {
+                "author": "sytzhou",
+                "base": "feat/springbone-par-chicken-breast",
+                "branch": "feat/par-ingredient-config",
+                "isDraft": false,
+                "labels": [],
+                "number": 599,
+                "repo": "pathway-intelligence/pathway-web",
+                "title": "PAR config UI: per-ingredient unit/prep + safety-stock rules",
+                "type": "pr",
+                "updatedAt": "2026-06-12T14:45:11Z",
+                "url": "https://github.com/pathway-intelligence/pathway-web/pull/599"
               }
             ],
             "summary": "Counting, par levels, variance, and the restaurant's physical product truth.",
@@ -3088,36 +3121,10 @@
                 "type": "doc"
               }
             ],
-            "evidenceSummary": "16 docs \u00b7 7 PRs",
+            "evidenceSummary": "16 docs \u00b7 6 PRs",
             "id": "rms_os:purchasing-&-invoices",
             "kind": "concept",
             "prs": [
-              {
-                "author": "anamnikhilesh",
-                "base": "main",
-                "branch": "store-transfers-fix",
-                "isDraft": false,
-                "labels": [],
-                "number": 428,
-                "repo": "pathway-intelligence/pathway-web",
-                "title": "Store transfers: scheduled status, purchases visibility, template fixes",
-                "type": "pr",
-                "updatedAt": "2026-05-05T16:22:37Z",
-                "url": "https://github.com/pathway-intelligence/pathway-web/pull/428"
-              },
-              {
-                "author": "app/devin-ai-integration",
-                "base": "main",
-                "branch": "devin/PAT-1385-1778202470",
-                "isDraft": false,
-                "labels": [],
-                "number": 443,
-                "repo": "pathway-intelligence/pathway-web",
-                "title": "fix(PAT-1385): Auto-correct pack_size from invoices & fix 12South blueberry SKU",
-                "type": "pr",
-                "updatedAt": "2026-05-08T01:19:01Z",
-                "url": "https://github.com/pathway-intelligence/pathway-web/pull/443"
-              },
               {
                 "author": "app/devin-ai-integration",
                 "base": "dev",
@@ -3154,7 +3161,7 @@
                 "repo": "pathway-intelligence/pathway-web",
                 "title": "fix(invoice-review): populate distributor dropdown and search",
                 "type": "pr",
-                "updatedAt": "2026-06-03T23:37:12Z",
+                "updatedAt": "2026-06-13T00:13:24Z",
                 "url": "https://github.com/pathway-intelligence/pathway-web/pull/518"
               },
               {
@@ -3182,6 +3189,19 @@
                 "type": "pr",
                 "updatedAt": "2026-06-06T04:52:01Z",
                 "url": "https://github.com/pathway-intelligence/pathway-web/pull/562"
+              },
+              {
+                "author": "adarsh-pathway",
+                "base": "main",
+                "branch": "codex/fix-atlanta-delivery-default-items",
+                "isDraft": false,
+                "labels": [],
+                "number": 600,
+                "repo": "pathway-intelligence/pathway-web",
+                "title": "Fix Atlanta delivery day invoices and defaults",
+                "type": "pr",
+                "updatedAt": "2026-06-12T18:44:43Z",
+                "url": "https://github.com/pathway-intelligence/pathway-web/pull/600"
               }
             ],
             "summary": "Vendor spend, invoice review, credits, ordering, receiving, and purchase intelligence.",
@@ -3633,23 +3653,10 @@
                 "type": "doc"
               }
             ],
-            "evidenceSummary": "46 docs \u00b7 5 PRs",
+            "evidenceSummary": "46 docs \u00b7 4 PRs",
             "id": "rms_os:recipes-&-menu",
             "kind": "concept",
             "prs": [
-              {
-                "author": "app/devin-ai-integration",
-                "base": "dev",
-                "branch": "devin/1778097703-pat-1376-fix-orders-aggregation",
-                "isDraft": false,
-                "labels": [],
-                "number": 437,
-                "repo": "pathway-intelligence/pathway-web",
-                "title": "Fix Orders column in Used In panel to sum all Toast variants per recipe_dish_id",
-                "type": "pr",
-                "updatedAt": "2026-05-06T20:20:16Z",
-                "url": "https://github.com/pathway-intelligence/pathway-web/pull/437"
-              },
               {
                 "author": "app/devin-ai-integration",
                 "base": "main",
@@ -4288,7 +4295,7 @@
                 "type": "doc"
               }
             ],
-            "evidenceSummary": "4 docs \u00b7 14 PRs",
+            "evidenceSummary": "4 docs \u00b7 15 PRs",
             "id": "rms_os:general",
             "kind": "concept",
             "prs": [
@@ -4473,9 +4480,22 @@
                 "type": "pr",
                 "updatedAt": "2026-06-11T19:00:55Z",
                 "url": "https://github.com/pathway-intelligence/pathway-web/pull/596"
+              },
+              {
+                "author": "app/patrick-hermes-bot",
+                "base": "main",
+                "branch": "patrick/waste-store-hover",
+                "isDraft": false,
+                "labels": [],
+                "number": 602,
+                "repo": "pathway-intelligence/pathway-web",
+                "title": "waste: add store-level waste hover breakdown on Items Wasted table",
+                "type": "pr",
+                "updatedAt": "2026-06-12T19:37:52Z",
+                "url": "https://github.com/pathway-intelligence/pathway-web/pull/602"
               }
             ],
-            "summary": "4 docs \u00b7 14 PRs",
+            "summary": "4 docs \u00b7 15 PRs",
             "title": "General"
           }
         ],
@@ -4754,9 +4774,116 @@
                 "path": "patty/hermes-patty/docs/conversation-logging-spec.md",
                 "title": "Patty Hermes Conversation Logging Spec",
                 "type": "doc"
+              },
+              {
+                "content": "---\nname: patty-artifact-delivery\ndescription: Use when working on Patty/Hermes chat artifacts, report delivery, generated files, Supabase Storage handoff, or web/mobile artifact rendering.\nversion: 1.0.0\nmetadata:\n  hermes:\n    tags: [patty, artifacts, reports, files, supabase, mobile-chat]\n---\n\n# Patty Artifact Delivery\n\n## When to use\n\nUse this skill when a task involves Patty-generated deliverables in chat:\n\n- reports, analyses, audits, recaps, recommendations, implementation plans\n- generated Markdown/HTML/table/code/file artifacts\n- PDFs generated by Patty/Hermes\n- `create_artifact`, `PATTY_ARTIFACT_EVENT`, or `MEDIA:/tmp` cleanup\n- Supabase Storage upload/signing for Patty files\n- mobile/web chat rendering of generated files\n- debugging generic \u201cunreachable\u201d or missing-file symptoms around Patty artifact delivery\n\n## Core rule\n\nGenerated work should be delivered as chat artifacts, not raw prose dumps, `MEDIA:/tmp` paths, VM-local paths, or email side-channels unless the user explicitly asks for email.\n\nDecision tree:\n\n1. Normal short factual answer, not a report/analysis/deliverable:\n   - Reply as normal text.\n\n2. Short/simple report-style output or analysis:\n   - Call `create_artifact` with `kind: \"markdown\"`, a clear title, and concise Markdown `content`.\n   - Emit the returned `PATTY_ARTIFACT_EVENT: ...` line exactly.\n   - Add at most one short explanatory sentence.\n\n3. Substantial, polished, or customer-facing report:\n   - Use the Patty PDF report skill.\n   - Generate the PDF under `/tmp/`.\n   - Call `create_artifact` with `kind: \"file\"`, `title`, and `path: \"/tmp/<report>.pdf\"`.\n   - Emit the returned `PATTY_ARTIFACT_EVENT: ...` line exactly.\n\n4. Existing remote file URL:\n   - Use `create_artifact(kind: \"file\", url: \"https://...\", title: ...)`.\n\n5. Existing VM-local file path:\n   - Never expose the path to the user.\n   - Pass it as `path` to `create_artifact`; the tool must upload the bytes to business-scoped Supabase Storage and return a signed/fetchable artifact URL.\n\n## Storage shape\n\nSupabase Storage is object storage, not a mounted folder. Do not build future workflows around a FUSE/mount illusion. The durable equivalent of \u201cappend-only folder\u201d is create-only object upload under a business-scoped prefix.\n\nRecommended path shape:\n\n```text\nbucket: patty-workspaces\npath: businesses/{business_id}/business/mobile-chat-attachments/vm-shared/{uuid}--{safe_filename}\n```\n\nThe artifact upload function should enforce or preserve:\n\n- `PATTY_BUSINESS_ID` is present\n- file exists and is non-empty\n- file size cap\n- safe filename normalization\n- no raw `/tmp`, `/var/data`, `MEDIA:`, or signed URL leakage into normal chat prose\n- upload options disable upsert/overwrite where supported\n- signed URL created after upload\n\n## Logging standard\n\nWhen debugging Patty file delivery, do not guess from a generic \u201cfailed to reach\u201d or \u201cfile missing\u201d symptom. Add/inspect structured logs by stage:\n\n- `artifact_upload_config_missing`\n- `artifact_upload_file_missing`\n- `artifact_upload_file_empty`\n- `artifact_upload_file_too_large`\n- `artifact_upload_start`\n- `artifact_upload_failed`\n- `artifact_upload_success`\n- `artifact_signed_url_failed`\n- `artifact_signed_url_missing`\n- `artifact_signed_url_success`\n\nLogs should include business-safe operational fields:\n\n- `business_id`\n- bucket\n- storage path\n- filename\n- MIME type\n- size\n- options keys, not secret values\n\nNever log service-role keys, bearer tokens, signed URL values, or full user data.\n\n## Verification checklist\n\nBefore handoff:\n\n- Run the relevant tests for artifact normalization/tool behavior.\n- Run the full Patty test suite when touching shared artifact/tool code.\n- If deployed, smoke-test from inside the deployed container:\n  - create a small temp file\n  - call `upload_artifact_file(path)`\n  - verify returned filename/mime/storage_path\n  - fetch the signed URL and confirm HTTP 200 and expected body\n- Distinguish network reachability from artifact storage:\n  - `/v1/chat/completions` or `/v1/runs` failing is transport/auth/routing\n  - upload/sign URL failing is Supabase artifact storage\n- If raw `PATTY_ARTIFACT_EVENT: {...}` appears in a mobile bubble or working notes, treat it as a client stream/runtime parsing leak. Patch the mobile runtime to parse markers from both token deltas and final output, hide incomplete marker JSON while it streams, record/dedupe the artifact chip, and strip the marker from all visible prose.\n\n## References\n\n- `references/patty-artifact-report-delivery.md` \u2014 session notes, exact lessons, and smoke-test pattern from the Patty artifact/report fix.\n- `references/mobile-artifact-event-leak.md` \u2014 native mobile runtime pattern for stripping streamed `PATTY_ARTIFACT_EVENT` markers and rendering artifact chips.",
+                "excerpt": "name: patty-artifact-delivery description: Use when working on Patty/Hermes chat artifacts, report delivery, generated files, Supabase Storage handoff, or web/mobile artifact rendering. version: 1.0.0 metadata:",
+                "headings": [
+                  "Patty Artifact Delivery",
+                  "When to use",
+                  "Core rule",
+                  "Storage shape",
+                  "Logging standard",
+                  "Verification checklist",
+                  "References"
+                ],
+                "lineCount": 119,
+                "path": "skills/hermes-user/patty-artifact-delivery/SKILL.md",
+                "title": "Patty Artifact Delivery",
+                "type": "doc"
+              },
+              {
+                "content": "# Mobile artifact event leak pattern\n\n## Symptom\n\nThe mobile chat shows raw plumbing like:\n\n```text\nPATTY_ARTIFACT_EVENT: {\"type\":\"artifact\",\"artifact\":{...}}\n```\n\nfollowed by normal prose such as \u201cI generated the report and attached it above.\u201d\n\n## Diagnosis\n\nIf Patty emits the marker, Patty is probably doing the right backend/tool contract. The leak is usually in `pathway-web/mobile-app`: streamed token deltas are being rendered as visible narration before the final parser strips artifact markers.\n\nRelevant mobile files:\n\n- `mobile-app/src/lib/pattyStream.ts` \u2014 marker extraction and NDJSON parsing\n- `mobile-app/src/hooks/usePattyRuntime.ts` \u2014 runtime loop that decides whether streamed events become working notes, final bubble text, or artifact chips\n- `mobile-app/src/components/chat/messages.tsx` \u2014 artifact chip rendering\n- `mobile-app/src/components/chat/DocumentViewer.tsx` \u2014 markdown/file viewer\n\n## Fix pattern\n\nPatch the mobile runtime, not just the parser:\n\n1. Import/reuse the shared `extractPattyArtifactEvents` helper.\n2. Keep a per-turn `seenArtifacts` set and `recordArtifactOnce()` helper to avoid duplicate chips when both stream and final output contain the same marker.\n3. On explicit `event.type === 'artifact'`, record the chip and do not add anything to prose.\n4. On `event.type === 'token'`, append to narration but watch for `PATTY_ARTIFACT_EVENT:`.\n   - If marker JSON is incomplete, hide everything from the marker onward in live notes.\n   - Once complete, extract artifacts, record/dedupe chips, and replace narration with cleaned text.\n5. On `event.type === 'final'`, run extraction again and store only cleaned final text.\n6. Before rendering the final bubble, run one final extraction pass over `(finalText ?? narration)`.\n\n## Validation\n\n- Existing `pattyStream` parser tests prove marker extraction, but the leak can still happen in runtime token handling. Run parser tests anyway, then typecheck the mobile app.\n- If full typecheck is blocked by unrelated WIP errors, grep the typecheck output for the touched files and report the unrelated blockers precisely.\n- If possible, manually trigger a short Markdown artifact report and verify the visible chat shows an artifact chip/viewer, not the raw marker.",
+                "excerpt": "The mobile chat shows raw plumbing like: PATTY_ARTIFACT_EVENT: {\"type\":\"artifact\",\"artifact\":{...}} followed by normal prose such as \u201cI generated the report and attached it above.\u201d If Patty emits the marker, Patty is probably doing the right backend/tool contract. The leak is usually in `pathway-web/mobile-app`: streamed token deltas are being rendered as visible narration before the final parser strips artifact markers.",
+                "headings": [
+                  "Mobile artifact event leak pattern",
+                  "Symptom",
+                  "Diagnosis",
+                  "Fix pattern",
+                  "Validation"
+                ],
+                "lineCount": 42,
+                "path": "skills/hermes-user/patty-artifact-delivery/references/mobile-artifact-event-leak.md",
+                "title": "Mobile artifact event leak pattern",
+                "type": "doc"
+              },
+              {
+                "content": "# Patty artifact/report delivery session notes\n\n## Report routing\n\nFor Patty-generated reports and analyses, the artifact tool should be the delivery surface, not raw assistant prose.\n\n- Normal short factual answer: reply as text.\n- Short/simple report-style output: create a Markdown artifact (`kind: \"markdown\"`) so it renders in chat and is stored as a file-like artifact.\n- Substantial/polished/customer-facing report: use the Patty PDF report skill, generate a PDF under `/tmp`, then call `create_artifact(kind: \"file\", path: \"/tmp/...\")`.\n- Never expose `MEDIA:/tmp`, `/tmp`, `/var/data`, signed URLs, or upload plumbing as normal chat text.\n\n## Supabase Storage handoff\n\nSupabase Storage is object storage, not a real folder. Do not FUSE-mount it for Patty artifacts. Upload create-only objects under a business-scoped prefix, then return a signed/fetchable URL.\n\nKnown-good path shape:\n\n```text\nbucket: patty-workspaces\npath: businesses/{business_id}/business/mobile-chat-attachments/vm-shared/{uuid}--{safe_filename}\n```\n\nUpload code should accept the practical env aliases used across Patty deployments:\n\n- `SUPABASE_URL` or `NEXT_PUBLIC_SUPABASE_URL`\n- `SUPABASE_SERVICE_ROLE_KEY` or `SUPABASE_SERVICE_KEY` or `SUPABASE_KEY`\n- `PATTY_WORKSPACE_BUCKET` defaulting to `patty-workspaces`\n\n## Logging pattern\n\nAdd structured logs at each stage so a future \u201cfile failed\u201d report tells us where it died:\n\n- `artifact_upload_config_missing`\n- `artifact_upload_file_missing`\n- `artifact_upload_file_empty`\n- `artifact_upload_file_too_large`\n- `artifact_upload_start`\n- `artifact_upload_failed`\n- `artifact_upload_success`\n- `artifact_signed_url_failed`\n- `artifact_signed_url_missing`\n- `artifact_signed_url_success`\n\nInclude business-safe context only: `business_id`, bucket, storage path, filename, MIME type, size, options keys. Never log service role keys, bearer tokens, signed URLs, or raw user data.\n\n## Deployed smoke test pattern\n\nFrom inside the deployed container, create a small temp file, call `upload_artifact_file(path)`, then fetch the returned signed URL and confirm HTTP 200 plus expected body. This proves Supabase upload and signed URL delivery, separate from VM chat transport.",
+                "excerpt": "For Patty-generated reports and analyses, the artifact tool should be the delivery surface, not raw assistant prose. - Normal short factual answer: reply as text. - Short/simple report-style output: create a Markdown artifact (`kind: \"markdown\"`) so it renders in chat and is stored as a file-like artifact. - Substantial/polished/customer-facing report: use the Patty PDF report skill, generate a PDF under `/tmp`, then call `create_artifact(kind: \"file\", path: \"/tmp/...\")`.",
+                "headings": [
+                  "Patty artifact/report delivery session notes",
+                  "Report routing",
+                  "Supabase Storage handoff",
+                  "Logging pattern",
+                  "Deployed smoke test pattern"
+                ],
+                "lineCount": 49,
+                "path": "skills/hermes-user/patty-artifact-delivery/references/patty-artifact-report-delivery.md",
+                "title": "Patty artifact/report delivery session notes",
+                "type": "doc"
+              },
+              {
+                "content": "# Hermes mobile routing latency reference\n\nCondensed notes from reviewing Hermes `llms-full.txt` against Patty mobile chat routing.\n\n## Authoritative Hermes API-server facts\n\n- API server is enabled with `API_SERVER_ENABLED=true`, authenticated with `API_SERVER_KEY`, and exposes OpenAI-compatible endpoints under `/v1` plus session APIs under `/api/sessions`.\n- `/v1/chat/completions` is OpenAI Chat Completions format. It is stateless unless callers opt into continuity with `X-Hermes-Session-Id`.\n- `/v1/responses` supports server-side conversation state via `previous_response_id` / `conversation`.\n- `/api/sessions/{id}/chat/stream` streams one turn with lifecycle events and is useful for thick clients that want progress events separate from token deltas.\n- `X-Hermes-Session-Key` is a stable per-channel identifier for long-term memory providers. It should not rotate when the transcript session rotates.\n- The request `model` is accepted but the actual LLM is configured server-side in the Hermes VM/profile. Do not expect `model: \"some-fast-model\"` in a mobile request to change provider/model selection.\n- API server default platform preset is broad; use `platform_toolsets.api_server` for a mobile-specific narrow tool surface.\n\n## Patty mobile secure architecture\n\nPreferred production route:\n\n`mobile-app -> Pathway web gateway -> per-business Hermes VM API server`\n\nWhy:\n- mobile binary only needs Supabase anon/client auth;\n- Pathway gateway enforces user/business scope;\n- Hermes API key and exe.dev VM token remain server-side;\n- gateway can normalize attachments, add session headers, and translate streams.\n\nAvoid production direct mobile-to-VM routing unless there is a separate public-safe auth layer. Do not ship VM credentials in `EXPO_PUBLIC_*`.\n\n## Recommended headers from Pathway gateway to Hermes VM\n\n```http\nAuthorization: Bearer <server-held API_SERVER_KEY>\nX-Exedev-Authorization: Bearer <server-held exe.dev token>\nX-Hermes-Session-Id: <transcript/session id>\nX-Hermes-Session-Key: agent:main:patty-mobile:<businessId>:<userId>\nAccept: text/event-stream\nContent-Type: application/json\n```\n\nUse a business-only session key only when Patty memory should be shared across users for that business.\n\n## Timing probe recipe\n\nMeasure direct VM first token before blaming Expo/UI/tunnel:\n\n1. POST to `<vm>/v1/chat/completions` with `stream:true` and `Reply with OK only.`\n2. Record:\n   - headers ms\n   - first content delta ms\n   - done ms\n3. Repeat across new and resumed `X-Hermes-Session-Id` values.\n\nIf direct VM first content is already several seconds for OK-only, optimize VM/provider/profile config first.\n\nGateway route instrumentation should log safe timings:\n- request start\n- auth/user context complete\n- body parsed\n- business scoped/resolved\n- attachment extraction/upload complete\n- upstream fetch start\n- upstream response headers\n- first upstream assistant token/content\n- stream completed\n- total duration\n\nLog only IDs, booleans, counts, lengths, and hostnames. Never log secrets or message/file contents.\n\n## Config levers to check on the Patty VM/profile\n\n- `model.provider` and `model.default`: server-side model actually used.\n- `provider_routing.sort: latency`: OpenRouter only, optimizes sub-provider selection for first-token latency.\n- `platform_toolsets.api_server`: narrow for mobile; do not use the full generic API-server preset by default.\n- `compression.threshold`, `compression.target_ratio`, `compression.hygiene_hard_message_limit`: lower for mobile to avoid huge resumed sessions.\n- `auxiliary.compression`: set an explicit fast model/provider; `auto` can use the slow main model.\n- `fallback_providers` and `agent.api_max_retries`: useful for reliability, but not a first-token speed fix unless primary fails.\n\n## Mobile UI/perceived latency\n\n- Show thinking state immediately on send, before network headers arrive.\n- Keep tool/status events visible.\n- Avoid rendering an empty assistant bubble while waiting.\n- For long responses, render cheap plain text while streaming and switch to Markdown after final, because repeated full Markdown parsing can make otherwise-streaming answers feel choppy.",
+                "excerpt": "Condensed notes from reviewing Hermes `llms-full.txt` against Patty mobile chat routing. - API server is enabled with `API_SERVER_ENABLED=true`, authenticated with `API_SERVER_KEY`, and exposes OpenAI-compatible endpoints under `/v1` plus session APIs under `/api/sessions`. - `/v1/chat/completions` is OpenAI Chat Completions format. It is stateless unless callers opt into continuity with `X-Hermes-Session-Id`. - `/v1/responses` supports server-side conversation state via `previous_response_id` / `conversation`.",
+                "headings": [
+                  "Hermes mobile routing latency reference",
+                  "Authoritative Hermes API-server facts",
+                  "Patty mobile secure architecture",
+                  "Recommended headers from Pathway gateway to Hermes VM",
+                  "Timing probe recipe",
+                  "Config levers to check on the Patty VM/profile",
+                  "Mobile UI/perceived latency"
+                ],
+                "lineCount": 84,
+                "path": "skills/hermes-user/patty-mobile-hermes-routing/references/hermes-mobile-routing-latency.md",
+                "title": "Hermes mobile routing latency reference",
+                "type": "doc"
+              },
+              {
+                "content": "# Patty mobile artifact events\n\nSession lesson: Patty mobile can receive artifact payloads as an embedded assistant-text marker rather than as a clean NDJSON event. If the parser only handles token/final/tool events, the user sees raw control text like:\n\n```text\nPATTY_ARTIFACT_EVENT: {\"type\":\"artifact\",\"artifact\":{\"kind\":\"markdown\",\"title\":\"E+ROSE 505 Daily Sales Report - June 11, 2026\",\"content\":\"**E+ROSE - 505 | Daily Sales Report**\\n...\"}}\n\nYour sales report for yesterday has been generated above.\n```\n\nThat is a protocol leak. Fix at the mobile stream adapter layer.\n\n## Recommended parser behavior\n\n- Extend the stream event union with:\n\n```ts\ntype PattyArtifactEvent = {\n  type: 'artifact';\n  artifact: {\n    kind: string;\n    title?: string | null;\n    content?: string | null;\n    url?: string | null;\n  };\n};\n```\n\n- In `parsePattyNdjsonLine`, handle both:\n  - `{ type: 'artifact', artifact: { ... } }`\n  - final/assistant/message text containing `PATTY_ARTIFACT_EVENT:`\n\n- Implement a marker extractor that:\n  1. Finds `PATTY_ARTIFACT_EVENT:`.\n  2. Finds the next `{`.\n  3. Scans to the balanced closing `}` while respecting quoted strings and escapes.\n  4. Parses the JSON.\n  5. Normalizes either wrapper shape (`{type:'artifact', artifact:{...}}`) or raw artifact shape (`{kind,title,content,url}`).\n  6. Removes the marker and optional following blank line from user-visible text.\n\nDo not use a na\u00efve regex like `/\\{.*\\}/` for this. Multiline markdown content and braces inside strings will break it.\n\n## Runtime rendering fallback\n\nUntil mobile has rich artifact cards:\n\n- Collect markdown artifacts during a run.\n- At final yield, render artifact markdown content first.\n- Append the cleaned assistant text after a blank line.\n- For URL artifacts, render a markdown link using title/url.\n\nThis turns the bad raw marker into:\n\n```md\n**E+ROSE - 505 | Daily Sales Report**\n...\n\nYour sales report for yesterday at the 505 location has been generated above.\n```\n\n## Regression tests\n\nAdd tests that verify:\n\n1. `extractPattyArtifactEvents()` extracts artifact content and returns cleaned text.\n2. `parsePattyNdjsonLine()` emits `{type:'artifact'}` before `{type:'final'}` for assistant text containing a marker.\n3. Existing token/session/tool/error parsing stays intact.\n\nRun:\n\n```bash\ncd mobile-app\nnpm run typecheck\nnpm run lint\nnpm test\n```",
+                "excerpt": "Session lesson: Patty mobile can receive artifact payloads as an embedded assistant-text marker rather than as a clean NDJSON event. If the parser only handles token/final/tool events, the user sees raw control text like: PATTY_ARTIFACT_EVENT: {\"type\":\"artifact\",\"artifact\":{\"kind\":\"markdown\",\"title\":\"E+ROSE 505 Daily Sales Report - June 11, 2026\",\"content\":\"**E+ROSE - 505 | Daily Sales Report**\\n...\"}} Your sales report for yesterday has been generated above. That is a protocol leak. Fix at the mobile stream adapte",
+                "headings": [
+                  "Patty mobile artifact events",
+                  "Recommended parser behavior",
+                  "Runtime rendering fallback",
+                  "Regression tests"
+                ],
+                "lineCount": 77,
+                "path": "skills/hermes-user/patty-mobile-hermes-routing/references/mobile-artifact-events.md",
+                "title": "Patty mobile artifact events",
+                "type": "doc"
+              },
+              {
+                "content": "# Patty mobile async runs + Hermes API-server agent cache\n\nUse this note when Patty mobile latency/background behavior comes up again.\n\n## Durable lessons\n\n1. Verify both IDs, not just transcript continuity.\n   - `X-Hermes-Session-Id` scopes the short-term transcript and is also the API-server agent-cache key.\n   - `X-Hermes-Session-Key` scopes long-term memory. Mobile should send a stable per-user+business key, e.g. `agent:main:patty-mobile:<businessId>:<userId>`.\n   - If only `X-Hermes-Session-Id` is sent, transcript/cache continuity may work while memory attribution is still ambiguous.\n\n2. API-server cached agents must be used by both sync and async entrypoints.\n   - `/v1/chat/completions` can reuse cached AIAgent instances for same-session turns.\n   - `/v1/runs` should call the same cached-agent acquisition path, otherwise async/background runs regress to fresh-agent-per-request.\n   - Always release the active cache marker in a `finally` block after a run completes/fails/cancels.\n\n3. Same-session concurrency must not share one live AIAgent.\n   - AIAgent is mutable mid-turn.\n   - If the cache key is already active, bypass the cache and create a fresh uncached agent for the overlapping request.\n   - Different session IDs can run concurrently with separate cached agents.\n\n4. Backgrounding mobile requires more than switching to `/v1/runs`.\n   - Server-side run continues after `run_id` is created.\n   - App-side polling pauses when React Native is suspended.\n   - Add foreground refresh (`AppState` active) to remount/reload the active session transcript so completed answers appear when the user returns.\n   - A polished version still needs durable pending-run tracking and push/local notifications.\n\n5. Keep the sync path until async is production-proven.\n   - Sync `/v1/chat/completions` is still the streaming/OpenAI-compatible fallback.\n   - Async `/v1/runs` is better for leaving the app during long work, but polling/focus-refresh/notifications need hardening.\n   - Do not remove sync until all target VMs support `/v1/runs`, pending runs are tracked durably, and foreground/notification UX is verified.\n\n## Validation pattern from the session\n\n- Hermes targeted validation:\n  - `uv run python -m py_compile gateway/platforms/api_server.py`\n  - `uv run --with pytest --with pytest-asyncio --with aiohttp --with aiosqlite --with pytest-aiohttp pytest tests/gateway/test_api_server.py -q -o 'addopts='`\n- Mobile validation:\n  - `npm run typecheck -- --pretty false` from `mobile-app`\n- Pathway web changed-file lint:\n  - `npx eslint src/app/api/patty/mobile/chat/route.js src/app/api/patty/mobile/chat/runs/[runId]/route.js` from `my-app`\n- Full `my-app` lint may fail from unrelated repo-wide legacy warnings; use targeted lint for changed API files and report the blocker clearly.\n\n## Push / staging pitfall\n\nThe Pathway mobile worktree often has unrelated dirty/untracked feature files. Stage only relevant files/hunks for Patty mobile async/routing changes. Do not `git add .`.\n\nHermes core changes may live in `~/.hermes/hermes-agent` and may not be pushable to upstream `NousResearch/hermes-agent` with the user\u2019s current GitHub account. If push fails for permissions, leave a local branch/commit and report exact branch + SHA.",
+                "excerpt": "Use this note when Patty mobile latency/background behavior comes up again. 1. Verify both IDs, not just transcript continuity. - `X-Hermes-Session-Id` scopes the short-term transcript and is also the API-server agent-cache key. - `X-Hermes-Session-Key` scopes long-term memory. Mobile should send a stable per-user+business key, e.g. `agent:main:patty-mobile:<businessId>:<userId>`.",
+                "headings": [
+                  "Patty mobile async runs + Hermes API-server agent cache",
+                  "Durable lessons",
+                  "Validation pattern from the session",
+                  "Push / staging pitfall"
+                ],
+                "lineCount": 49,
+                "path": "skills/hermes-user/patty-mobile-hermes-routing/references/mobile-async-runs-and-api-agent-cache.md",
+                "title": "Patty mobile async runs + Hermes API-server agent cache",
+                "type": "doc"
+              },
+              {
+                "content": "# Patty artifact repo/deploy pitfalls\n\nUse this when a Patty mobile chat artifact shows raw protocol plumbing such as:\n\n```text\nPATTY_ARTIFACT_EVENT: {...}\nMEDIA:/tmp/report.pdf\nMEDIA:/var/data/hermes/report.pdf\nartifact upload service is momentarily unreachable\n```\n\n## Correct ownership\n\nThere are two different codebases involved:\n\n- `pathway-web`: mobile app and Pathway web/mobile gateway (`mobile-app`, `my-app/src/app/api/patty/mobile/*`). Patch this when parsing/visualizing NDJSON events, conversation UI, or gateway translation is wrong.\n- `patty`: Hermes Patty VM/profile, skills, tools, and exe.dev deployment (`hermes-patty`). Patch this when Patty is producing wrong artifact instructions, raw `MEDIA:` paths, or needs `create_artifact` behavior.\n\nDo not search all Pathway PRs for \"artifact\" and blindly patch the first match. If the user says `patty/ repo`, use `pathway-intelligence/patty` and its PRs.\n\n## Raw MEDIA paths\n\n`MEDIA:/...` is not a mobile artifact. It is adapter plumbing for channels that know how to upload local files. Patty mobile cannot fetch VM-local paths like `/tmp/...` or `/var/data/...`.\n\nFor generated PDFs/files in Hermes Patty:\n\n1. Generate the file under `/tmp/...` or another VM-local path.\n2. Call `create_artifact` with `kind: \"file\"`, `title`, and `path`.\n3. Let `create_artifact` upload the file and return a `PATTY_ARTIFACT_EVENT: ...` line with a real artifact payload.\n4. Emit that returned event line exactly, plus at most one short sentence.\n5. Never show raw `MEDIA:`, `/tmp`, `/var/data`, signed URLs, or upload-failure stack/plumbing in normal chat text.\n\nThe durable fix may be a skill prompt update (`hermes-patty/skills/patty-pdf-reports/SKILL.md`) as much as code: old instructions that say to print/return `MEDIA:/tmp/...pdf` will make Patty repeat the wrong pattern.\n\n## exe.dev deploy pattern\n\n`hermes-patty/deploy/exe-dev/deploy-business.sh` expects to run on the business VM where `/srv/patty/doppler-tokens/<business>.token` and `vm-shared.token` exist. Running it locally usually fails with missing token files.\n\nPreferred laptop deploy to an existing VM:\n\n```bash\n./hermes-patty/deploy/exe-dev/create-business-vm.sh <business> \\\n  --skip-create \\\n  --reuse-tokens \\\n  --ref origin/<branch>\n```\n\nIf Doppler API auth is unavailable locally but VM tokens already exist, SSH to the VM and run the deploy script there:\n\n```bash\nssh -i ~/.ssh/id_exe -o IdentitiesOnly=yes exedev@hermes-patty-<business>.exe.xyz \\\n  'bash -lc \"cd /srv/patty/deploy-checkouts/patty 2>/dev/null || true; /srv/patty/deploy-checkouts/patty/hermes-patty/deploy/exe-dev/deploy-business.sh <business> origin/<branch>\"'\n```\n\nFor E+ROSE, the canonical deploy business key is `erose` in the create script, while the registry slug is `e-rose`.\n\n## Validation\n\nFor `hermes-patty` changes, create/use a Python 3.11 venv if the system Python is too new for pinned dependencies, then run:\n\n```bash\npython3.11 -m venv /tmp/patty-hermes-test-venv311\n/tmp/patty-hermes-test-venv311/bin/pip install -r hermes-patty/requirements.txt pytest\n/tmp/patty-hermes-test-venv311/bin/python -m pytest hermes-patty/tests\n```\n\nTreat Python-version failures as setup noise; the reusable lesson is to use a supported Python such as 3.11 for this repo.",
+                "excerpt": "Use this when a Patty mobile chat artifact shows raw protocol plumbing such as: PATTY_ARTIFACT_EVENT: {...} MEDIA:/tmp/report.pdf MEDIA:/var/data/hermes/report.pdf",
+                "headings": [
+                  "Patty artifact repo/deploy pitfalls",
+                  "Correct ownership",
+                  "Raw MEDIA paths",
+                  "exe.dev deploy pattern",
+                  "Validation"
+                ],
+                "lineCount": 68,
+                "path": "skills/hermes-user/patty-mobile-hermes-routing/references/patty-artifact-repo-and-deploy.md",
+                "title": "Patty artifact repo/deploy pitfalls",
+                "type": "doc"
               }
             ],
-            "evidenceSummary": "14 docs \u00b7 4 PRs",
+            "evidenceSummary": "21 docs \u00b7 6 PRs",
             "id": "patty_intelligence:conversation-&-smart-mode",
             "kind": "concept",
             "prs": [
@@ -4811,6 +4938,32 @@
                 "type": "pr",
                 "updatedAt": "2026-06-10T22:53:19Z",
                 "url": "https://github.com/pathway-intelligence/pathway-web/pull/584"
+              },
+              {
+                "author": "adarsh-pathway",
+                "base": "main",
+                "branch": "feature/mobile-chat-transcript-persistence",
+                "isDraft": false,
+                "labels": [],
+                "number": 604,
+                "repo": "pathway-intelligence/pathway-web",
+                "title": "Persist mobile Patty transcripts in chat_conversations",
+                "type": "pr",
+                "updatedAt": "2026-06-13T00:20:21Z",
+                "url": "https://github.com/pathway-intelligence/pathway-web/pull/604"
+              },
+              {
+                "author": "akashb-1",
+                "base": "main",
+                "branch": "feat/mobile-patty-notifications",
+                "isDraft": false,
+                "labels": [],
+                "number": 605,
+                "repo": "pathway-intelligence/pathway-web",
+                "title": "Mobile Patty: push notifications, run trails, and chat-recall fixes",
+                "type": "pr",
+                "updatedAt": "2026-06-13T01:02:08Z",
+                "url": "https://github.com/pathway-intelligence/pathway-web/pull/605"
               }
             ],
             "summary": "The interface where operators ask Patty and Patty reasons with live business context.",
@@ -5028,6 +5181,23 @@
                 "type": "doc"
               },
               {
+                "content": "# Direct Hermes mobile files/reachability session notes\n\n## What happened\n\nA Patty PDF/file delivery fix was made in the `patty/` repo, but the user still saw \u201cunreachable\u201d in mobile. The important correction was that the file/artifact contract and the mobile VM transport are separate.\n\n## Correct PR class\n\nPatty file contract PR shape:\n\n- Repo: `pathway-intelligence/patty`\n- Area: `hermes-patty/skills/patty-pdf-reports/SKILL.md` and tests\n- Fix class: generated reports must call `create_artifact(kind=\"file\", path=\"/tmp/...\")` and emit `PATTY_ARTIFACT_EVENT`; no `MEDIA:/tmp` paths in user-visible responses.\n\n## The unreachable layer\n\nThe user-facing error came from pathway-web/mobile route code before artifact parsing:\n\n- Route: `my-app/src/app/api/patty/mobile/chat/route.js`\n- Upstream fetches:\n  - async: `${baseUrl}/v1/runs`\n  - streaming: `${baseUrl}/v1/chat/completions`\n- Catch response:\n  - `{ error: 'Failed to reach Patty Hermes service' }`\n\nTreat this as direct-Hermes transport/env: URL map, Hermes api key, exe.dev token, business ID mismatch, stale deployment env, or exact endpoint mismatch.\n\n## Verification pattern\n\n1. Confirm VM health and port mapping over SSH:\n   - container publishes host `127.0.0.1:8000` to container `8765`\n   - health on host `8080` may be separate\n2. VM-local probe:\n   - `GET http://127.0.0.1:8000/v1/models` with `Authorization: Bearer <API_SERVER_KEY>`\n3. External probe:\n   - `POST https://<vm>/v1/chat/completions` with both Hermes bearer and `X-Exedev-Authorization`\n4. If mobile uses async mode, probe `/v1/runs` separately.\n5. Then inspect deployed Vercel env maps and business ID keys.\n\n## Supabase Storage decision\n\nThe user asked whether to mount the business Supabase folder on the VM and make it append-only. The correct durable lesson:\n\n- Supabase Storage is object storage, not a real folder/filesystem.\n- Avoid FUSE/rclone mounts for Patty artifacts.\n- Use create-only business-prefixed object uploads from `create_artifact` instead.\n\nObject path pattern:\n\n`patty-workspaces/{business_id}/artifacts/{session_id}/{artifact_id}.pdf`\n\nEnforce in tool/backend:\n\n- business prefix only\n- create-only/no overwrite\n- max file size\n- allowed MIME types\n- no raw `/tmp`, `MEDIA:/`, signed URL, or `/var/data` exposure in chat text\n\n## Communication lesson\n\nWhen the user asks for TL;DR or is clearly frustrated, answer with the layer in one or two lines first. Example:\n\n\u201cUnreachable is the mobile route failing to fetch the VM (`/v1/runs` or `/v1/chat/completions`). The artifact PR only fixes how Patty reports files after the VM has been reached.\u201d",
+                "excerpt": "A Patty PDF/file delivery fix was made in the `patty/` repo, but the user still saw \u201cunreachable\u201d in mobile. The important correction was that the file/artifact contract and the mobile VM transport are separate. Patty file contract PR shape: - Repo: `pathway-intelligence/patty` - Area: `hermes-patty/skills/patty-pdf-reports/SKILL.md` and tests",
+                "headings": [
+                  "Direct Hermes mobile files/reachability session notes",
+                  "What happened",
+                  "Correct PR class",
+                  "The unreachable layer",
+                  "Verification pattern",
+                  "Supabase Storage decision",
+                  "Communication lesson"
+                ],
+                "lineCount": 65,
+                "path": "skills/hermes-user/patty-direct-hermes-delivery/references/direct-hermes-mobile-files.md",
+                "title": "Direct Hermes mobile files/reachability session notes",
+                "type": "doc"
+              },
+              {
                 "content": "---\nname: ubereats-audit\ndescription: |\n  Use when the user wants an optimization report on a restaurant's Uber Eats\n  storefront \u2014 what to change to lift conversion, fix discoverability gaps,\n  align with the in-print menu, or evaluate competitive positioning. Produces\n  a priority-ranked PDF grounded in live storefront scrape, the in-print menu,\n  Pathway-main in-store sales/cost data, and peer competitor scrapes.\n---\n\n# ubereats-audit\n\nProduce a priority-ranked Uber Eats optimization report for a Pathway customer restaurant. Outputs a PDF with cover, executive summary table, per-change detail cards (P0 / P1 / P2), pricing appendix, competitor appendix, and an action plan.\n\n## Step 1: Ask the user for exactly two things, plus one precondition\n\n**Before doing anything else, ask the user for the two inputs below. Nothing else.** Do not query Supabase, grep the codebase, or browse Uber Eats \u2014 the rest of what you need (Pathway IDs, storefront URL, competitors) this skill discovers on its own in later steps. The general CLAUDE.md rule \"query Supabase or read code first\" does not apply here.\n\nThe two inputs:\n\n1. **Restaurant** \u2014 business name or specific location (e.g. \"E+Rose\", \"Green Collective - Gaylord 2.0\")\n2. **In-print menu** \u2014 URL or path to a PDF / image of the in-store menu\n\n**Also tell the user, in the same message:**\n\n> Before I start, please make sure you are logged into Uber Eats at ubereats.com in your normal Chrome. This skill drives that browser via the `pathway-browse` skill and will land on a logged-out flow if you're not signed in.\n\nDefaults applied silently: Pathway-main Supabase project (`iuprdbucchsspqebmkmx`); output PDF at `/Users/adarsh/Documents/<restaurant>-ubereats-report.pdf`.\n\nDo not proceed to any other step until you have both inputs and the user has confirmed they're logged in.\n\n## Step 2: Scrape the target storefront\n\nInvoke the `pathway-browse` skill via the `Skill` tool (local mode is fine).\n\nAfter it lands on the storefront:\n\n1. Scroll the entire page height (use `page_info()` \u2192 `ph`, scroll in 500\u2013800px increments).\n2. Extract: every item name + price + section, items with no photo, items tagged \"Popular\" / \"#N Most Liked\", section nav list, listing metadata (rating, category, hours, delivery fee, ETA, hero image presence).\n3. Open at least one item modal per category (a smoothie, a bowl, a toast). Record: modifier sections, presence of \"Recommended\" vs \"Most popular\" auto, presence of \"Required\" tags, dietary tags shown.\n\n**Do not claim \"missing\" until you have scrolled the entire page AND re-queried.** A single-pass DOM scrape will lie.\n\n## Step 3: Read the in-print menu\n\nWebFetch returns binary for PDFs. Use the Read tool on the downloaded PDF \u2014 it handles PDFs natively. Extract every dish + section + price + dietary callouts. The in-print menu is the **source of truth for the customer-facing base price**.\n\n## Step 4: Scrape 2\u20133 peer competitors\n\nSame browse session. For each: scroll full page, extract entr\u00e9e/bowl tier prices + signature menu features (named bowls, calorie callouts, promos running, dietary tags). Pick competitors close on category, price tier, and delivery zone.\n\n## Step 5: Pull Pathway-main in-store volume (Supabase MCP)\n\nOnly one cut is needed for the UE report: **per-dish in-store volume** at the target `restaurant_id`, trailing 28 days. This sizes the in-store demand for any dish missing on Uber Eats (the P0 \"add missing dishes\" recommendation needs this number to be credible).\n\nQuery shape: join `v_sales_daily_item` \u2192 `item_matches` (on `toast_item = menu_item`) \u2192 group by `recipe_dish_id` (or by `menu_item` when fuzzy-matching to in-print menu names). Output: dish name, units, revenue, avg realized price. Filter the query to the dishes you've identified as candidates for \"missing on UE\" \u2014 no need to pull the whole menu.\n\n## Step 6: Build the recommendation list\n\nCross-reference across these change categories:\n\n| Category | Look for |\n|---|---|\n| Listing meta | Wrong category tag. Generic/off-brand hero photo. Missing or empty store description. |\n| Discoverability | Smoothies tagged \"Vegetarian\" when in-print marks them (DF, V, VO). Section order that buries hero categories behind sides/merch. |\n| Missing dishes | Items on in-print not on Uber Eats. Cross-check name fuzzily. Size with in-store weekly volume. |\n| Pricing outliers | Items above a $20 psychological threshold. Markup % outside the 10\u201315% delivery norm. |\n| Photo coverage | Every item missing an image. Smoothies, lattes, beverages are highest impact. |\n| Section structure | In-print sections (e.g. Adaptogenic Lattes) lumped into generic \"Beverages\" on UE. |\n| Modifier strategy | High-AOV add-ons not flagged \"Recommended\". Wrong dietary tags. |\n| Label cosmetics | Confusing labels (e.g. \"HALF ORDER\" when in-print uses \"1 piece\"). |\n\nBucket by leverage \u00d7 effort into **P0 (ship today)**, **P1 (this week)**, **P2 (polish pass)**. Anchor every claim to verified data \u2014 never invent a change because it'd \"round out the report\". Conscious product choices the user has already made (e.g. optional protein) are not recommendations.\n\n## Step 7: Render the PDF via HTML + Chrome headless\n\n**Do not use ReportLab.** It produces ugly tables and bad wrapping. Use HTML + CSS, then Chrome.\n\n1. Write report HTML to `/tmp/<restaurant>-report.html`. Structure:\n   - Cover (page-break-after, gradient background, restaurant name + tagline + meta block)\n   - Executive summary \u2014 succinct priority table, no preamble paragraphs\n   - P0 cards \u00b7 P1 cards \u00b7 P2 cards (each: pill tag + title + what/why structure)\n   - Appendix A: full pricing table (in-store vs UE markup, flag outliers in red)\n   - Appendix B: competitive context (price band table + side-by-side positioning)\n   - Action plan: priority-tagged owner/time/dependency table\n2. Generate PDF:\n\n```bash\n\"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome\" \\\n  --headless --disable-gpu --no-pdf-header-footer \\\n  --print-to-pdf=\"<output-path>\" \\\n  \"file:///tmp/<restaurant>-report.html\"\n```\n\nReference CSS pattern: `/tmp/elt-report.html` from the first run is the canonical template.\n\n## Style rules\n\n- \"Dishes\", not \"SKUs\". Customer-facing language.\n- Every revenue claim needs a sales-data-backed table beneath it.\n- No \"verification note\" / process exposition. The reader is the customer; they don't need to see the agent's iteration.\n- No emojis.\n- Brand voice in the listing description: take it from the restaurant's actual website, not invented copy.\n\n## Common pitfalls\n\n| Symptom | Cause | Fix |\n|---|---|---|\n| Claimed missing items that are actually present | Partial DOM scrape; lazy-loaded sections never rendered | Scroll the full `ph` page height in increments before extracting items |\n| Featured Items reported as 3 tiles only | Read the screenshot, not the DOM | Query the Featured Items section directly via DOM, not visually |\n| Realized POS price \u2260 menu price | POS realized includes protein add-ons; in-print is base | Always use in-print menu price for \"what the customer sees first\" analysis |\n| Write tool blocked by a security hook | Hooks pattern-match certain words anywhere in the file | Rephrase to avoid the trigger; use Edit on an existing file instead of Write |\n| Report tables look broken (header text smashed together) | Column widths too narrow for header text, or library doesn't wrap cells | Use HTML + Chrome `--print-to-pdf`; let CSS handle wrapping |",
                 "excerpt": "name: ubereats-audit description: | Use when the user wants an optimization report on a restaurant's Uber Eats storefront \u2014 what to change to lift conversion, fix discoverability gaps,",
                 "headings": [
@@ -5123,7 +5293,7 @@
                 "type": "doc"
               }
             ],
-            "evidenceSummary": "16 docs \u00b7 4 PRs",
+            "evidenceSummary": "17 docs \u00b7 4 PRs",
             "id": "patty_intelligence:reports-&-narratives",
             "kind": "concept",
             "prs": [
@@ -6010,23 +6180,10 @@
                 "type": "doc"
               }
             ],
-            "evidenceSummary": "12 docs \u00b7 7 PRs",
+            "evidenceSummary": "12 docs \u00b7 6 PRs",
             "id": "patty_intelligence:general",
             "kind": "concept",
             "prs": [
-              {
-                "author": "app/devin-ai-integration",
-                "base": "main",
-                "branch": "devin/1777830196-patty-flue-migration",
-                "isDraft": false,
-                "labels": [],
-                "number": 432,
-                "repo": "pathway-intelligence/pathway-web",
-                "title": "Add Flue-based Patty agent service",
-                "type": "pr",
-                "updatedAt": "2026-05-03T18:06:02Z",
-                "url": "https://github.com/pathway-intelligence/pathway-web/pull/432"
-              },
               {
                 "author": "adarsh-pathway",
                 "base": "main",
@@ -6076,7 +6233,7 @@
                 "repo": "pathway-intelligence/pathway-web",
                 "title": "Patty: TypeScript agent service on Pi agent core",
                 "type": "pr",
-                "updatedAt": "2026-05-23T23:23:40Z",
+                "updatedAt": "2026-06-12T18:37:10Z",
                 "url": "https://github.com/pathway-intelligence/pathway-web/pull/493"
               },
               {
@@ -6106,7 +6263,7 @@
                 "url": "https://github.com/pathway-intelligence/pathway-web/pull/577"
               }
             ],
-            "summary": "12 docs \u00b7 7 PRs",
+            "summary": "12 docs \u00b7 6 PRs",
             "title": "General"
           }
         ],
@@ -6436,8 +6593,8 @@
                 "type": "doc"
               },
               {
-                "content": "# Source\n\n- kind: hermes-plugin\n- source: `~/.hermes/plugins/linear-business-tickets`\n- bundled_at: `2026-06-12T00:23:31.030287+00:00`\n- source_sha256: `e53ca55b1b546b431fa190be9b3a929897eb614b3404f25e7a13721b0c25b115`",
-                "excerpt": "- kind: hermes-plugin - source: `~/.hermes/plugins/linear-business-tickets` - bundled_at: `2026-06-12T00:23:31.030287+00:00` - source_sha256: `e53ca55b1b546b431fa190be9b3a929897eb614b3404f25e7a13721b0c25b115`",
+                "content": "# Source\n\n- kind: hermes-plugin\n- source: `~/.hermes/plugins/linear-business-tickets`\n- bundled_at: `2026-06-13T07:40:28.361030+00:00`\n- source_sha256: `e53ca55b1b546b431fa190be9b3a929897eb614b3404f25e7a13721b0c25b115`",
+                "excerpt": "- kind: hermes-plugin - source: `~/.hermes/plugins/linear-business-tickets` - bundled_at: `2026-06-13T07:40:28.361030+00:00` - source_sha256: `e53ca55b1b546b431fa190be9b3a929897eb614b3404f25e7a13721b0c25b115`",
                 "headings": [
                   "Source"
                 ],
@@ -6753,8 +6910,8 @@
                 "type": "doc"
               },
               {
-                "content": "# Source\n\n- kind: skill\n- source: `my-video/.agents/skills/remotion-best-practices`\n- bundled_at: `2026-06-12T00:23:30.894998+00:00`\n- source_sha256: `a7b49d4256a1365f31c9ff90482798436937494b535d51102bd0453789b7d8d1`",
-                "excerpt": "- kind: skill - source: `my-video/.agents/skills/remotion-best-practices` - bundled_at: `2026-06-12T00:23:30.894998+00:00` - source_sha256: `a7b49d4256a1365f31c9ff90482798436937494b535d51102bd0453789b7d8d1`",
+                "content": "# Source\n\n- kind: skill\n- source: `my-video/.agents/skills/remotion-best-practices`\n- bundled_at: `2026-06-13T07:40:28.219504+00:00`\n- source_sha256: `a7b49d4256a1365f31c9ff90482798436937494b535d51102bd0453789b7d8d1`",
+                "excerpt": "- kind: skill - source: `my-video/.agents/skills/remotion-best-practices` - bundled_at: `2026-06-13T07:40:28.219504+00:00` - source_sha256: `a7b49d4256a1365f31c9ff90482798436937494b535d51102bd0453789b7d8d1`",
                 "headings": [
                   "Source"
                 ],
@@ -6912,7 +7069,7 @@
                 "type": "doc"
               }
             ],
-            "evidenceSummary": "301 docs",
+            "evidenceSummary": "321 docs",
             "id": "agent_platform:reusable-skills",
             "kind": "concept",
             "prs": [],
@@ -7390,8 +7547,8 @@
                 "type": "doc"
               },
               {
-                "content": "# Source\n\n- kind: skill\n- source: `patricia/hermes-patrick/skills/patapop-coding-worker`\n- bundled_at: `2026-06-12T00:23:30.948682+00:00`\n- source_sha256: `9948003630463d9c0b56a92aae9a3930e7b19f134b2430d85cfbf56b424647d1`",
-                "excerpt": "- kind: skill - source: `patricia/hermes-patrick/skills/patapop-coding-worker` - bundled_at: `2026-06-12T00:23:30.948682+00:00` - source_sha256: `9948003630463d9c0b56a92aae9a3930e7b19f134b2430d85cfbf56b424647d1`",
+                "content": "# Source\n\n- kind: skill\n- source: `patricia/hermes-patrick/skills/patapop-coding-worker`\n- bundled_at: `2026-06-13T07:40:28.277890+00:00`\n- source_sha256: `9948003630463d9c0b56a92aae9a3930e7b19f134b2430d85cfbf56b424647d1`",
+                "excerpt": "- kind: skill - source: `patricia/hermes-patrick/skills/patapop-coding-worker` - bundled_at: `2026-06-13T07:40:28.277890+00:00` - source_sha256: `9948003630463d9c0b56a92aae9a3930e7b19f134b2430d85cfbf56b424647d1`",
                 "headings": [
                   "Source"
                 ],
@@ -7421,8 +7578,8 @@
                 "type": "doc"
               },
               {
-                "content": "# Source\n\n- kind: skill\n- source: `patricia/hermes-patrick/skills/patapop-reviewer`\n- bundled_at: `2026-06-12T00:23:30.949271+00:00`\n- source_sha256: `96247d86880e346c2d7003328810b3c1a703f6ff0b9a17f4ce1022068ee9e771`",
-                "excerpt": "- kind: skill - source: `patricia/hermes-patrick/skills/patapop-reviewer` - bundled_at: `2026-06-12T00:23:30.949271+00:00` - source_sha256: `96247d86880e346c2d7003328810b3c1a703f6ff0b9a17f4ce1022068ee9e771`",
+                "content": "# Source\n\n- kind: skill\n- source: `patricia/hermes-patrick/skills/patapop-reviewer`\n- bundled_at: `2026-06-13T07:40:28.278736+00:00`\n- source_sha256: `96247d86880e346c2d7003328810b3c1a703f6ff0b9a17f4ce1022068ee9e771`",
+                "excerpt": "- kind: skill - source: `patricia/hermes-patrick/skills/patapop-reviewer` - bundled_at: `2026-06-13T07:40:28.278736+00:00` - source_sha256: `96247d86880e346c2d7003328810b3c1a703f6ff0b9a17f4ce1022068ee9e771`",
                 "headings": [
                   "Source"
                 ],
@@ -7454,8 +7611,8 @@
                 "type": "doc"
               },
               {
-                "content": "# Source\n\n- kind: skill\n- source: `patricia/hermes-patrick/skills/patrick-kanban-orchestrator`\n- bundled_at: `2026-06-12T00:23:30.951997+00:00`\n- source_sha256: `db6ba0cdbbe34f2cdbc528cc7039e01943e80efbfb74f4e8e9251a1a8ed740e5`",
-                "excerpt": "- kind: skill - source: `patricia/hermes-patrick/skills/patrick-kanban-orchestrator` - bundled_at: `2026-06-12T00:23:30.951997+00:00` - source_sha256: `db6ba0cdbbe34f2cdbc528cc7039e01943e80efbfb74f4e8e9251a1a8ed740e5`",
+                "content": "# Source\n\n- kind: skill\n- source: `patricia/hermes-patrick/skills/patrick-kanban-orchestrator`\n- bundled_at: `2026-06-13T07:40:28.280424+00:00`\n- source_sha256: `db6ba0cdbbe34f2cdbc528cc7039e01943e80efbfb74f4e8e9251a1a8ed740e5`",
+                "excerpt": "- kind: skill - source: `patricia/hermes-patrick/skills/patrick-kanban-orchestrator` - bundled_at: `2026-06-13T07:40:28.280424+00:00` - source_sha256: `db6ba0cdbbe34f2cdbc528cc7039e01943e80efbfb74f4e8e9251a1a8ed740e5`",
                 "headings": [
                   "Source"
                 ],
@@ -8003,7 +8160,7 @@
     "title": "Pathway Intelligence"
   },
   "summary": {
-    "docs": 699,
+    "docs": 729,
     "pr_errors": 0,
     "prs": 55,
     "repos": 12
