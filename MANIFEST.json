@@ -1,20 +1,20 @@
 {
-  "generated_at": "2026-06-14T07:15:01.823654+00:00",
+  "generated_at": "2026-06-15T08:54:25.376620+00:00",
   "org_root": "/Users/akash/Desktop/pathway",
   "hermes_skills_root": "/Users/akash/.hermes/skills",
   "hermes_plugins_root": "/Users/akash/.hermes/plugins",
   "destination": "/Users/akash/Desktop/pathway/skills",
   "counts": {
-    "total": 162,
+    "total": 159,
     "by_kind": {
-      "skill": 58,
+      "skill": 55,
       "claude-command": 89,
       "claude-agent": 4,
       "context": 6,
       "hermes-plugin": 5
     },
     "by_category": {
-      "hermes-user": 4,
+      "hermes-user": 1,
       "agent-skills": 1,
       "patty-specific": 13,
       "pathway-agents": 2,
@@ -922,35 +922,11 @@
     },
     {
       "kind": "skill",
-      "source": "~/.hermes/skills/software-development/hermes-dashboard-plugins",
+      "source": "~/.hermes/skills/pathway-scheduled-report-operations",
       "category": "hermes-user",
-      "name": "hermes-dashboard-plugins",
-      "dest": "skills/hermes-user/hermes-dashboard-plugins",
-      "sha256": "0a44d22a01c4433d674cc0442156e0dd84affefcb365f053a90b6540fef37e24"
-    },
-    {
-      "kind": "skill",
-      "source": "~/.hermes/skills/software-development/hermes-host-integration-selection",
-      "category": "hermes-user",
-      "name": "hermes-host-integration-selection",
-      "dest": "skills/hermes-user/hermes-host-integration-selection",
-      "sha256": "081fa712ecc44bc050c4aad13c639d08cbd4d5f39ae5a526bccdc80ed6e70610"
-    },
-    {
-      "kind": "skill",
-      "source": "~/.hermes/skills/pathway/patty-chat-artifacts",
-      "category": "hermes-user",
-      "name": "patty-chat-artifacts",
-      "dest": "skills/hermes-user/patty-chat-artifacts",
-      "sha256": "a46a626cbe0200fcf1c9e2d21528602e21c7751b52125684653f5373551a8f70"
-    },
-    {
-      "kind": "skill",
-      "source": "~/.hermes/skills/pathway/patty-vm-inspection",
-      "category": "hermes-user",
-      "name": "patty-vm-inspection",
-      "dest": "skills/hermes-user/patty-vm-inspection",
-      "sha256": "f462ad8773418d4c4c0cb915c2530853579fe27af359cb78981701689c059336"
+      "name": "pathway-scheduled-report-operations",
+      "dest": "skills/hermes-user/pathway-scheduled-report-operations",
+      "sha256": "65d0af628e135b5010dd1816cbe83cc1ca767f2faf756d8fe700e55be05931e6"
     },
     {
       "kind": "context",
@@ -1350,7 +1326,7 @@
       "category": "plugins",
       "name": "pathway-product-roadmap",
       "dest": "skills/plugins/pathway-product-roadmap",
-      "sha256": "7d95263d053dfa00523d80618da4e3856b1e8703a8fc4b0e3156d0fa168cbe75"
+      "sha256": "aa327ce15c0c42a5faeb41f5ea64ebf67e1755b2f04985c0fc1619a155e96ad2"
     }
   ]
 }
