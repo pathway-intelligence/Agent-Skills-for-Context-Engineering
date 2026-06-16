@@ -3,7 +3,7 @@
   "context_excerpt": "# Pathway Intelligence Mental Model Context\n\nThis file is the human correction layer for the roadmap plugin. Edit it when the generated mental model puts something in the wrong place, misses a product area, or needs a persistent note.\n\n## What this map is\n\nThis is NOT a PR board and NOT a docs index. PRs and docs are supporting evidence.\n\nThis is a mental model of Pathway Intelligence: the whole company/product/system as a restaurant intelligence platform.\n\n## Canonical system layers\n\n- Restaurant Reality: owners, GMs, shifts, menus, vendors, invoices, prep, labor, sales, margin pressure, real operational decisions.\n- Data Foundation: ingestion, normalization, entity matching, source systems, business context graph, historical facts.\n- RMS Operating System: inventory, purchasing, invoices, recipes, menu, production scheduling, admin workflows, system-of-record surfaces.\n- Patty Intelligence: AI GM, Smart Mode/chat, reports, analytical engines, recommendations, memory, proactive judgment.\n- Execution Loops: review queues, approval gates, task management, progress tracking, human-in-the-loop control.\n- Agent Platform & Skills: Hermes/Patty business agents, skills, internal operators,",
   "context_path": "/Users/akash/.hermes/plugins/pathway-product-roadmap/CONTEXT.md",
   "data_path": "/Users/akash/.hermes/plugins/pathway-product-roadmap/roadmap.json",
-  "generated_at": 1781432914,
+  "generated_at": 1781521908,
   "ok": true,
   "roadmap": {
     "children": [
@@ -505,7 +505,7 @@
                 "repo": "pathway-intelligence/patricia",
                 "title": "Customer task-mgmt: in-thread standups, daily L2W scope, durable dedup, customer-staff routing",
                 "type": "pr",
-                "updatedAt": "2026-06-10T17:05:35Z",
+                "updatedAt": "2026-06-14T23:50:25Z",
                 "url": "https://github.com/pathway-intelligence/patricia/pull/25"
               }
             ],
@@ -3100,10 +3100,23 @@
                 "type": "doc"
               }
             ],
-            "evidenceSummary": "16 docs \u00b7 5 PRs",
+            "evidenceSummary": "16 docs \u00b7 6 PRs",
             "id": "rms_os:purchasing-&-invoices",
             "kind": "concept",
             "prs": [
+              {
+                "author": "app/devin-ai-integration",
+                "base": "dev",
+                "branch": "devin/1778203005-pat-1386-hide-last-purchased-without-invoice",
+                "isDraft": false,
+                "labels": [],
+                "number": 445,
+                "repo": "pathway-intelligence/pathway-web",
+                "title": "fix(PAT-1386): hide last_purchased_at when no invoice backs the date",
+                "type": "pr",
+                "updatedAt": "2026-05-08T01:21:47Z",
+                "url": "https://github.com/pathway-intelligence/pathway-web/pull/445"
+              },
               {
                 "author": "adarsh-pathway",
                 "base": "main",
@@ -3619,10 +3632,23 @@
                 "type": "doc"
               }
             ],
-            "evidenceSummary": "46 docs \u00b7 3 PRs",
+            "evidenceSummary": "46 docs \u00b7 4 PRs",
             "id": "rms_os:recipes-&-menu",
             "kind": "concept",
             "prs": [
+              {
+                "author": "app/devin-ai-integration",
+                "base": "main",
+                "branch": "devin/1778100197-fix-modifier-used-in-dish-name",
+                "isDraft": false,
+                "labels": [],
+                "number": 450,
+                "repo": "pathway-intelligence/pathway-web",
+                "title": "Fix modifier 'Used In' panel showing modifier_name instead of dish_name",
+                "type": "pr",
+                "updatedAt": "2026-05-09T15:15:59Z",
+                "url": "https://github.com/pathway-intelligence/pathway-web/pull/450"
+              },
               {
                 "author": "app/devin-ai-integration",
                 "base": "main",
@@ -4261,7 +4287,7 @@
                 "type": "doc"
               }
             ],
-            "evidenceSummary": "4 docs \u00b7 17 PRs",
+            "evidenceSummary": "4 docs \u00b7 16 PRs",
             "id": "rms_os:general",
             "kind": "concept",
             "prs": [
@@ -4472,22 +4498,9 @@
                 "type": "pr",
                 "updatedAt": "2026-06-13T16:33:56Z",
                 "url": "https://github.com/pathway-intelligence/pathway-web/pull/608"
-              },
-              {
-                "author": "adarsh-pathway",
-                "base": "demo",
-                "branch": "feat/warm-redesign",
-                "isDraft": false,
-                "labels": [],
-                "number": 614,
-                "repo": "pathway-intelligence/pathway-web",
-                "title": "Warm house-style redesign: tokens + beautified pages",
-                "type": "pr",
-                "updatedAt": "2026-06-13T21:30:44Z",
-                "url": "https://github.com/pathway-intelligence/pathway-web/pull/614"
               }
             ],
-            "summary": "4 docs \u00b7 17 PRs",
+            "summary": "4 docs \u00b7 16 PRs",
             "title": "General"
           }
         ],
@@ -4788,27 +4801,9 @@
                 "path": "patty/hermes-patty/docs/conversation-logging-spec.md",
                 "title": "Patty Hermes Conversation Logging Spec",
                 "type": "doc"
-              },
-              {
-                "content": "---\nname: patty-chat-artifacts\ndescription: Use when designing, debugging, or explaining Patty/Hermes chat artifacts, generated report/file delivery, create_artifact behavior, Supabase Storage handoff, or mobile/web artifact rendering.\nversion: 1.0.0\nmetadata:\n  hermes:\n    tags: [patty, artifacts, reports, files, supabase, mobile-chat, web-chat]\n---\n\n# Patty Chat Artifacts\n\n## When to use\n\nUse this skill for Patty-generated deliverables in chat:\n\n- reports, recaps, audits, recommendations, implementation plans, polished analyses\n- generated Markdown, HTML, tables, code, PDFs, or other files\n- `create_artifact`, `PATTY_ARTIFACT_EVENT`, artifact cards, artifact panels, or artifact stream parsing\n- Supabase Storage upload/signing for local VM files\n- bugs where mobile/web chat shows raw paths, raw marker JSON, missing files, dead links, or no artifact chip\n\n## Core rule\n\nGenerated work should be delivered as chat artifacts, not raw prose dumps, `MEDIA:/tmp` paths, VM-local paths, signed URLs pasted into prose, or email side-channels unless the user explicitly asks for email.\n\nDecision tree:\n\n1. Normal short factual answer, not a report/analysis/deliverable:\n   - Reply as normal text.\n\n2. Short/simple report-style output or analysis:\n   - Call `create_artifact` with `kind: \"markdown\"`, a clear title, and concise Markdown `content`.\n   - Emit the returned `PATTY_ARTIFACT_EVENT: ...` line exactly.\n   - Add at most one short explanatory sentence.\n\n3. Substantial, polished, or customer-facing report:\n   - Use the Patty PDF report flow to generate a real PDF.\n   - Save the finished PDF to an absolute path under `/workspace/` when possible.\n   - Call `create_artifact` with `kind: \"file\"`, `title`, and `path` set to the exact path the generator printed.\n   - Emit the returned `PATTY_ARTIFACT_EVENT: ...` line exactly.\n\n4. Existing remote file URL:\n   - Use `create_artifact(kind: \"file\", url: \"https://...\", title: ...)`.\n\n5. Existing VM-local file path:\n   - Never expose the path to the user.\n   - Pass it as `path` to `create_artifact`; the tool must upload the bytes to business-scoped Supabase Storage and return a signed/fetchable artifact URL.\n\n## `create_artifact` contract\n\n`create_artifact` is an artifact packaging and delivery tool. It is not the report generator and not the renderer.\n\nIt normalizes inline content or uploaded files into an artifact payload and returns a marker line:\n\n```text\nPATTY_ARTIFACT_EVENT: {\"type\":\"artifact\",\"artifact\":{...}}\n```\n\nThe chat adapter parses that marker into a structured artifact event for web/mobile clients. Patty should not hand-write marker JSON; let the tool mint it, especially for files, because only the tool can upload local bytes and produce a real fetchable URL.\n\nAllowed `kind` values are typically: `html`, `markdown`, `table`, `file`, `code`, and `report`.\n\n## Local file delivery\n\nA local path like `/tmp/report.pdf` or `/workspace/report.pdf` is not a URL. Chat clients cannot open it.\n\nFor generated local files:\n\n1. Generate the file.\n2. Verify the generator completed and printed the absolute path.\n3. Call `create_artifact(kind:\"file\", title:\"...\", path:\"/absolute/file\")`.\n4. Use the returned artifact marker in the final response.\n\nThe tool should upload to business-scoped Supabase Storage using a path shaped like:\n\n```text\nbucket: patty-workspaces\npath: businesses/{business_id}/business/mobile-chat-attachments/vm-shared/{uuid}--{safe_filename}\n```\n\nThen it creates a signed URL and includes it in the artifact payload.\n\n## Debugging checklist\n\nWhen artifact delivery fails, isolate the stage. Do not guess from generic \u201cfailed to reach\u201d symptoms.\n\nInspect/add structured logs around:\n\n- `artifact_upload_config_missing`\n- `artifact_upload_file_missing`\n- `artifact_upload_file_empty`\n- `artifact_upload_file_too_large`\n- `artifact_upload_start`\n- `artifact_upload_failed`\n- `artifact_upload_success`\n- `artifact_signed_url_failed`\n- `artifact_signed_url_missing`\n- `artifact_signed_url_success`\n\nBusiness-safe fields to log:\n\n- `business_id`\n- bucket\n- storage path\n- filename\n- MIME type\n- size\n- options keys, not secret values\n\nNever log service-role keys, bearer tokens, signed URL values, or full user data.\n\n## Client/runtime pitfalls\n\n- If raw `PATTY_ARTIFACT_EVENT: {...}` appears in a mobile bubble or working notes, treat it as a stream/runtime parsing leak. Patch the client/runtime to parse markers from token deltas and final output, hide incomplete marker JSON while it streams, dedupe artifact chips, and strip the marker from visible prose.\n- If the user sees `/tmp/...`, `/workspace/...`, `/var/data/...`, or `MEDIA:/...`, Patty skipped the artifact upload path.\n- If the artifact chip exists but cannot open, inspect Supabase upload/signing logs and fetchability; do not confuse this with chat transport reachability.\n\n## References\n\n- `references/create-artifact-contract.md` \u2014 condensed contract and implementation notes for Patty `create_artifact`, local file upload, path resolution, and marker handling.",
-                "excerpt": "name: patty-chat-artifacts description: Use when designing, debugging, or explaining Patty/Hermes chat artifacts, generated report/file delivery, create_artifact behavior, Supabase Storage handoff, or mobile/web artifact rendering. version: 1.0.0 metadata:",
-                "headings": [
-                  "Patty Chat Artifacts",
-                  "When to use",
-                  "Core rule",
-                  "`create_artifact` contract",
-                  "Local file delivery",
-                  "Debugging checklist",
-                  "Client/runtime pitfalls",
-                  "References"
-                ],
-                "lineCount": 121,
-                "path": "skills/hermes-user/patty-chat-artifacts/SKILL.md",
-                "title": "Patty Chat Artifacts",
-                "type": "doc"
               }
             ],
-            "evidenceSummary": "16 docs \u00b7 4 PRs",
+            "evidenceSummary": "15 docs \u00b7 4 PRs",
             "id": "patty_intelligence:conversation-&-smart-mode",
             "kind": "concept",
             "prs": [
@@ -5678,23 +5673,10 @@
                 "type": "doc"
               }
             ],
-            "evidenceSummary": "54 docs \u00b7 2 PRs",
+            "evidenceSummary": "54 docs \u00b7 1 PRs",
             "id": "patty_intelligence:analytical-engines",
             "kind": "concept",
             "prs": [
-              {
-                "author": "adarsh-pathway",
-                "base": "main",
-                "branch": "labor-scheduling-prototype",
-                "isDraft": false,
-                "labels": [],
-                "number": 583,
-                "repo": "pathway-intelligence/pathway-web",
-                "title": "Add labor scheduling prototype with staff change requests",
-                "type": "pr",
-                "updatedAt": "2026-06-10T17:06:32Z",
-                "url": "https://github.com/pathway-intelligence/pathway-web/pull/583"
-              },
               {
                 "author": "adarsh-pathway",
                 "base": "feat/warm-token-adoption",
@@ -6475,8 +6457,8 @@
                 "type": "doc"
               },
               {
-                "content": "# Source\n\n- kind: hermes-plugin\n- source: `~/.hermes/plugins/linear-business-tickets`\n- bundled_at: `2026-06-14T07:15:01.811875+00:00`\n- source_sha256: `e53ca55b1b546b431fa190be9b3a929897eb614b3404f25e7a13721b0c25b115`",
-                "excerpt": "- kind: hermes-plugin - source: `~/.hermes/plugins/linear-business-tickets` - bundled_at: `2026-06-14T07:15:01.811875+00:00` - source_sha256: `e53ca55b1b546b431fa190be9b3a929897eb614b3404f25e7a13721b0c25b115`",
+                "content": "# Source\n\n- kind: hermes-plugin\n- source: `~/.hermes/plugins/linear-business-tickets`\n- bundled_at: `2026-06-15T08:54:25.364544+00:00`\n- source_sha256: `e53ca55b1b546b431fa190be9b3a929897eb614b3404f25e7a13721b0c25b115`",
+                "excerpt": "- kind: hermes-plugin - source: `~/.hermes/plugins/linear-business-tickets` - bundled_at: `2026-06-15T08:54:25.364544+00:00` - source_sha256: `e53ca55b1b546b431fa190be9b3a929897eb614b3404f25e7a13721b0c25b115`",
                 "headings": [
                   "Source"
                 ],
@@ -6792,8 +6774,8 @@
                 "type": "doc"
               },
               {
-                "content": "# Source\n\n- kind: skill\n- source: `my-video/.agents/skills/remotion-best-practices`\n- bundled_at: `2026-06-14T07:15:01.682840+00:00`\n- source_sha256: `a7b49d4256a1365f31c9ff90482798436937494b535d51102bd0453789b7d8d1`",
-                "excerpt": "- kind: skill - source: `my-video/.agents/skills/remotion-best-practices` - bundled_at: `2026-06-14T07:15:01.682840+00:00` - source_sha256: `a7b49d4256a1365f31c9ff90482798436937494b535d51102bd0453789b7d8d1`",
+                "content": "# Source\n\n- kind: skill\n- source: `my-video/.agents/skills/remotion-best-practices`\n- bundled_at: `2026-06-15T08:54:25.243054+00:00`\n- source_sha256: `a7b49d4256a1365f31c9ff90482798436937494b535d51102bd0453789b7d8d1`",
+                "excerpt": "- kind: skill - source: `my-video/.agents/skills/remotion-best-practices` - bundled_at: `2026-06-15T08:54:25.243054+00:00` - source_sha256: `a7b49d4256a1365f31c9ff90482798436937494b535d51102bd0453789b7d8d1`",
                 "headings": [
                   "Source"
                 ],
@@ -6951,7 +6933,7 @@
                 "type": "doc"
               }
             ],
-            "evidenceSummary": "314 docs",
+            "evidenceSummary": "304 docs",
             "id": "agent_platform:reusable-skills",
             "kind": "concept",
             "prs": [],
@@ -7429,8 +7411,8 @@
                 "type": "doc"
               },
               {
-                "content": "# Source\n\n- kind: skill\n- source: `patricia/hermes-patrick/skills/patapop-coding-worker`\n- bundled_at: `2026-06-14T07:15:01.732680+00:00`\n- source_sha256: `9948003630463d9c0b56a92aae9a3930e7b19f134b2430d85cfbf56b424647d1`",
-                "excerpt": "- kind: skill - source: `patricia/hermes-patrick/skills/patapop-coding-worker` - bundled_at: `2026-06-14T07:15:01.732680+00:00` - source_sha256: `9948003630463d9c0b56a92aae9a3930e7b19f134b2430d85cfbf56b424647d1`",
+                "content": "# Source\n\n- kind: skill\n- source: `patricia/hermes-patrick/skills/patapop-coding-worker`\n- bundled_at: `2026-06-15T08:54:25.288147+00:00`\n- source_sha256: `9948003630463d9c0b56a92aae9a3930e7b19f134b2430d85cfbf56b424647d1`",
+                "excerpt": "- kind: skill - source: `patricia/hermes-patrick/skills/patapop-coding-worker` - bundled_at: `2026-06-15T08:54:25.288147+00:00` - source_sha256: `9948003630463d9c0b56a92aae9a3930e7b19f134b2430d85cfbf56b424647d1`",
                 "headings": [
                   "Source"
                 ],
@@ -7460,8 +7442,8 @@
                 "type": "doc"
               },
               {
-                "content": "# Source\n\n- kind: skill\n- source: `patricia/hermes-patrick/skills/patapop-reviewer`\n- bundled_at: `2026-06-14T07:15:01.733185+00:00`\n- source_sha256: `96247d86880e346c2d7003328810b3c1a703f6ff0b9a17f4ce1022068ee9e771`",
-                "excerpt": "- kind: skill - source: `patricia/hermes-patrick/skills/patapop-reviewer` - bundled_at: `2026-06-14T07:15:01.733185+00:00` - source_sha256: `96247d86880e346c2d7003328810b3c1a703f6ff0b9a17f4ce1022068ee9e771`",
+                "content": "# Source\n\n- kind: skill\n- source: `patricia/hermes-patrick/skills/patapop-reviewer`\n- bundled_at: `2026-06-15T08:54:25.288896+00:00`\n- source_sha256: `96247d86880e346c2d7003328810b3c1a703f6ff0b9a17f4ce1022068ee9e771`",
+                "excerpt": "- kind: skill - source: `patricia/hermes-patrick/skills/patapop-reviewer` - bundled_at: `2026-06-15T08:54:25.288896+00:00` - source_sha256: `96247d86880e346c2d7003328810b3c1a703f6ff0b9a17f4ce1022068ee9e771`",
                 "headings": [
                   "Source"
                 ],
@@ -7493,8 +7475,8 @@
                 "type": "doc"
               },
               {
-                "content": "# Source\n\n- kind: skill\n- source: `patricia/hermes-patrick/skills/patrick-kanban-orchestrator`\n- bundled_at: `2026-06-14T07:15:01.734768+00:00`\n- source_sha256: `db6ba0cdbbe34f2cdbc528cc7039e01943e80efbfb74f4e8e9251a1a8ed740e5`",
-                "excerpt": "- kind: skill - source: `patricia/hermes-patrick/skills/patrick-kanban-orchestrator` - bundled_at: `2026-06-14T07:15:01.734768+00:00` - source_sha256: `db6ba0cdbbe34f2cdbc528cc7039e01943e80efbfb74f4e8e9251a1a8ed740e5`",
+                "content": "# Source\n\n- kind: skill\n- source: `patricia/hermes-patrick/skills/patrick-kanban-orchestrator`\n- bundled_at: `2026-06-15T08:54:25.291410+00:00`\n- source_sha256: `db6ba0cdbbe34f2cdbc528cc7039e01943e80efbfb74f4e8e9251a1a8ed740e5`",
+                "excerpt": "- kind: skill - source: `patricia/hermes-patrick/skills/patrick-kanban-orchestrator` - bundled_at: `2026-06-15T08:54:25.291410+00:00` - source_sha256: `db6ba0cdbbe34f2cdbc528cc7039e01943e80efbfb74f4e8e9251a1a8ed740e5`",
                 "headings": [
                   "Source"
                 ],
@@ -7861,23 +7843,9 @@
                 "path": "skills/claude-commands/patricia-dashboard-plugins-linear/references/CLAUDE_COMMAND.md",
                 "title": "Command: linear",
                 "type": "doc"
-              },
-              {
-                "content": "# Pathway fleet capabilities tab\n\n## Context\n\nA Pathway agent fleet dashboard plugin needed a second tab showing each agent's skills and tools, not just status cards. The live plugin was under:\n\n`~/.hermes/plugins/pathway-agents/`\n\nRelevant files:\n\n- `dashboard/plugin_api.py`\n- `dashboard/dist/index.js`\n- `dashboard/dist/style.css`\n- `agents.json`\n\n## Useful implementation pattern\n\nBackend:\n\n- Add `/agents/{agent_id}/capabilities` to `plugin_api.py`.\n- Find the agent from plugin-owned `agents.json` / config / defaults.\n- Determine base URL from `dashboard_url` or `service_url`.\n- For `127.0.0.1:9119`, do in-process introspection instead of HTTP:\n  - `_find_all_skills(skip_disabled=True)`\n  - `get_disabled_skills(load_config())`\n  - `_get_effective_configurable_toolsets()`\n  - `_get_platform_tools(config, \"cli\", include_default_mcp_servers=False)`\n  - `_toolset_has_keys(name, config)`\n  - `resolve_toolset(name)`\n- For remote/tunneled agents, fetch:\n  - `<base>/api/skills`\n  - `<base>/api/tools/toolsets`\n- Forward likely auth/session headers from the dashboard request:\n  - `X-Hermes-Session-Token`\n  - `Authorization`\n  - `Cookie`\n- Normalize skills and toolsets before returning them so frontend code can stay simple.\n\nFrontend:\n\n- Add tab state (`fleet` vs `capabilities`).\n- Add a card action like `Skills & tools` that selects that agent and opens the capabilities tab.\n- Capabilities tab should include:\n  - agent selector\n  - refresh button\n  - counts: skills, enabled toolsets, enabled tools\n  - skill list with disabled markers\n  - toolset list with enabled/off badges and tool chips\n  - explicit blocked/error messages when auth/proxy fetches fail\n\n## Verification recipe\n\nRun these before handoff:\n\n```bash\n/Users/akash/.hermes/hermes-agent/venv/bin/python -m py_compile ~/.hermes/plugins/pathway-agents/dashboard/plugin_api.py\nnode --check ~/.hermes/plugins/pathway-agents/dashboard/dist/index.js\npython3 -m json.tool ~/.hermes/plugins/pathway-agents/agents.json >/tmp/pathway_agents_json_check.json\n```\n\nThen direct-import the plugin API to prove local introspection works without relying on dashboard auth:\n\n```bash\n/Users/akash/.hermes/hermes-agent/venv/bin/python - <<'PY'\nimport importlib.util\nfrom pathlib import Path\np = Path('/Users/akash/.hermes/plugins/pathway-agents/dashboard/plugin_api.py')\nspec = importlib.util.spec_from_file_location('pa_plugin_api', p)\nmod = importlib.util.module_from_spec(spec)\nspec.loader.exec_module(mod)\nclass Req:\n    headers = {}\ncap = mod.get_agent_capabilities('local-hermes', Req())\nprint('agents', len(mod.get_agents()['agents']))\nprint('local skills', cap['skills']['count'], 'error', cap['skills']['error'])\nprint('local toolsets', cap['toolsets']['count'], 'enabled', cap['toolsets']['enabled_count'], 'tools', cap['toolsets']['tool_count'], 'error', cap['toolsets']['error'])\nPY\n```\n\nFinally restart the dashboard after `plugin_api.py` changes, then verify assets serve:\n\n```bash\ncurl -sS -o /tmp/pa_index -w '%{http_code}\\n' http://127.0.0.1:9119/dashboard-plugins/pathway-agents/dist/index.js\ncurl -sS -o /tmp/pa_css -w '%{http_code}\\n' http://127.0.0.1:9119/dashboard-plugins/pathway-agents/dist/style.css\n```\n\nA raw unauthenticated call to `/api/plugins/pathway-agents/agents/local-hermes/capabilities` may return 401. That only proves dashboard auth is working; use direct import or an authenticated dashboard session to verify route logic.",
-                "excerpt": "A Pathway agent fleet dashboard plugin needed a second tab showing each agent's skills and tools, not just status cards. The live plugin was under: `~/.hermes/plugins/pathway-agents/` Relevant files: - `dashboard/plugin_api.py`",
-                "headings": [
-                  "Pathway fleet capabilities tab",
-                  "Context",
-                  "Useful implementation pattern",
-                  "Verification recipe"
-                ],
-                "lineCount": 88,
-                "path": "skills/hermes-user/hermes-dashboard-plugins/references/pathway-fleet-capabilities-tab.md",
-                "title": "Pathway fleet capabilities tab",
-                "type": "doc"
               }
             ],
-            "evidenceSummary": "20 docs \u00b7 1 PRs",
+            "evidenceSummary": "19 docs \u00b7 1 PRs",
             "id": "agent_platform:dashboard-plugins",
             "kind": "concept",
             "prs": [
@@ -8056,7 +8024,7 @@
     "title": "Pathway Intelligence"
   },
   "summary": {
-    "docs": 715,
+    "docs": 703,
     "pr_errors": 0,
     "prs": 55,
     "repos": 12

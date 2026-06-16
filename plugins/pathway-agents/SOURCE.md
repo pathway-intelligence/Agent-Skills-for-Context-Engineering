@@ -2,5 +2,5 @@
 
 - kind: hermes-plugin
 - source: `~/.hermes/plugins/pathway-agents`
-- bundled_at: `2026-06-15T08:54:25.367493+00:00`
-- source_sha256: `a25972cb5bf7f1174d39ac818837a55b14ae16de3f65dd2484bdbc998c0f3691`
+- bundled_at: `2026-06-16T07:16:39.818007+00:00`
+- source_sha256: `2714bc6976115149aa0fa10c0f9eb8b0aac5cf845795375d555d39519bd3e571`

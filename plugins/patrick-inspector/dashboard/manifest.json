@@ -1,0 +1,14 @@
+{
+  "name": "patrick-inspector",
+  "label": "Patrick",
+  "description": "Pathway Patrick runtime inspector: prompts, markdown context, enabled tools, installed skills, and output-quality configuration.",
+  "icon": "Shield",
+  "version": "0.1.0",
+  "tab": {
+    "path": "/patrick",
+    "position": "after:kanban"
+  },
+  "entry": "dist/index.js",
+  "css": "dist/style.css",
+  "api": "plugin_api.py"
+}

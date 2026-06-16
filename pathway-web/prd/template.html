@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FEATURE — Product Requirements</title>
+<style>
+  :root {
+    --text: #1a1a1a;
+    --muted: #6b7280;
+    --border: #e5e7eb;
+    --accent: #0f766e;
+    --bg-soft: #f9fafb;
+    --amber: #b45309;
+    --red: #b91c1c;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--text);
+    line-height: 1.6;
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 48px 32px 96px;
+    font-size: 15px;
+  }
+  h1 { font-size: 28px; margin-bottom: 4px; letter-spacing: -0.02em; }
+  .subtitle { color: var(--muted); margin-bottom: 32px; font-size: 14px; }
+  h2 {
+    font-size: 19px;
+    margin-top: 44px;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+    letter-spacing: -0.01em;
+  }
+  h3 { font-size: 15.5px; margin-top: 26px; margin-bottom: 8px; }
+  p { margin: 10px 0; }
+  ul, ol { margin: 10px 0; padding-left: 24px; }
+  li { margin: 5px 0; }
+  table { border-collapse: collapse; width: 100%; margin: 14px 0; font-size: 14px; }
+  th, td { border: 1px solid var(--border); padding: 8px 12px; text-align: left; vertical-align: top; }
+  th { background: var(--bg-soft); font-weight: 600; }
+  code {
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1px 5px;
+    font-size: 13px;
+    font-family: "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  .pill {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 600;
+    border-radius: 999px;
+    padding: 1px 9px;
+    vertical-align: middle;
+  }
+  .pill.shipped { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
+  .pill.p0 { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+  .pill.p1 { background: #f5f3ff; color: #6d28d9; border: 1px solid #ddd6fe; }
+  .pill.future { background: #fafafa; color: #525252; border: 1px solid #e5e5e5; }
+  .ac {
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 10px 16px 12px;
+    margin: 12px 0 4px;
+    font-size: 13.5px;
+  }
+  .ac strong { display: block; margin-bottom: 4px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+  .ac ul { margin: 4px 0 0; }
+  .ac li { margin: 4px 0; }
+  .flow {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin: 14px 0;
+  }
+  .flow h4 { margin: 0 0 6px; font-size: 14.5px; }
+  .flow .persona { font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+  .flow ol { margin: 6px 0 0; }
+  .callout {
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 6px;
+    padding: 12px 16px;
+    margin: 16px 0;
+    font-size: 14px;
+  }
+  .toc { font-size: 14px; }
+  .toc a { color: var(--accent); text-decoration: none; }
+  .toc a:hover { text-decoration: underline; }
+  .muted { color: var(--muted); }
+</style>
+</head>
+<body>
+
+<h1>FEATURE — Product Requirements</h1>
+<p class="subtitle">Pathway · PRODUCT LAYER · DATE · Prototype shipped at <code>/route</code></p>
+
+<nav class="toc">
+  <strong>Contents</strong>
+  <ol>
+    <li><a href="#problem">Problem</a></li>
+    <li><a href="#users">Who it's for</a></li>
+    <li><a href="#goals">Goals and non-goals</a></li>
+    <li><a href="#flow">User flows</a></li>
+    <li><a href="#requirements">Functional requirements</a></li>
+    <li><a href="#rules">Business rules</a></li>
+    <li><a href="#data">Data model</a></li>
+    <li><a href="#scope">Scope and constraints</a></li>
+    <li><a href="#future">Out of scope (future)</a></li>
+    <li><a href="#success">What success looks like</a></li>
+  </ol>
+</nav>
+
+<h2 id="problem">1. Problem</h2>
+<p><!-- The pain in the user's world, why it's expensive, why this belongs in Pathway. --></p>
+
+<h2 id="users">2. Who it's for</h2>
+<table>
+  <tr><th>User</th><th>Job to be done</th></tr>
+  <tr><td><strong>PERSONA</strong> (primary)</td><td><!-- job --></td></tr>
+  <!-- Every workflow participant gets a row — staff included, not just buyers. -->
+</table>
+
+<h2 id="goals">3. Goals and non-goals</h2>
+<h3>Goals</h3>
+<ul><li></li></ul>
+<h3>Non-goals (deliberately)</h3>
+<ul><li><!-- exclusion + one clause on why --></li></ul>
+
+<h2 id="flow">4. User flows</h2>
+<div class="flow">
+  <h4>Flow A — NAME</h4>
+  <div class="persona">Persona: X · Frequency: Y · Target: Z</div>
+  <ol>
+    <li><!-- numbered steps, include decision points and dead-ends --></li>
+  </ol>
+</div>
+
+<h2 id="requirements">5. Functional requirements</h2>
+<h3>5.1 NAME <span class="pill p0">P0</span> <span class="pill shipped">Shipped</span></h3>
+<ul><li><!-- behavior bullets --></li></ul>
+<div class="ac"><strong>Acceptance criteria</strong>
+<ul>
+  <li><!-- testable assertion with a concrete example where math is involved --></li>
+</ul>
+</div>
+
+<h2 id="rules">6. Business rules</h2>
+<ul><li><!-- cross-cutting formulas, lifecycle invariants, edge cases --></li></ul>
+
+<h2 id="data">7. Data model</h2>
+<table>
+  <tr><th>Entity</th><th>Fields</th></tr>
+  <tr><td><strong>ENTITY</strong></td><td><code>id</code>, <code>field</code> (enum|values)</td></tr>
+</table>
+
+<h2 id="scope">8. Scope and constraints</h2>
+<ul><li><!-- storage, auth, sample data, simulated pieces --></li></ul>
+
+<h2 id="future">9. Out of scope (future)</h2>
+<p class="muted">Listed so they're consciously deferred, not forgotten. None of these are committed.</p>
+<ul>
+  <li><span class="pill future">Future</span> <strong>ITEM</strong> — <!-- call out the highest-leverage next step --></li>
+</ul>
+
+<h2 id="success">10. What success looks like</h2>
+<ul><li><!-- observable outcomes in the user's world --></li></ul>
+
+</body>
+</html>

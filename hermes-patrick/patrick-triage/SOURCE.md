@@ -2,5 +2,5 @@
 
 - kind: skill
 - source: `patricia/hermes-patrick/skills/patrick-triage`
-- bundled_at: `2026-06-15T08:54:25.293485+00:00`
+- bundled_at: `2026-06-16T07:16:39.723466+00:00`
 - source_sha256: `b0af17c34df67635edb6414979ec4e6ee9b653fbd3f50844573a525b99fe6098`

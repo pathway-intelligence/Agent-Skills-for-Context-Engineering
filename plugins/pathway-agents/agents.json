@@ -20,8 +20,8 @@
     "subtitle": "Pathway coding orchestrator / Patapop fleet",
     "kind": "Hermes dashboard",
     "env": "prod",
-    "dashboard_url": "http://127.0.0.1:9120",
-    "health_url": "http://127.0.0.1:9120/api/health",
+    "dashboard_url": "https://hermes-patrick.exe.xyz/dashboard",
+    "health_url": "https://hermes-patrick.exe.xyz/api/dashboard/plugins",
     "remote_dashboard": "hermes-patrick.exe.xyz:9119",
     "tunnel_command": "ssh -i ~/.ssh/id_exe -o IdentitiesOnly=yes -o ServerAliveInterval=30 -o ExitOnForwardFailure=yes -N -L 127.0.0.1:9120:127.0.0.1:9119 exedev@hermes-patrick.exe.xyz",
     "accent": "#fb923c",
@@ -62,6 +62,24 @@
       "business",
       "exe.dev",
       "service"
+    ]
+  },
+  {
+    "id": "patty-burger-joint",
+    "name": "Patty's Burger Joint",
+    "subtitle": "Patty business Hermes dashboard / Agent Fleet target",
+    "kind": "Business agent",
+    "env": "prod",
+    "dashboard_url": "https://hermes-patty-pattys-burger-joint.exe.xyz/dashboard",
+    "health_url": "https://hermes-patty-pattys-burger-joint.exe.xyz/api/dashboard/plugins",
+    "service_url": "https://hermes-patty-pattys-burger-joint.exe.xyz/dashboard",
+    "remote_dashboard": "hermes-patty-pattys-burger-joint.exe.xyz:9119",
+    "accent": "#f97316",
+    "tags": [
+      "business",
+      "exe.dev",
+      "dashboard",
+      "fleet"
     ]
   },
   {

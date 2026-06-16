@@ -1,0 +1,93 @@
+---
+name: patrick-slack-automation-operations
+description: Use when configuring, debugging, or modifying Patrick Slack channels that automatically triage messages into automation/coding work and PRs.
+version: 1.0.0
+author: Pathway
+license: proprietary
+platforms: [linux, macos]
+metadata:
+  hermes:
+    tags: [pathway, patrick, slack, automation-intake, kanban, pr]
+    related_skills: [pathway-kanban-operations, pathway-engineering-context]
+---
+
+# Patrick Slack Automation Operations
+
+## Overview
+
+Use this skill when the user wants a Slack channel where Patrick is automatically invoked on every message and decides whether an automation/code change is possible. The goal is an always-on intake lane that is powerful without turning the whole Slack workspace into a bloody uncontrolled fryer fire.
+
+This is a Patrick/Hermes Slack gateway + Patrick runtime behavior problem, not a bespoke Slack event-handler problem by default.
+
+## Preferred Channel Pattern
+
+Use Hermes Slack free-response channels for the specific automation channel while leaving mention-required behavior intact elsewhere.
+
+Recommended env shape:
+
+```bash
+SLACK_ALLOWED_CHANNELS=<automation_channel_id>
+SLACK_FREE_RESPONSE_CHANNELS=<automation_channel_id>
+SLACK_REQUIRE_MENTION=true
+SLACK_REPLY_IN_THREAD=true
+SLACK_REPLY_BROADCAST=false
+```
+
+For the automation channel, Patrick should respond to every normal human message, but only in that message's Slack thread. The main channel should remain an intake/audit feed with no bot replies broadcast into it.
+
+Rules:
+
+1. Create or choose the Slack channel.
+2. Invite Patrick to the channel.
+3. Put that channel ID in both `SLACK_ALLOWED_CHANNELS` and `SLACK_FREE_RESPONSE_CHANNELS`.
+4. Keep `SLACK_REQUIRE_MENTION=true` so other channels still require explicit @Patrick.
+5. Deploy/restart Patrick with those env vars before claiming the channel is live.
+
+## Patrick Runtime Behavior
+
+Patrick's SOUL/config should explicitly say that free-response channels are automation intake lanes:
+
+- Treat every normal human channel message as an automation idea/request intake without requiring @mention.
+- First decide whether the message contains a concrete automatable engineering/product workflow.
+- If the message is casual chat, thanks, status chatter, or too vague to implement safely, reply briefly that no concrete automation is actionable yet; ask only for missing trigger/outcome detail if that would make it actionable.
+- If automatable, triage immediately: infer repo/base, choose direct Patrick vs Patapop dispatch, branch/card as appropriate, validate, and raise a PR for human review.
+- Never merge PRs.
+
+## Implementation Touchpoints
+
+In the Patricia/hermes-patrick wrapper, the usual files to inspect are:
+
+- `hermes-patrick/src/hermes_patrick/start.py` for generated SOUL/config and Slack config rendering.
+- `hermes-patrick/src/hermes_patrick/config.py` for env parsing/defaults.
+- `hermes-patrick/.env.example` and `hermes-patrick/README.md` for operator setup docs.
+- `hermes-patrick/tests/` for config/SOUL regression tests.
+
+## Validation
+
+For Patricia Python work, use a venv. A focused validation pattern:
+
+```bash
+python3 -m venv .venv
+. .venv/bin/activate
+pip install -r hermes-patrick/requirements.txt pytest
+pytest hermes-patrick/tests/test_config_max_turns.py hermes-patrick/tests/test_patrick_kanban_router.py
+```
+
+Tests should prove:
+
+- `slack.require_mention` remains true;
+- `slack.allowed_channels` contains the intake channel;
+- `slack.free_response_channels` contains the intake channel;
+- Patrick SOUL includes automation-intake behavior and PR-for-human-review language.
+
+## Pitfalls
+
+1. Do not set `SLACK_REQUIRE_MENTION=false` globally just to make one channel always-on. That's not automation, that's soup on the ceiling.
+2. Do not build a custom Slack event pipeline when Hermes Slack free-response channels already provide the routing primitive.
+3. Do not claim the channel is live until both deployment env vars and Slack channel invitation are done.
+4. If connected messaging tools can only list/send to existing targets, they cannot create/admin Slack channels. Report the remaining admin step precisely.
+5. Keep the behavior as triage-first. Patrick should not code from casual chatter unless there is a concrete trigger/outcome/request.
+
+## References
+
+- `references/patrick-slack-automation-intake.md` — focused setup, SOUL behavior, validation, and pitfalls from the first implementation pass.
