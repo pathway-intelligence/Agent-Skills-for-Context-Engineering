@@ -2,5 +2,5 @@
 
 - kind: skill
 - source: `pathway-web/.claude/skills/setup-browser-use-cloud`
-- bundled_at: `2026-06-16T07:16:39.710871+00:00`
+- bundled_at: `2026-06-17T07:15:58.462196+00:00`
 - source_sha256: `0c063974715d611d0b880e97dd81a10277fcba6e58781b9f8f91e07319cd0056`
