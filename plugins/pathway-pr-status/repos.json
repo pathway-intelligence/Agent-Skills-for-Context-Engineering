@@ -1,0 +1,34 @@
+{
+  "org_root": "/Users/akash/Desktop/pathway",
+  "repos": [
+    {
+      "name": "pathway-agents",
+      "path": "/Users/akash/Desktop/pathway/pathway-agents",
+      "repo": "pathway-intelligence/pathway-agents"
+    },
+    {
+      "name": "pathway-web",
+      "path": "/Users/akash/Desktop/pathway/pathway-web",
+      "repo": "pathway-intelligence/pathway-web"
+    },
+    {
+      "name": "patricia",
+      "path": "/Users/akash/Desktop/pathway/patricia",
+      "repo": "pathway-intelligence/patricia"
+    },
+    {
+      "name": "patty",
+      "path": "/Users/akash/Desktop/pathway/patty",
+      "repo": "pathway-intelligence/patty"
+    }
+  ],
+  "patrick_logins": [
+    "app/patrick-hermes-bot",
+    "patrick-hermes-bot"
+  ],
+  "patrick_branch_prefixes": [
+    "patrick/",
+    "patapop/"
+  ],
+  "local_logins": []
+}

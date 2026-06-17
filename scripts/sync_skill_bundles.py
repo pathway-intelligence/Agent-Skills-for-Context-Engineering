@@ -28,6 +28,18 @@ ORG_ROOT = Path(os.environ.get("PATHWAY_ORG_ROOT", DEST_ROOT.parent)).expanduser
 HERMES_SKILLS = Path(os.environ.get("HERMES_SKILLS_ROOT", Path.home() / ".hermes" / "skills")).expanduser().resolve()
 HERMES_PLUGINS = Path(os.environ.get("HERMES_PLUGINS_ROOT", Path.home() / ".hermes" / "plugins")).expanduser().resolve()
 
+# Hermes plugins that live inside service repos (and are deployed from there)
+# rather than the local ~/.hermes/plugins install. Scanning these makes the
+# pantry a complete consolidation of every Pathway Hermes plugin, not just the
+# ones installed on this machine. Deduped by plugin name; ~/.hermes/plugins
+# wins when a name appears in both.
+SERVICE_PLUGIN_ROOTS = [
+    ORG_ROOT / "patricia" / "hermes-patrick" / "plugins",
+    ORG_ROOT / "patricia" / "hermes-patricia" / "plugins",
+    ORG_ROOT / "patricia-dashboard-plugins" / "hermes-patricia" / "plugins",
+    ORG_ROOT / "patty" / "hermes-patty" / "plugins",
+]
+
 SKIP_DIR_NAMES = {
     ".git",
     ".next",
@@ -353,6 +365,20 @@ def discover() -> tuple[list[Path], list[Path], list[Path], list[Path], list[Pat
         for child in sorted(HERMES_PLUGINS.iterdir()):
             if child.is_dir() and not child.name.startswith("."):
                 plugin_dirs.append(child)
+    # Also bundle plugins that live in service repos (not installed locally),
+    # deduped by name so ~/.hermes/plugins wins. Skip symlinks to avoid the
+    # dangling back-links install_bundled_skills.py creates into this repo.
+    seen_plugin_names = {p.name for p in plugin_dirs}
+    for root in SERVICE_PLUGIN_ROOTS:
+        if not root.exists() or not root.is_dir():
+            continue
+        for child in sorted(root.iterdir()):
+            if child.is_symlink() or not child.is_dir() or child.name.startswith("."):
+                continue
+            if child.name in seen_plugin_names:
+                continue
+            seen_plugin_names.add(child.name)
+            plugin_dirs.append(child)
     # If both .agents/skills and .claude/skills are symlink/copy duplicates, keep both; provenance matters.
     return sorted(skill_files), sorted(claude_commands), sorted(claude_agents), sorted(contexts), sorted(plugin_dirs)
 

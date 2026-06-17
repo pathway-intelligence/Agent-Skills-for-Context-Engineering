@@ -1,0 +1,14 @@
+{
+  "name": "patty-inspector",
+  "label": "Patty",
+  "description": "Pathway Patty runtime inspector: prompts, markdown context, enabled tools, installed skills, and output-quality configuration.",
+  "icon": "Shield",
+  "version": "0.1.0",
+  "tab": {
+    "path": "/patty",
+    "position": "after:kanban"
+  },
+  "entry": "dist/index.js",
+  "css": "dist/style.css",
+  "api": "plugin_api.py"
+}

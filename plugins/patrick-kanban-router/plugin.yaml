@@ -1,0 +1,6 @@
+name: patrick-kanban-router
+version: "0.1.0"
+description: "Create a per-session Patrick Kanban board and orchestration card, then inject board/card routing instructions into gateway prompts."
+author: "Pathway"
+hooks:
+  - pre_gateway_dispatch

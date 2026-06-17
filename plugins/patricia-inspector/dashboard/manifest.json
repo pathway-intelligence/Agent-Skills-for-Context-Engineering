@@ -1,0 +1,14 @@
+{
+  "name": "patricia-inspector",
+  "label": "Patricia",
+  "description": "Pathway Patricia runtime inspector: prompts, markdown context, enabled tools, installed skills, and output-quality configuration.",
+  "icon": "Shield",
+  "version": "0.1.0",
+  "tab": {
+    "path": "/patricia",
+    "position": "after:kanban"
+  },
+  "entry": "dist/index.js",
+  "css": "dist/style.css",
+  "api": "plugin_api.py"
+}

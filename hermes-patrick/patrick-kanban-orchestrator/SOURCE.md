@@ -2,5 +2,5 @@
 
 - kind: skill
 - source: `patricia/hermes-patrick/skills/patrick-kanban-orchestrator`
-- bundled_at: `2026-06-17T07:15:58.470729+00:00`
+- bundled_at: `2026-06-17T13:31:55.586725+00:00`
 - source_sha256: `a66ee7cf06e1c79727b5333408b924468555f4f93b6f123a636b3aa721c1ec19`

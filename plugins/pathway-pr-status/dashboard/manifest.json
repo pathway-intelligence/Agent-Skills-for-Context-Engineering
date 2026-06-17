@@ -1,0 +1,14 @@
+{
+  "name": "pathway-pr-status",
+  "label": "Pathway PRs",
+  "description": "Open GitHub PR status split into local-made and Patrick-made work.",
+  "icon": "GitPullRequest",
+  "version": "0.1.0",
+  "tab": {
+    "path": "/pathway-pr-status",
+    "position": "after:pathway-agents"
+  },
+  "entry": "dist/index.js",
+  "css": "dist/style.css",
+  "api": "plugin_api.py"
+}

@@ -2,5 +2,5 @@
 
 - kind: skill
 - source: `pathway-agents/menu-manager-sdk/.claude/skills/inventory-session-review`
-- bundled_at: `2026-06-17T07:15:58.433082+00:00`
+- bundled_at: `2026-06-17T13:31:55.546924+00:00`
 - source_sha256: `8f32835fb60243b9c31a58125f766ff01da56c7687fa5f9eb0e421974de20ddb`

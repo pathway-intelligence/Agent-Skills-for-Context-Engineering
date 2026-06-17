@@ -1,0 +1,24 @@
+{
+  "users": [
+    {
+      "slackUserId": "U0B4GS4ATHT",
+      "displayName": "TBD",
+      "avatarUrl": "/plugins/shared/avatars/U0B4GS4ATHT.png"
+    },
+    {
+      "slackUserId": "U0B27MQB01E",
+      "displayName": "TBD",
+      "avatarUrl": "/plugins/shared/avatars/U0B27MQB01E.png"
+    },
+    {
+      "slackUserId": "U0AK7HG83KK",
+      "displayName": "TBD",
+      "avatarUrl": "/plugins/shared/avatars/U0AK7HG83KK.png"
+    },
+    {
+      "slackUserId": "U09GR46RTBQ",
+      "displayName": "TBD",
+      "avatarUrl": "/plugins/shared/avatars/U09GR46RTBQ.png"
+    }
+  ]
+}

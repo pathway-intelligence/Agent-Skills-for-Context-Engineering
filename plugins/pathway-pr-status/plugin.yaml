@@ -1,0 +1,5 @@
+name: pathway-pr-status
+version: "0.1.0"
+description: "Dashboard tab: open GitHub PR status split into local-made and Patrick-made work."
+author: "Pathway"
+hooks: []

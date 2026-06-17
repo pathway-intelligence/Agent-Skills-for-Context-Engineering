@@ -1,20 +1,19 @@
 {
-  "generated_at": "2026-06-17T07:15:58.561944+00:00",
+  "generated_at": "2026-06-17T13:31:55.693349+00:00",
   "org_root": "/Users/akash/Desktop/pathway",
   "hermes_skills_root": "/Users/akash/.hermes/skills",
   "hermes_plugins_root": "/Users/akash/.hermes/plugins",
   "destination": "/Users/akash/Desktop/pathway/skills",
   "counts": {
-    "total": 168,
+    "total": 166,
     "by_kind": {
-      "skill": 63,
+      "skill": 56,
       "claude-command": 89,
       "claude-agent": 4,
       "context": 6,
-      "hermes-plugin": 6
+      "hermes-plugin": 11
     },
     "by_category": {
-      "hermes-user": 7,
       "agent-skills": 2,
       "patty-specific": 13,
       "pathway-agents": 2,
@@ -24,7 +23,7 @@
       "hermes-patty": 3,
       "claude-commands": 89,
       "claude-agents": 4,
-      "plugins": 6
+      "plugins": 11
     }
   },
   "skip_rules": {
@@ -929,62 +928,6 @@
       "sha256": "63325202e516c902095e1dba91413199d948d2796abf96b74ecd92f845527839"
     },
     {
-      "kind": "skill",
-      "source": "~/.hermes/skills/operations/exe-dev-deployment-verification",
-      "category": "hermes-user",
-      "name": "exe-dev-deployment-verification",
-      "dest": "skills/hermes-user/exe-dev-deployment-verification",
-      "sha256": "176f461ed24fe5fc4af090d04cfb37d970aba130cd75f9b3709cfcffcb7fc238"
-    },
-    {
-      "kind": "skill",
-      "source": "~/.hermes/skills/terminal-operations/herdr-pane-operations",
-      "category": "hermes-user",
-      "name": "herdr-pane-operations",
-      "dest": "skills/hermes-user/herdr-pane-operations",
-      "sha256": "5352c0fda7cc4273dbb4e08f4db6852f84bbd798c6e181c9e5b9c46912c99145"
-    },
-    {
-      "kind": "skill",
-      "source": "~/.hermes/skills/operations/hermes-local-model-operations",
-      "category": "hermes-user",
-      "name": "hermes-local-model-operations",
-      "dest": "skills/hermes-user/hermes-local-model-operations",
-      "sha256": "09ba17297ec2a65afd517efef22f69b16e86adfdacd3e1e85c3acb9a44d2ad35"
-    },
-    {
-      "kind": "skill",
-      "source": "~/.hermes/skills/devops/linear-dashboard-ops",
-      "category": "hermes-user",
-      "name": "linear-dashboard-ops",
-      "dest": "skills/hermes-user/linear-dashboard-ops",
-      "sha256": "59e72c3bc955bef72b92d73b55704f3d73b69a70b9ca44ea23b5e679993e8039"
-    },
-    {
-      "kind": "skill",
-      "source": "~/.hermes/skills/devops/linear-dashboard-plugins",
-      "category": "hermes-user",
-      "name": "linear-dashboard-plugins",
-      "dest": "skills/hermes-user/linear-dashboard-plugins",
-      "sha256": "ed54ecc2b1497773b8fa98e03a1a71c3afa7a5f0b6f1af4ed9577ca7fe9439da"
-    },
-    {
-      "kind": "skill",
-      "source": "~/.hermes/skills/devops/linear-ops-dashboard-plugins",
-      "category": "hermes-user",
-      "name": "linear-ops-dashboard-plugins",
-      "dest": "skills/hermes-user/linear-ops-dashboard-plugins",
-      "sha256": "f2a297dbb421d962e8fcdc39a05b91c6a5591f3e9398999e5041c9d6acb78ee7"
-    },
-    {
-      "kind": "skill",
-      "source": "~/.hermes/skills/devops/patricia-staging-operations",
-      "category": "hermes-user",
-      "name": "patricia-staging-operations",
-      "dest": "skills/hermes-user/patricia-staging-operations",
-      "sha256": "f4d7318ea86dcab96028386cf702e0fe1468c1d45f3d5a7042de5f939b020c79"
-    },
-    {
       "kind": "context",
       "source": "pathway-agents/CLAUDE.md",
       "category": "pathway-agents",
@@ -1386,11 +1329,27 @@
     },
     {
       "kind": "hermes-plugin",
+      "source": "patricia-dashboard-plugins/hermes-patricia/plugins/pathway-pr-status",
+      "category": "plugins",
+      "name": "pathway-pr-status",
+      "dest": "skills/plugins/pathway-pr-status",
+      "sha256": "d876bc118984c618ca92997ec825b6dc6ab5c30e40b2c93cb4fd5b0ac95f2dc3"
+    },
+    {
+      "kind": "hermes-plugin",
       "source": "~/.hermes/plugins/pathway-product-roadmap",
       "category": "plugins",
       "name": "pathway-product-roadmap",
       "dest": "skills/plugins/pathway-product-roadmap",
-      "sha256": "1731c68501f46b26465d4f247df37f151a21fc0c87f54f0bb59bc76d307ec44c"
+      "sha256": "f669a86375b6e5e248844a6736a48b8748d2482b3d8e1c20e454e071cf06929f"
+    },
+    {
+      "kind": "hermes-plugin",
+      "source": "patricia-dashboard-plugins/hermes-patricia/plugins/patricia-inspector",
+      "category": "plugins",
+      "name": "patricia-inspector",
+      "dest": "skills/plugins/patricia-inspector",
+      "sha256": "63683a67d68c39e8415442726b213b7155c653156aa2ea59d56b3e80c62b6279"
     },
     {
       "kind": "hermes-plugin",
@@ -1399,6 +1358,30 @@
       "name": "patrick-inspector",
       "dest": "skills/plugins/patrick-inspector",
       "sha256": "26fc317ad1c528ca80eaf7155be95072e49e90b7ef9eb9b32e4ad4f3720a64c1"
+    },
+    {
+      "kind": "hermes-plugin",
+      "source": "patricia/hermes-patrick/plugins/patrick-kanban-router",
+      "category": "plugins",
+      "name": "patrick-kanban-router",
+      "dest": "skills/plugins/patrick-kanban-router",
+      "sha256": "f04640c45858b2a44629255cd938cd003330847853af9bfb27afc419a84785af"
+    },
+    {
+      "kind": "hermes-plugin",
+      "source": "patty/hermes-patty/plugins/patty-inspector",
+      "category": "plugins",
+      "name": "patty-inspector",
+      "dest": "skills/plugins/patty-inspector",
+      "sha256": "e63134f6654dd88263e2e72dd8f6006c719c7c72215010788cbb1f15776ad229"
+    },
+    {
+      "kind": "hermes-plugin",
+      "source": "patricia-dashboard-plugins/hermes-patricia/plugins/shared",
+      "category": "plugins",
+      "name": "shared",
+      "dest": "skills/plugins/shared",
+      "sha256": "174743657a4a15736ce384202543db66b5bdd4dccd994f962d48097ef6dfb586"
     }
   ]
 }

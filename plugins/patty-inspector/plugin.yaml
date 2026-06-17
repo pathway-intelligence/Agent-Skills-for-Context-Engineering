@@ -1,0 +1,5 @@
+name: patty-inspector
+version: "0.1.0"
+description: "Dashboard tab for inspecting Patty runtime prompts, markdown context, tools, skills, and output-quality-affecting configuration."
+author: "Pathway"
+hooks: []
